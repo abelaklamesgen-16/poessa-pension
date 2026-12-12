@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <meta name="theme-color" content="#0b4f6c">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>POESSA የጡረታ አበል ውሳኔ ሲስተም</title>
+<meta name="author" content="Shambel Lamesgen Zewdie">
+<link rel="manifest" href='data:application/manifest+json,{"name":"POESSA የጡረታ ውሳኔ ሲስተም","short_name":"POESSA ውሳኔ","start_url":".","display":"standalone","background_color":"#f1f5f9","theme_color":"#0b4f6c"}'>
+<title>POESSA የጡረታ አበል ውሳኔ ሲስተም (ቅፅ ግ.ድ.ጡ/2.1) | Developed by Shambel Lamesgen Zewdie</title>
 <style>
   :root{--p:#0b4f6c;--pd:#063144;--a:#d97706;--bg:#f1f5f9;--c:#fff;--t:#0f172a;--m:#64748b;--b:#cbd5e1;--ok:#065f46;--okbg:#d1fae5;--w:#92400e;--wbg:#fef3c7;--er:#991b1b;--erbg:#fee2e2;--in:#075985;--inbg:#e0f2fe}
   *{box-sizing:border-box;font-family:"Noto Sans Ethiopic","Nyala",system-ui,sans-serif}
   body{margin:0;background:var(--bg);color:var(--t);font-size:14px;line-height:1.45}
   header{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;padding:12px 14px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.18)}
   header h1{margin:0;font-size:1rem}
-  header p{margin:2px 0 0;font-size:.76rem;opacity:.9}
+  header p{margin:2px 0 0;font-size:.75rem;opacity:.92}
   .wrap{max-width:1150px;margin:10px auto;padding:0 10px 60px}
   .tabs{display:flex;flex-wrap:wrap;gap:5px;background:#e2e8f0;padding:5px;border-radius:10px;margin-bottom:10px}
   .tb{flex:1 1 115px;border:none;background:transparent;padding:8px 7px;border-radius:7px;cursor:pointer;font-weight:700;font-size:.78rem;color:var(--t)}
@@ -21,7 +23,7 @@
   .card{background:var(--c);border-radius:10px;padding:14px;margin-bottom:12px;border:1px solid #e2e8f0;box-shadow:0 1px 3px rgba(0,0,0,.05)}
   .card h2{margin:0 0 10px;font-size:.95rem;color:var(--p);border-bottom:2px solid #e2e8f0;padding-bottom:5px}
   .card h3{margin:10px 0 6px;font-size:.88rem;color:var(--pd)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:9px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
   label{display:block;font-size:.77rem;font-weight:700;margin-bottom:3px;color:#334155}
   input,select{width:100%;padding:8px 9px;border:1px solid var(--b);border-radius:6px;font-size:.88rem;background:#fff}
   .btn{background:var(--p);color:#fff;border:none;padding:9px 13px;border-radius:7px;cursor:pointer;font-weight:700;font-size:.82rem;display:inline-flex;align-items:center;gap:5px;margin-top:8px}
@@ -43,40 +45,46 @@
   .chk{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px dashed #e2e8f0;cursor:pointer}
   .chk input{width:17px;height:17px;margin-top:2px;flex-shrink:0}
   .muted{color:var(--m);font-size:.77rem}
-  .notice-box{border:2px solid var(--p);padding:14px;border-radius:10px;background:#fff}
+  .form-21{border:2px solid #0f172a;padding:14px;background:#fff}
+  .form-21 table th,.form-21 table td{border:1px solid #334155;padding:5px 6px}
+  footer{text-align:center;padding:14px 10px;color:var(--m);font-size:.78rem;border-top:1px solid #cbd5e1;margin-top:16px}
   @media print{
     header,.tabs,.no-print{display:none!important}
     body{background:#fff}
     .tc{display:none!important}#t7{display:block!important}
-    .card{border:1px solid #999;box-shadow:none;page-break-inside:avoid}
+    .card{border:none;box-shadow:none;padding:0}
+    .form-21{border:2px solid #000}
   }
 </style>
 </head>
 <body>
 <header>
-  <h1>POESSA — የጡረታ አበል ውሳኔ ሲስተም</h1>
-  <p>አዋጅ 1268/2014 እና መመሪያ 01/2016 | ለስልክ እና ለኮምፒውተር</p>
+  <h1>የግል ድርጅት ሠራተኞች ማህበራዊ ዋስትና አስተዳደር (POESSA) — ቅፅ ግ.ድ.ጡ/2.1</h1>
+  <p>አዋጅ 1268/2014 እና መመሪያ 01/2016 | Developed by Shambel Lamesgen Zewdie</p>
 </header>
 
 <div class="wrap">
   <div class="tabs no-print">
-    <button class="tb active" onclick="go('t1',this)">1. ሽፋንና ልደት</button>
+    <button class="tb active" onclick="go('t1',this)">1. መረጃና ልደት</button>
     <button class="tb" onclick="go('t2',this)">2. አገልግሎት</button>
     <button class="tb" onclick="go('t3',this)">3. 36 ወር Excel</button>
-    <button class="tb" onclick="go('t4',this)">4. አበል ስሌት</button>
-    <button class="tb" onclick="go('t5',this)">5. ውዝፍና ይርጋ</button>
+    <button class="tb" onclick="go('t4',this)">4. አበልና ዳረጎት</button>
+    <button class="tb" onclick="go('t5',this)">5. ውዝፍ፣ ይርጋና ተመላሽ</button>
     <button class="tb" onclick="go('t6',this)">6. ማስረጃና ቅሬታ</button>
-    <button class="tb" onclick="go('t7',this)">7. ውሳኔና መዝገብ</button>
+    <button class="tb" onclick="go('t7',this)">7. ቅፅ ግ.ድ.ጡ/2.1 እና Excel</button>
   </div>
 
   <!-- TAB 1 -->
   <div id="t1" class="tc active">
     <div class="card">
-      <h2>1.1 የባለመብት መረጃ እና የሽፋን ብቁነት (አዋጅ 2–5, 52(2))</h2>
+      <h2>1.1 የባለመብት መረጃ እና የሽፋን ብቁነት (ቅፅ ግ.ድ.ጡ/2.1)</h2>
       <div class="grid">
-        <div><label>የባለመብት ስም / መለያ (አማራጭ)</label><input id="benName" placeholder="ለምሳሌ ፋይል-01"></div>
-        <div><label>የማህበራዊ ዋስትና መለያ ቁጥር</label><input id="benId" placeholder="POESSA-xxxx"></div>
+        <div><label>1. የባለመብቱ/ዋ ሙሉ ስም</label><input id="benName" placeholder="ለምሳሌ ሞላ ጣውየ ወ/ገብርኤል"></div>
+        <div><label>ማዕረግ</label><input id="benTitle" value="አቶ"></div>
+        <div><label>ፆታ</label><select id="benSex"><option value="ወ">ወንድ (ወ)</option><option value="ሴ">ሴት (ሴ)</option></select></div>
+        <div><label>የማህበራዊ ዋስትና መለያ ቁጥር</label><input id="benId" placeholder="ለምሳሌ 1517020"></div>
         <div><label>የመጨረሻው የግል ድርጅት</label><input id="orgName" placeholder="የድርጅቱ ስም"></div>
+        <div><label>ክልል / ክፍያ ጣቢያ</label><input id="payStation" placeholder="ለምሳሌ አዲስ አበባ / ኦሮሚያ"></div>
       </div>
       <div class="grid" style="margin-top:9px">
         <div>
@@ -85,9 +93,9 @@
             <option value="ok">መደበኛ የግል ድርጅት ሠራተኛ (≥45 ቀን)</option>
             <option value="vol">በፈቃደኝነት የተሸፈነ (ሃይማኖት/ፖለቲካ/መደበኛ ያልሆነ)</option>
             <option value="dom">የቤት ሠራተኛ (አዋጅ 3(4)(ሀ) - አይሸፈንም)</option>
-            <option value="dip">ዓለም አቀፍ/ዲፕሎማቲክ ድርጅት (አዋጅ 3(4)(ለ) - አይሸፈንም)</option>
+            <option value="dip">ዓለም አቀፍ/ዲፕሎማቲክ ድርጅት (3(4)(ለ) - አይሸፈንም)</option>
             <option value="sole">በስሙ ድርጅት ከፍቶ የሚያሠራ ባለቤት/ሥራ መሪ (3(4)(ሐ))</option>
-            <option value="dual">የመንግሥት ሠራተኛ ሆኖ በግል የሚሠራ (አዋጅ 52(2))</option>
+            <option value="dual">የመንግሥት ሠራተኛ ሆኖ በግል የሚሠራ (52(2))</option>
           </select>
         </div>
         <div>
@@ -95,7 +103,7 @@
           <select id="regStatus" onchange="chkCov()">
             <option value="ok">ተመዝግቧል፤ መዋጮ ተከፍሏል</option>
             <option value="dis">ድርጅቱ ፈርሷል / አልተባበረም (መመሪያ 18.4–18.5)</option>
-            <option value="no">አልተመዘገበም (መጀመሪያ መመዝገብ አለበት)</option>
+            <option value="no">አልተመዘገበም</option>
           </select>
         </div>
       </div>
@@ -110,7 +118,7 @@
           <select id="dobMode" onchange="togDob()">
             <option value="full">ሙሉ የልደት ቀን (ቀን / ወር / ዓ.ም)</option>
             <option value="my">ወር እና ዓመት ብቻ (ቀን የሌለው - 29.4)</option>
-            <option value="yo">ዓመት ብቻ (ነሐሴ 30 $\rightarrow$ መስከረም 1 - 29.2)</option>
+            <option value="yo">ዓመት ብቻ (ነሐሴ 30 &rarr; መስከረም 1 - 29.2)</option>
             <option value="ao">ዕድሜ ብቻ (አንቀጽ 30)</option>
           </select>
         </div>
@@ -118,16 +126,16 @@
         <div><label>መደበኛ የጡረታ ዕድሜ</label><input type="number" id="retAge" value="60"></div>
       </div>
       <div id="dobF" class="grid" style="margin-top:9px">
-        <div><label>የልደት ዓመት</label><input type="number" id="dY" placeholder="1956"></div>
+        <div><label>የልደት ዓመት</label><input type="number" id="dY" placeholder="1958"></div>
         <div><label>ወር (1–13 EC / 1–12 GC)</label><input type="number" id="dM" min="1" max="13" placeholder="1-13"></div>
         <div id="dDW"><label>ቀን (1–31)</label><input type="number" id="dD" min="1" max="31" placeholder="1-30"></div>
       </div>
       <div id="dobY" class="grid" style="margin-top:9px;display:none">
-        <div><label>የልደት ዓመት ብቻ</label><input type="number" id="dYO" placeholder="1956"></div>
+        <div><label>የልደት ዓመት ብቻ</label><input type="number" id="dYO" placeholder="1958"></div>
       </div>
       <div id="dobA" class="grid" style="margin-top:9px;display:none">
         <div><label>የተመዘገበው ዕድሜ</label><input type="number" id="rAge" placeholder="28"></div>
-        <div><label>ቅጹ የተሞላበት ዓመት</label><input type="number" id="rYr" placeholder="1984"></div>
+        <div><label>ቅጹ የተሞላበት ዓመት</label><input type="number" id="rYr" placeholder="1986"></div>
       </div>
       <button class="btn" onclick="calcDOB()">የልደት ዘመንና መነሻ ቀን አስላ</button>
       <div id="dobOut"></div>
@@ -137,20 +145,22 @@
   <!-- TAB 2 -->
   <div id="t2" class="tc">
     <div class="card">
-      <h2>2. የአገልግሎት ዘመን ማስያ (አዋጅ 16–17 / መመሪያ 35–37)</h2>
-      <p class="muted">1 ዓመት = 360 ቀን (12×30)። አገልግሎት የሚቆጠረው <strong>15 ዓመት ከሞላበት ቀን ጀምሮ</strong> ነው (መመሪያ 37)።</p>
+      <h2>2. የአገልግሎት ዘመን ትንተና (አዋጅ 16–17 / መመሪያ 35–37)</h2>
+      <p class="muted">ከመቀጠሪያ ዕድሜ በፊት የተፈጸመ አገልግሎት <strong>15 ዓመት ከሞላበት ቀን ጀምሮ ብቻ</strong> ይቆጠራል (መመሪያ 37)።</p>
       <div class="box grid">
         <div><label>የልደት ቀን (15 ዓመት ለማረጋገጥ)</label><input id="srvDob" placeholder="YYYY-MM-DD"></div>
         <div>
-          <label>የስንብት ምክንያት</label>
+          <label>4. የጡረታ አበል የተጠየቀበት ምክንያት</label>
           <select id="sepReason">
-            <option value="age">ዕድሜ 60 በመሙላቱ</option>
-            <option value="vol">በራሱ ፈቃድ / ሌላ</option>
-            <option value="disc">በዲስፕሊን ጉድለት (25 ዓመት ቅድመ-ጡረታን ይከለክላል)</option>
-            <option value="inv">በጤና ጉድለት / የሥራ ላይ ጉዳት</option>
-            <option value="death">በሞት (ተተኪዎች)</option>
+            <option value="በእድሜ">በእድሜ</option>
+            <option value="በራስ ፍቃድ">በራስ ፍቃድ (25 ዓመት / 55 ዓመት)</option>
+            <option value="በዲስፕሊን">በዲስፕሊን ጉድለት (ቅድመ-ጡረታን ይከለክላል)</option>
+            <option value="በጤና ጉድለት">በጤና ጉድለት (ሕክምና ቦርድ)</option>
+            <option value="በስራ ላይ ጉዳት">በሥራ ላይ ጉዳት</option>
+            <option value="በሞት">በሞት (ተተኪዎች)</option>
           </select>
         </div>
+        <div><label>የምክንያት ቀን (ለምሳሌ 14/1/2018)</label><input id="reasonDate" placeholder="ቀን/ወር/ዓ.ም"></div>
       </div>
       <div id="srvRows"></div>
       <button class="btn btn-s" onclick="addSrv()">+ የሥራ ቦታ ጨምር</button>
@@ -185,8 +195,8 @@
           </thead>
           <tbody id="salBody"></tbody>
           <tfoot>
-            <tr style="background:#f8fafc;font-weight:700"><td>ድምር</td><td id="sum1" class="num">0.00</td><td id="sum2" class="num">0.00</td><td id="sum3" class="num">0.00</td></tr>
-            <tr style="background:#f1f5f9;font-weight:700"><td>አማካይ (Av)</td><td id="av1" class="num">0.00</td><td id="av2" class="num">0.00</td><td id="av3" class="num">0.00</td></tr>
+            <tr style="background:#f8fafc;font-weight:700"><td>ድምር (total)</td><td id="sum1" class="num">0.00</td><td id="sum2" class="num">0.00</td><td id="sum3" class="num">0.00</td></tr>
+            <tr style="background:#f1f5f9;font-weight:700"><td>አማካይ (Ave)</td><td id="av1" class="num">0.00</td><td id="av2" class="num">0.00</td><td id="av3" class="num">0.00</td></tr>
           </tfoot>
         </table>
       </div>
@@ -194,7 +204,7 @@
       <h3>የ25% ገደብ እና የተወሰደ አማካይ (አዋጅ 20(2))</h3>
       <div class="tbl-wrap">
         <table>
-          <thead><tr><th>ዓመት</th><th>Av</th><th>25% ገደብ</th><th>የተወሰደ አማካይ</th></tr></thead>
+          <thead><tr><th>ዓመት</th><th>ave</th><th>25%</th><th>የተወሰደ አማካይ</th></tr></thead>
           <tbody id="capBody"></tbody>
         </table>
       </div>
@@ -217,11 +227,11 @@
             <option value="reemp">5. እንደገና የተቀጠረ ጡረተኛ ማሻሻያ (52)</option>
           </select>
         </div>
-        <div><label>ዝቅተኛ ወርሃዊ አበል (ብር - አዋጅ 45)</label><input type="number" id="minPen" value="1500"></div>
+        <div><label>ዝቅተኛ ወርሃዊ አበል (በማሻሻያ - ብር)</label><input type="number" id="minPen" value="4669"></div>
         <div><label>ግል/ሲቪል አገልግሎት (ዓመት)</label><input type="number" step="0.0001" id="bNorm" value="0"></div>
         <div><label>መከላከያ/ፖሊስ (ዓመት - 1.65%)</label><input type="number" step="0.0001" id="bMil" value="0"></div>
         <div><label>የ36 ወር የተወሰደ አማካይ ደመወዝ</label><input type="number" step="0.01" id="bAvg" value="0"></div>
-        <div><label>የመጨረሻ ወር ደመወዝ (ለዳረጎት)</label><input type="number" step="0.01" id="bLast" value="0"></div>
+        <div><label>ለዳረጎት የሚያዝ የወር ደመወዝ</label><input type="number" step="0.01" id="bLast" value="0"></div>
       </div>
 
       <div id="injBox" class="box" style="display:none;margin-top:9px">
@@ -262,16 +272,19 @@
   <!-- TAB 5 -->
   <div id="t5" class="tc">
     <div class="card">
-      <h2>5. ውዝፍ አበል፣ የ5 ዓመት ይርጋ እና ተቀናሽ (አዋጅ 46–51)</h2>
+      <h2>5. ውዝፍ አበል፣ የ5 ዓመት ይርጋ እና የመዋጮ ተመላሽ (አዋጅ 46–51)</h2>
       <div class="grid">
         <div><label>መብቱ የተጀመረበት ቀን</label><input type="date" id="limS"></div>
         <div><label>ጥያቄው የቀረበበት ቀን</label><input type="date" id="limE"></div>
         <div><label>የፍርድ ቤት / ድርጅት መዘግየት (ቀናት - 48(3))</label><input type="number" id="limEx" value="0" min="0"></div>
         <div><label>የውዝፍ ወራት ብዛት</label><input type="number" id="arrMon" value="0" min="0"></div>
+        <div><label>የመዋጮ ተመላሽ መጠን (ካለ - ብር)</label><input type="number" id="refAmt" value="0" min="0" step="0.01"></div>
         <div><label>ያለአግባብ ክፍያ ዕዳ (1/3 ተቀናሽ - 50.2)</label><input type="number" id="debtAmt" value="0" min="0"></div>
         <div><label>የፍ/ቤት ቀለብ / ግብር ወርሃዊ ተቀናሽ (51)</label><input type="number" id="courtDed" value="0" min="0"></div>
+        <div><label>ውሳኔውን ያዘጋጀው ባለሙያ ስም</label><input id="prepName" value="Shambel Lamesgen Zewdie"></div>
+        <div><label>ውሳኔ የተዘጋጀበት ቀን</label><input id="prepDate" placeholder="ቀን/ወር/ዓ.ም"></div>
       </div>
-      <button class="btn" onclick="calcArr()">ይርጋና ውዝፍ አስላ</button>
+      <button class="btn" onclick="calcArr()">ይርጋ፣ ውዝፍ እና ተቀናሽ አስላ</button>
       <div id="arrOut"></div>
     </div>
   </div>
@@ -308,48 +321,61 @@
   <!-- TAB 7 -->
   <div id="t7" class="tc">
     <div class="card no-print">
-      <h2>7. ውሳኔ ማስቀመጥ፣ Excel Export እና Backup</h2>
+      <h2>7. ቅፅ ግ.ድ.ጡ/2.1፣ Excel Export እና Backup</h2>
       <button class="btn btn-ok" onclick="saveCase()">💾 መዝገቡን አስቀምጥ (Save)</button>
-      <button class="btn" onclick="exportExcel()">📥 Excel (.xls) አውርድ</button>
+      <button class="btn" onclick="exportExcel()">📥 ቅፅ ግ.ድ.ጡ/2.1 Excel (.xls)</button>
       <button class="btn btn-s" onclick="exportCSV()">📄 CSV (Mobile Excel)</button>
       <button class="btn btn-a" onclick="buildFinal();window.print()">🖨️ አትም / PDF</button>
     </div>
 
     <div class="card">
-      <h2>ሀ) ለባለመብቱ የሚሰጥ ውሳኔ ማሳወቂያ (መመሪያ 47)</h2>
-      <div id="benNotice" class="notice-box">ስሌቱ ሲጠናቀቅ እዚህ ይታያል።</div>
-    </div>
-
-    <div class="card">
-      <h2>ለ) የባለሙያ የስሌት ማጠቃለያ</h2>
-      <div id="officerSheet">-</div>
+      <div id="form21Box" class="form-21">ስሌቶቹ ሲጠናቀቁ የ **`ቅፅ ግ.ድ.ጡ/2.1`** የውሳኔ ቅጽ እዚህ ይዘጋጃል።</div>
     </div>
 
     <div class="card no-print">
-      <h2>ሐ) የተቀመጡ መዝገቦች እና የስልክ ↔ ኮምፒውተር Backup</h2>
+      <h2>የተቀመጡ መዝገቦች እና የስልክ ↔ ኮምፒውተር Backup</h2>
       <button class="btn btn-s btn-sm" onclick="exportBackup()">📤 Backup አውርድ (.json)</button>
       <label class="btn btn-s btn-sm" style="cursor:pointer;display:inline-flex">📥 Backup ጫን (.json)<input type="file" accept=".json" onchange="importBackup(event)" style="display:none"></label>
       <div class="tbl-wrap" id="savedList" style="margin-top:8px"></div>
     </div>
   </div>
+
+  <footer>
+    <strong>&copy; 2026 Developed by Shambel Lamesgen Zewdie</strong><br>
+    POESSA Pension Benefit Determination System (Proclamation No. 1268/2014 &amp; Directive No. 01/2016)
+  </footer>
 </div>
 
 <script>
-const S={cov:'መደበኛ የግል ድርጅት ሠራተኛ',dob:'-',startD:'-',normY:0,milY:0,totY:0,srvTxt:'-',s37:0,y1:Array(12).fill(0),y2:Array(12).fill(0),y3:Array(12).fill(0),av:[0,0,0],cap:[0,0,0],tak:[0,0,0],sum:[0,0,0],avg36:0,lastSal:0,benTitle:'-',monPen:0,grat:0,benNote:'-',arrTot:0,netMon:0,limNote:'-'};
+const S={cov:'መደበኛ የግል ድርጅት ሠራተኛ',dob:'-',dobY:0,dobM:0,dobD:0,startD:'-',normY:0,milY:0,totY:0,totYMD:{y:0,m:0,d:0},srvRows:[],srvTxt:'-',s37:0,y1:Array(12).fill(0),y2:Array(12).fill(0),y3:Array(12).fill(0),av:[0,0,0],cap:[0,0,0],tak:[0,0,0],sum:[0,0,0],avg36:0,lastSal:0,benTitle:'-',pctTot:0,pctExtra:0,calcPen:0,adjPen:0,monPen:0,grat:0,refAmt:0,benNote:'-',arrTot:0,netMon:0,limNote:'-'};
 const ecM=["","መስከረም","ጥቅምት","ኅዳር","ታኅሣሥ","ጥር","የካቲት","መጋቢት","ሚያዝያ","ግንቦት","ሰኔ","ሐምሌ","ነሐሴ","ጳጉሜን"];
 const gcM=["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
 const fm=n=>Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 
+function numToAmharic(amount){
+  const ones=["","አንድ","ሁለት","ሶስት","አራት","አምስት","ስድስት","ሰባት","ስምንት","ዘጠኝ"];
+  const tens=["","አስር","ሃያ","ሰላሳ","አርባ","ሀምሳ","ስልሳ","ሰባ","ሰማኒያ","ዘጠና"];
+  const under100=n=>{if(n===0)return"";if(n<10)return ones[n];if(n<20)return n===10?"አስር":"አስራ "+ones[n-10];const t=Math.floor(n/10),o=n%10;return tens[t]+(o?" "+ones[o]:"");};
+  const under1000=n=>{const h=Math.floor(n/100),r=n%100;return(h?ones[h]+" መቶ"+(r?" ":""):"")+under100(r);};
+  const intPart=Math.floor(amount||0), cents=Math.round(((amount||0)-intPart)*100);
+  if(intPart===0) return `ዜሮ ብር ከ ${String(cents).padStart(2,'0')}/100 ሳንቲም`;
+  let w="", n=intPart;
+  const mil=Math.floor(n/1000000); n%=1000000;
+  const tho=Math.floor(n/1000); n%=1000;
+  if(mil) w+=under1000(mil)+" ሚሊዮን ";
+  if(tho) w+=under1000(tho)+" ሺ ";
+  if(n) w+=under1000(n);
+  return `${w.trim()} ብር ከ ${String(cents).padStart(2,'0')}/100 ሳንቲም`;
+}
+
 function go(id,b){document.querySelectorAll('.tc').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tb').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');b.classList.add('active');if(id==='t7'){buildFinal();renderSaved();}}
 
 function chkCov(){
-  const c=document.getElementById('covStatus').value, r=document.getElementById('regStatus').value;
+  const c=document.getElementById('covStatus').value,r=document.getElementById('regStatus').value;
   S.cov=document.getElementById('covStatus').options[document.getElementById('covStatus').selectedIndex].text;
   const ok=(c==='ok'||c==='vol');
-  document.getElementById('covOut').innerHTML=ok?
-    `<div class="al ${r==='no'?'al-w':'al-ok'}"><strong>ሽፋን፦</strong> ${S.cov} — ይሸፈናል። ${r==='no'?'(መጀመሪያ ምዝገባ ያስፈልጋል)':''}</div>`:
-    `<div class="al al-er"><strong>ማስጠንቀቂያ፦</strong> በአዋጁ መሠረት አይሸፈንም / አይታሰብም!</div>`;
+  document.getElementById('covOut').innerHTML=ok?`<div class="al ${r==='no'?'al-w':'al-ok'}"><strong>ሽፋን፦</strong> ${S.cov} — ይሸፈናል።</div>`:`<div class="al al-er"><strong>ማስጠንቀቂያ፦</strong> በአዋጁ አይሸፈንም / አይታሰብም!</div>`;
 }
 chkCov();
 
@@ -362,44 +388,34 @@ function togDob(){
 }
 
 function calcDOB(){
-  const m=document.getElementById('dobMode').value, cal=document.getElementById('calType').value, target=parseInt(document.getElementById('retAge').value)||60;
-  const mn=cal==='EC'?ecM:gcM, maxM=cal==='EC'?13:12;
-  let by=0, r60='', r55='', rule='', dobISO='';
+  const m=document.getElementById('dobMode').value,cal=document.getElementById('calType').value,target=parseInt(document.getElementById('retAge').value)||60;
+  const mn=cal==='EC'?ecM:gcM,maxM=cal==='EC'?13:12;
+  let by=0,mo=0,da=0,r60='',r55='',rule='',dobISO='';
   if(m==='yo'||m==='ao'){
     by=m==='yo'?parseInt(document.getElementById('dYO').value):(parseInt(document.getElementById('rYr').value)-parseInt(document.getElementById('rAge').value));
     if(!by)return alert('ትክክለኛ ዓመት/ዕድሜ ያስገቡ');
-    rule=m==='yo'?'መመሪያ 29.2 (ዓመት ብቻ)':'መመሪያ 30 (ዕድሜ ብቻ)';
+    mo=12;da=30;rule=m==='yo'?'መመሪያ 29.2 (ዓመት ብቻ)':'መመሪያ 30 (ዕድሜ ብቻ)';
     r60=cal==='EC'?`መስከረም 1 ቀን ${by+target+1} ዓ.ም`:`Jan 1, ${by+target+1}`;
     r55=cal==='EC'?`መስከረም 1 ቀን ${by+55+1} ዓ.ም`:`Jan 1, ${by+55+1}`;
     dobISO=`${by}-12-30`;
   }else{
-    by=parseInt(document.getElementById('dY').value);
-    const mo=parseInt(document.getElementById('dM').value);
-    const da=m==='my'?2:parseInt(document.getElementById('dD').value);
+    by=parseInt(document.getElementById('dY').value);mo=parseInt(document.getElementById('dM').value);da=m==='my'?2:parseInt(document.getElementById('dD').value);
     if(!by||!mo||!da)return alert('ቀን፣ ወር እና ዓመት ይሙሉ');
     dobISO=`${by}-${String(mo).padStart(2,'0')}-${String(da).padStart(2,'0')}`;
-    if(da===1){
-      rule='መመሪያ 29.3 (1ኛ ቀን)';
-      r60=`${mn[mo]} 1 ቀን ${by+target} ${cal==='EC'?'ዓ.ም':''}`;
-      r55=`${mn[mo]} 1 ቀን ${by+55} ${cal==='EC'?'ዓ.ም':''}`;
-    }else{
-      rule='መመሪያ 29.4 (ከ2–30)';
-      let nm=mo+1, yo=0; if(nm>maxM){nm=1;yo=1;}
-      r60=`${mn[nm]} 1 ቀን ${by+target+yo} ${cal==='EC'?'ዓ.ም':''}`;
-      r55=`${mn[nm]} 1 ቀን ${by+55+yo} ${cal==='EC'?'ዓ.ም':''}`;
-    }
+    if(da===1){rule='መመሪያ 29.3 (1ኛ ቀን)';r60=`${mn[mo]} 1 ቀን ${by+target} ${cal==='EC'?'ዓ.ም':''}`;r55=`${mn[mo]} 1 ቀን ${by+55} ${cal==='EC'?'ዓ.ም':''}`;}
+    else{rule=m==='my'?'መመሪያ 29.4':'መመሪያ 29.4 (ከ2–30)';let nm=mo+1,yo=0;if(nm>maxM){nm=1;yo=1;}r60=`${mn[nm]} 1 ቀን ${by+target+yo} ${cal==='EC'?'ዓ.ም':''}`;r55=`${mn[nm]} 1 ቀን ${by+55+yo} ${cal==='EC'?'ዓ.ም':''}`;}
   }
-  S.dob=`${dobISO} (${cal})`; S.startD=r60;
+  S.dob=`${da} ቀን ${mo} ወር ${by} ${cal==='EC'?'ዓ.ም':''}`;S.dobY=by;S.dobM=mo;S.dobD=da;S.startD=r60;
   document.getElementById('srvDob').value=dobISO;
-  document.getElementById('dobOut').innerHTML=`<div class="al al-ok"><strong>የልደት ዓመት፦</strong> ${by} | <strong>የ${target} ዓመት መነሻ፦</strong> ${r60}<br><strong>የ25 ዓመት (55 ዓመት) መነሻ፦</strong> ${r55} <span class="muted">(${rule})</span></div>`;
+  document.getElementById('dobOut').innerHTML=`<div class="al al-ok"><strong>የልደት ዘመን፦</strong> ${S.dob} | <strong>የ${target} ዓመት መነሻ፦</strong> ${r60}<br><strong>የ25 ዓመት (55 ዓመት) መነሻ፦</strong> ${r55} <span class="muted">(${rule})</span></div>`;
 }
 
 function addSrv(){
-  const d=document.createElement('div'); d.className='box';
+  const d=document.createElement('div');d.className='box';
   d.innerHTML=`<div class="grid">
     <div><label>ዓይነት</label><select class="st"><option value="n">ግል / ሲቪል (1.25%)</option><option value="m">መከላከያ / ፖሊስ (1.65%)</option></select></div>
-    <div><label>ቅጥር (YYYY-MM-DD)</label><input class="ss" placeholder="2002-01-01"></div>
-    <div><label>ስንብት (YYYY-MM-DD)</label><input class="se" placeholder="2016-06-30"></div>
+    <div><label>መነሻ (YYYY-MM-DD)</label><input class="ss" placeholder="2005-01-01"></div>
+    <div><label>መድረሻ (YYYY-MM-DD)</label><input class="se" placeholder="2018-06-30"></div>
     <div><label>የተቋረጡ ቀናት</label><input type="number" class="sd" value="0" min="0"></div>
   </div><div style="text-align:right;margin-top:4px"><button class="btn btn-d" onclick="this.parentElement.parentElement.remove()">አጥፋ</button></div>`;
   document.getElementById('srvRows').appendChild(d);
@@ -412,36 +428,35 @@ const toD=o=>o.y*360+(o.m-1)*30+o.d;
 function calcSrv(){
   const dob=pYMD(document.getElementById('srvDob').value);
   const age15D=dob?(toD({y:dob.y+15,m:dob.m,d:dob.d})-1):0;
-  let nd=0, md=0, warn15=false;
+  let nd=0,md=0,warn15=false; S.srvRows=[];
   for(let r of document.querySelectorAll('#srvRows .box')){
-    const t=r.querySelector('.st').value, s=pYMD(r.querySelector('.ss').value), e=pYMD(r.querySelector('.se').value), ded=parseInt(r.querySelector('.sd').value)||0;
+    const t=r.querySelector('.st').value,sStr=r.querySelector('.ss').value,eStr=r.querySelector('.se').value,s=pYMD(sStr),e=pYMD(eStr),ded=parseInt(r.querySelector('.sd').value)||0;
     if(!s||!e)return alert('ቀናትን በ YYYY-MM-DD ያስገቡ');
-    let sd=toD(s)-1, ed=toD(e);
-    if(age15D && sd<age15D){sd=age15D;warn15=true;}
+    let sd=toD(s)-1,ed=toD(e);
+    if(age15D&&sd<age15D){sd=age15D;warn15=true;}
     const net=Math.max(0,(ed-sd)-ded);
-    if(t==='m')md+=net; else nd+=net;
+    if(t==='m')md+=net;else nd+=net;
+    S.srvRows.push({t,sStr,eStr,y:Math.floor(net/360),m:Math.floor((net%360)/30),d:net%30,days:net});
   }
-  const td=nd+md, f=x=>`${Math.floor(x/360)} ዓመት፣ ${Math.floor((x%360)/30)} ወር፣ ${x%30} ቀን (${(x/360).toFixed(3)})`;
-  S.normY=nd/360; S.milY=md/360; S.totY=td/360; S.srvTxt=f(td);
-  document.getElementById('bNorm').value=S.normY.toFixed(4);
-  document.getElementById('bMil').value=S.milY.toFixed(4);
+  const td=nd+md,f=x=>`${Math.floor(x/360)} ዓመት፣ ${Math.floor((x%360)/30)} ወር፣ ${x%30} ቀን`;
+  S.normY=nd/360;S.milY=md/360;S.totY=td/360;S.totYMD={y:Math.floor(td/360),m:Math.floor((td%360)/30),d:td%30};S.srvTxt=f(td);
+  document.getElementById('bNorm').value=S.normY.toFixed(4);document.getElementById('bMil').value=S.milY.toFixed(4);
   const sep=document.getElementById('sepReason').value;
-  let el=S.totY>=25?(sep==='disc'?'≥25 ዓመት (በዲስፕሊን ስለተሰናበተ በ60 ብቻ)':'ለ60 እና ለ55 ዓመት ቅድመ-ጡረታ ብቁ'):(S.totY>=10?'ለአበል ብቁ (≥10 ዓመት)':'ከ10 ዓመት በታች (ዳረጎት)');
-  document.getElementById('srvOut').innerHTML=`<div class="al al-ok"><strong>ግል/ሲቪል፦</strong> ${f(nd)}<br><strong>መከላከያ/ፖሊስ፦</strong> ${f(md)}<br><strong>ጠቅላላ፦</strong> ${f(td)}<br><strong>ብቁነት፦</strong> ${el}${warn15?'<br><span style="color:#92400e">ከ15 ዓመት በፊት የነበረው ጊዜ ተቀንሷል።</span>':''}</div>`;
+  let el=S.totY>=25?(sep==='በዲስፕሊን'?'≥25 ዓመት (በዲስፕሊን ስለተሰናበተ በ60 ብቻ)':'ለ60 እና ለ55 ዓመት ቅድመ-ጡረታ ብቁ'):(S.totY>=10?'ለአበል ብቁ (≥10 ዓመት)':'ከ10 ዓመት በታች (ዳረጎት)');
+  document.getElementById('srvOut').innerHTML=`<div class="al al-ok"><strong>ግል/ሲቪል፦</strong> ${f(nd)}<br><strong>መከላከያ/ፖሊስ፦</strong> ${f(md)}<br><strong>ጠቅላላ፦</strong> ${f(td)} (${S.totY.toFixed(3)} ዓመት)<br><strong>ብቁነት፦</strong> ${el}${warn15?'<br><span style="color:#92400e">ከ15 ዓመት በፊት የነበረው ጊዜ ተቀንሷል።</span>':''}</div>`;
 }
 
 (function(){
-  let h='';
-  for(let i=1;i<=12;i++)h+=`<tr><td>ወር ${i}</td><td><input type="number" class="m1" oninput="calcSal()"></td><td><input type="number" class="m2" oninput="calcSal()"></td><td><input type="number" class="m3" oninput="calcSal()"></td></tr>`;
+  let h='';for(let i=1;i<=12;i++)h+=`<tr><td>${i}</td><td><input type="number" class="m1" oninput="calcSal()"></td><td><input type="number" class="m2" oninput="calcSal()"></td><td><input type="number" class="m3" oninput="calcSal()"></td></tr>`;
   document.getElementById('salBody').innerHTML=h;
 })();
 
 function fillCol(c){const v=document.getElementById('f'+c).value;document.querySelectorAll('.m'+c).forEach(e=>e.value=v);calcSal();}
 function loadSample(){
   document.getElementById('s37').value=10005;
-  const c1=document.querySelectorAll('.m1'), c2=document.querySelectorAll('.m2'), c3=document.querySelectorAll('.m3');
-  c1[0].value=10005; for(let i=1;i<12;i++)c1[i].value=12006;
-  c2[0].value=12006; for(let i=1;i<12;i++)c2[i].value=15367.68;
+  const c1=document.querySelectorAll('.m1'),c2=document.querySelectorAll('.m2'),c3=document.querySelectorAll('.m3');
+  c1[0].value=10005;for(let i=1;i<12;i++)c1[i].value=12006;
+  c2[0].value=12006;for(let i=1;i<12;i++)c2[i].value=15367.68;
   for(let i=0;i<12;i++)c3[i].value=15367.68;
   calcSal();
 }
@@ -460,12 +475,12 @@ function calcSal(){
   S.cap=[c1,c2,c3];S.tak=[t1,t2,t3];S.avg36=r2((t1+t2+t3)/3);S.lastSal=Math.min(S.y3[11]||t3,c3);
   [1,2,3].forEach(k=>{document.getElementById('sum'+k).innerText=fm(S.sum[k-1]);document.getElementById('av'+k).innerText=fm(S.av[k-1]);});
   document.getElementById('capBody').innerHTML=`
-    <tr><td>1ኛ ዓመት</td><td class="num">${fm(S.av[0])}</td><td class="num">${fm(c1)}</td><td class="num"><strong>${fm(t1)}</strong></td></tr>
-    <tr><td>2ኛ ዓመት</td><td class="num">${fm(S.av[1])}</td><td class="num">${fm(c2)}</td><td class="num"><strong>${fm(t2)}</strong></td></tr>
-    <tr><td>3ኛ ዓመት</td><td class="num">${fm(S.av[2])}</td><td class="num">${fm(c3)}</td><td class="num"><strong>${fm(t3)}</strong></td></tr>
+    <tr><td>1</td><td class="num">${fm(S.av[0])}</td><td class="num">${fm(c1)}</td><td class="num"><strong>${fm(t1)}</strong></td></tr>
+    <tr><td>2</td><td class="num">${fm(S.av[1])}</td><td class="num">${fm(c2)}</td><td class="num"><strong>${fm(t2)}</strong></td></tr>
+    <tr><td>3</td><td class="num">${fm(S.av[2])}</td><td class="num">${fm(c3)}</td><td class="num"><strong>${fm(t3)}</strong></td></tr>
     <tr style="background:#d1fae5;font-weight:700"><td colspan="3">የ36 ወር የተወሰደ አማካይ ደመወዝ</td><td class="num">${fm(S.avg36)} ብር</td></tr>`;
   document.getElementById('bAvg').value=S.avg36;document.getElementById('bLast').value=S.lastSal;
-  document.getElementById('salOut').innerHTML=`<div class="al al-ok"><strong>36 ወር አማካይ፦</strong> ${fm(S.avg36)} ብር | <strong>የመጨረሻ ወር (ዳረጎት)፦</strong> ${fm(S.lastSal)} ብር</div>`;
+  document.getElementById('salOut').innerHTML=`<div class="al al-ok"><strong>36 ወር አማካይ፦</strong> ${fm(S.avg36)} ብር | <strong>ለዳረጎት የሚያዝ ደመወዝ፦</strong> ${fm(S.lastSal)} ብር</div>`;
 }
 
 function togBen(){
@@ -476,36 +491,41 @@ function togBen(){
 }
 
 function pctF(ny,my){
-  const tot=ny+my;if(tot<10)return{pct:0,txt:'<10 ዓመት'};
-  let exN=ny>=10?ny-10:0,exM=ny>=10?my:my-(10-ny),raw=30+(exN*1.25)+(exM*1.65),cap=Math.min(raw,70);
-  return{pct:cap,txt:`30% + (${exN.toFixed(2)}×1.25%) + (${exM.toFixed(2)}×1.65%) = ${cap.toFixed(2)}%`};
+  const tot=ny+my;if(tot<10)return{pct:0,ex:0,txt:'<10 ዓመት'};
+  let exN=ny>=10?ny-10:0,exM=ny>=10?my:my-(10-ny),ex=r2((exN*1.25)+(exM*1.65)),cap=Math.min(30+ex,70);
+  return{pct:cap,ex:r2(cap-30),txt:`30% + ${ex.toFixed(2)}% = ${cap.toFixed(2)}%`};
 }
 
 function calcBen(){
   const t=document.getElementById('bType').value,minP=parseFloat(document.getElementById('minPen').value)||0;
   const ny=parseFloat(document.getElementById('bNorm').value)||0,my=parseFloat(document.getElementById('bMil').value)||0;
   const avg=parseFloat(document.getElementById('bAvg').value)||0,last=parseFloat(document.getElementById('bLast').value)||avg,tot=ny+my;
-  let out='';S.monPen=0;S.grat=0;
+  let out='';S.monPen=0;S.grat=0;S.calcPen=0;S.adjPen=0;S.pctTot=0;S.pctExtra=0;
+
   if(t==='ret'||t==='inv'){
     if(tot>=10){
-      const r=pctF(ny,my);let p=r2(avg*(r.pct/100)),fl=false;if(p<minP){p=minP;fl=true;}
-      S.monPen=p;S.benTitle=t==='ret'?'የአገልግሎት ጡረታ አበል':'የጤና ጉድለት ጡረታ አበል';S.benNote=r.txt+(fl?' (ዝቅተኛ ወለል)':'');
-      out=`<div class="al al-ok"><strong>${S.benTitle}፦ ${fm(p)} ብር/ወር</strong><br>${S.benNote}</div>`;
+      const r=pctF(ny,my);const pRaw=r2(avg*(r.pct/100));const adj=pRaw<minP?r2(minP-pRaw):0;const pFin=r2(pRaw+adj);
+      S.pctTot=r.pct;S.pctExtra=r.ex;S.calcPen=pRaw;S.adjPen=adj;S.monPen=pFin;
+      S.benTitle=t==='ret'?'የአገልግሎት ጡረታ አበል':'የጤና ጉድለት ጡረታ አበል';S.benNote=r.txt;
+      out=`<div class="al al-ok"><strong>${S.benTitle}፦ ሀ) በስሌት ${fm(pRaw)} + ለ) በማሻሻያ ${fm(adj)} = ${fm(pFin)} ብር/ወር</strong><br>በፊደል፡ ${numToAmharic(pFin)}</div>`;
     }else{
-      const g=r2(tot*1.25*last);S.grat=g;S.benTitle=t==='ret'?'የአገልግሎት ዳረጎት':'የጤና ጉድለት ዳረጎት';S.benNote=`${tot.toFixed(3)}×1.25×${fm(last)}`;
-      out=`<div class="al al-in"><strong>${S.benTitle}፦ ${fm(g)} ብር</strong><br>${S.benNote}</div>`;
+      const y=S.totYMD.y||Math.floor(tot), m=S.totYMD.m||Math.floor((tot-y)*12), d=S.totYMD.d||0;
+      const gY=r2(y*1.25*last), gM=r2((m/12)*1.25*last), gD=r2((d/365)*1.25*last), g=(y+m+d>0)?r2(gY+gM+gD):r2(tot*1.25*last);
+      S.grat=g;S.calcPen=g;S.benTitle=t==='ret'?'የአገልግሎት ዳረጎት':'የጤና ጉድለት ዳረጎት';
+      S.benNote=`${y} ዓመት (${fm(gY)}) + ${m}/12 ወር (${fm(gM)}) + ${d}/365 ቀን (${fm(gD)})`;
+      out=`<div class="al al-in"><strong>${S.benTitle} (ለአንድ ጊዜ)፦ ${fm(g)} ብር</strong><br>${S.benNote}<br>በፊደል፡ ${numToAmharic(g)}</div>`;
     }
   }else if(t==='inj'){
     const isal=parseFloat(document.getElementById('injSal').value)||0,ipct=parseFloat(document.getElementById('injPct').value)||0;
     const cap=document.getElementById('injCap').value,comp=document.getElementById('injComp').value;
     if(ipct<10){S.benTitle='ጉዳት (<10%)';S.benNote='አይከፈልም (34)';out=`<div class="al al-er">ከ10% በታች ክፍያ የለውም።</div>`;}
     else if(cap==='unfit'){
-      const ip=r2(isal*0.47),sp=tot>=10?r2(avg*(pctF(ny,my).pct/100)):0,fin=Math.max(ip,sp,minP);
-      S.monPen=fin;S.benTitle='የሥራ ላይ ጉዳት ጡረታ';S.benNote=sp>ip?'የአገልግሎት ስለበለጠ (36(2))':'47% (36(1))';
-      out=`<div class="al al-ok"><strong>ወርሃዊ አበል፦ ${fm(fin)} ብር</strong> (47%=${fm(ip)} | አገልግሎት=${fm(sp)})</div>`;
+      const ip=r2(isal*0.47),sp=tot>=10?r2(avg*(pctF(ny,my).pct/100)):0,pRaw=Math.max(ip,sp),adj=pRaw<minP?r2(minP-pRaw):0,fin=r2(pRaw+adj);
+      S.calcPen=pRaw;S.adjPen=adj;S.monPen=fin;S.benTitle='የሥራ ላይ ጉዳት ጡረታ';S.benNote=sp>ip?'የአገልግሎት ስለበለጠ (36(2))':'47% (36(1))';
+      out=`<div class="al al-ok"><strong>በስሌት ${fm(pRaw)} + በማሻሻያ ${fm(adj)} = ${fm(fin)} ብር/ወር</strong><br>በፊደል፡ ${numToAmharic(fin)}</div>`;
     }else{
       if(comp==='yes'){S.benTitle='የጉዳት ዳረጎት';S.benNote='ካሣ ስላገኘ አይከፈልም (37(2))';out=`<div class="al al-er">${S.benNote}</div>`;}
-      else{const g=r2(isal*0.47*60*(ipct/100));S.grat=g;S.benTitle='የጉዳት ዳረጎት';S.benNote=`${fm(isal)}×47%×60×${ipct}%`;out=`<div class="al al-in"><strong>የጉዳት ዳረጎት፦ ${fm(g)} ብር</strong></div>`;}
+      else{const g=r2(isal*0.47*60*(ipct/100));S.grat=g;S.calcPen=g;S.benTitle='የጉዳት ዳረጎት';S.benNote=`${fm(isal)}×47%×60×${ipct}%`;out=`<div class="al al-in"><strong>የጉዳት ዳረጎት፦ ${fm(g)} ብር</strong><br>በፊደል፡ ${numToAmharic(g)}</div>`;}
     }
   }else if(t==='surv'){
     const why=document.getElementById('survWhy').value,oldP=parseFloat(document.getElementById('survOldP').value)||0;
@@ -514,13 +534,13 @@ function calcBen(){
     if(isG)base=r2(tot*1.25*last);else if(oldP>0)base=oldP;else if(why==='inj')base=Math.max(r2(avg*0.47),tot>=10?r2(avg*(pctF(ny,my).pct/100)):0,minP);else base=Math.max(r2(avg*(pctF(ny,my).pct/100)),minP);
     const pSp=sp?50:0,pC20=c20*20,pC30=c30*30,pParE=(!isG&&par>0)?((!sp&&c20===0&&c30===0)?20:15):0,rawP=pSp+pC20+pC30+(par*pParE),fac=rawP>100?(100/rawP):1,tp=r2(base*(Math.min(rawP,100)/100));
     if(isG)S.grat=tp;else S.monPen=tp;
-    S.benTitle=`የተተኪዎች ${isG?'ዳረጎት':'ጡረታ'}`;S.benNote=`መነሻ ${fm(base)} | ድምር ${rawP}%${rawP>100?' (Pro-rata 100%)':''}`;
-    out=`<div class="al al-ok"><strong>${S.benTitle}፦ ${fm(tp)} ብር</strong> (${S.benNote})</div>`;
+    S.calcPen=tp;S.benTitle=`የተተኪዎች ${isG?'ዳረጎት':'ጡረታ'}`;S.benNote=`መነሻ ${fm(base)} | ድምር ${rawP}%${rawP>100?' (Pro-rata 100%)':''}`;
+    out=`<div class="al al-ok"><strong>${S.benTitle}፦ ${fm(tp)} ብር</strong> (${S.benNote})<br>በፊደል፡ ${numToAmharic(tp)}</div>`;
   }else if(t==='reemp'){
     const prev=parseFloat(document.getElementById('prevPen').value)||0,ok=document.getElementById('reElig').value==='yes';
     const np=Math.max(r2(avg*(pctF(ny,my).pct/100)),minP),fin=(ok&&np>prev)?np:prev;
-    S.monPen=fin;S.benTitle='እንደገና የተቀጠረ ማሻሻያ';S.benNote=ok?(np>prev?'ተሻሽሏል':'ቀድሞው ይቀጥላል'):'በ60 ዓመት ይታያል';
-    out=`<div class="al al-ok"><strong>ወርሃዊ አበል፦ ${fm(fin)} ብር</strong></div>`;
+    S.calcPen=fin;S.monPen=fin;S.benTitle='እንደገና የተቀጠረ ማሻሻያ';S.benNote=ok?(np>prev?'ተሻሽሏል':'ቀድሞው ይቀጥላል'):'በ60 ዓመት ይታያል';
+    out=`<div class="al al-ok"><strong>ወርሃዊ አበል፦ ${fm(fin)} ብር</strong><br>በፊደል፡ ${numToAmharic(fin)}</div>`;
   }
   S.netMon=S.monPen;
   document.getElementById('benOut').innerHTML=out;
@@ -528,12 +548,13 @@ function calcBen(){
 
 function calcArr(){
   const s=document.getElementById('limS').value,e=document.getElementById('limE').value,ex=parseInt(document.getElementById('limEx').value)||0;
-  const mon=parseInt(document.getElementById('arrMon').value)||0,debt=parseFloat(document.getElementById('debtAmt').value)||0,cDed=parseFloat(document.getElementById('courtDed').value)||0;
+  const mon=parseInt(document.getElementById('arrMon').value)||0,ref=parseFloat(document.getElementById('refAmt').value)||0;
+  const debt=parseFloat(document.getElementById('debtAmt').value)||0,cDed=parseFloat(document.getElementById('courtDed').value)||0;
   let lm='ቀናት አልተሞሉም';
-  if(s&&e){const net=Math.floor((new Date(e)-new Date(s))/86400000)-ex;lm=`የተጣራ ${net} ቀናት (${(net/365.25).toFixed(2)} ዓመት) $\\rightarrow$ ${net>1826?'በ5 ዓመት ይርጋ ይታገዳል!':'በይርጋ ጊዜ ውስጥ ነው'}`;}
+  if(s&&e){const net=Math.floor((new Date(e)-new Date(s))/86400000)-ex;lm=`የተጣራ ${net} ቀናት (${(net/365.25).toFixed(2)} ዓመት) &rarr; ${net>1826?'በ5 ዓመት ይርጋ ይታገዳል!':'በይርጋ ጊዜ ውስጥ ነው'}`;}
   const ga=r2(mon*S.monPen),td=debt>0?r2(S.monPen/3):0,nm=Math.max(0,r2(S.monPen-td-cDed));
-  S.arrTot=ga;S.netMon=nm;S.limNote=lm;
-  document.getElementById('arrOut').innerHTML=`<div class="al al-in"><strong>ይርጋ፦</strong> ${lm}<br><strong>ውዝፍ (${mon} ወር)፦</strong> ${fm(ga)} ብር | <strong>1/3 ዕዳ፦</strong> ${fm(td)} | <strong>የተጣራ ወርሃዊ፦</strong> <strong>${fm(nm)} ብር</strong></div>`;
+  S.arrTot=ga;S.refAmt=ref;S.netMon=nm;S.limNote=lm;
+  document.getElementById('arrOut').innerHTML=`<div class="al al-in"><strong>ይርጋ፦</strong> ${lm}<br><strong>ውዝፍ (${mon} ወር)፦</strong> ${fm(ga)} ብር | <strong>መዋጮ ተመላሽ፦</strong> ${fm(ref)} ብር | <strong>የተጣራ ወርሃዊ፦</strong> <strong>${fm(nm)} ብር</strong></div>`;
 }
 
 const chks={
@@ -546,85 +567,102 @@ const chks={
 function renderChk(){document.getElementById('chkList').innerHTML=(chks[document.getElementById('chkSel').value]||[]).map(t=>`<label class="chk"><input type="checkbox"><span>${t}</span></label>`).join('');}
 renderChk();
 
+function splitBC(v){const tot=r2(v),b=Math.floor(tot),c=Math.round((tot-b)*100);return{b:b.toLocaleString(),c:String(c).padStart(2,'0')};}
+
 function buildFinal(){
-  const nm=document.getElementById('benName').value||'-',id=document.getElementById('benId').value||'-',org=document.getElementById('orgName').value||'-';
-  const pay=S.grat>0?`${fm(S.grat)} ብር (ዳረጎት)`:`${fm(S.netMon)} ብር / ወር`;
-  document.getElementById('benNotice').innerHTML=`
-    <div style="text-align:center;font-weight:700;color:var(--p);margin-bottom:6px">POESSA - የጡረታ አበል ውሳኔ ማሳወቂያ</div>
+  const nm=document.getElementById('benName').value||'-',tit=document.getElementById('benTitle').value||'-',sex=document.getElementById('benSex').value||'-';
+  const id=document.getElementById('benId').value||'-',station=document.getElementById('payStation').value||'-';
+  const rsn=document.getElementById('sepReason').value||'-',rd=document.getElementById('reasonDate').value||'-';
+  const prep=document.getElementById('prepName').value||'Shambel Lamesgen Zewdie',pdt=document.getElementById('prepDate').value||'-';
+  const finVal=S.grat>0?S.grat:S.netMon, words=numToAmharic(finVal);
+  const pSplit=S.grat>0?{b:'',c:''}:splitBC(S.monPen), gSplit=S.grat>0?splitBC(S.grat):{b:'',c:''}, rSplit=S.refAmt>0?splitBC(S.refAmt):{b:'',c:''};
+  const cSplit=S.grat>0?splitBC(S.calcPen):splitBC(S.calcPen), aSplit=S.adjPen>0?splitBC(S.adjPen):{b:'',c:''};
+
+  document.getElementById('form21Box').innerHTML=`
+    <div style="display:flex;justify-content:space-between;font-weight:700;font-size:.82rem"><span></span><span>ቅፅ ግ.ድ.ጡ/2.1</span></div>
+    <div style="text-align:center;font-weight:700;margin:4px 0 8px">
+      የግል ድርጅት ሠራተኞች ማህበራዊ ዋስትና አስተዳደር<br>የዋና ባለመብት አበል መወሰኛ ቅፅ
+    </div>
     <table>
-      <tr><th>ስም / መለያ</th><td>${nm} (${id})</td><th>ድርጅት</th><td>${org}</td></tr>
-      <tr><th>አበል ዓይነት</th><td><strong>${S.benTitle}</strong></td><th>መነሻ ቀን</th><td><strong>${S.startD}</strong></td></tr>
-      <tr><th>አገልግሎት</th><td>${S.srvTxt}</td><th>የተወሰነው ክፍያ</th><td><strong style="color:var(--ok)">${pay}</strong> ${S.arrTot>0?`| ውዝፍ: ${fm(S.arrTot)}`:''}</td></tr>
+      <tr><td colspan="4"><strong>የማህበራዊ ዋስትና መለያ ቁጥር፦</strong> ${id}</td></tr>
+      <tr><td colspan="2"><strong>1. የባለመብቱ/ዋ ሙሉ ስም፦</strong> ${nm}</td><td><strong>ማዕረግ፦</strong> ${tit}</td><td><strong>ፆታ፦</strong> ${sex}</td></tr>
+      <tr><td colspan="4"><strong>2. የልደት ዘመን፦</strong> ${S.dob}</td></tr>
+      <tr><td colspan="4"><strong>4. የጡረታ አበል የተጠየቀበት ምክንያት፦</strong> ${rsn} | <strong>የምክንያት ቀን፦</strong> ${rd}</td></tr>
     </table>
-    <p class="muted" style="margin-top:6px">ቅሬታ ካለ በ1 ዓመት ውስጥ ያቅርቡ (መመሪያ 59)። በየዓመቱ ሚያዝያ 1 – ግንቦት 30 በህይወት መኖርዎን ያረጋግጡ (55)።</p>`;
-  document.getElementById('officerSheet').innerHTML=`<p><strong>1. ልደት:</strong> ${S.dob} | <strong>2. አገልግሎት:</strong> ${S.srvTxt}<br><strong>3. ደመወዝ (S₃₇=${fm(S.s37)}):</strong> Av=[${S.av.map(fm).join(', ')}] | የተወሰደ=[${S.tak.map(fm).join(', ')}] | <strong>36ወር አማካይ=${fm(S.avg36)}</strong><br><strong>4. ውሳኔ:</strong> ${S.benTitle} (${S.benNote}) | <strong>5. ይርጋ/ውዝፍ:</strong> ${S.limNote}</p>`;
+    <table>
+      <tr><th colspan="6">5. የአገልግሎት ዘመን ትንተና</th></tr>
+      <tr><th>ዓይነት</th><th>መነሻ</th><th>መድረሻ</th><th>ዓ/ወ/ቀ</th><th>መቶኛ</th></tr>
+      <tr><td>የመጀመሪያ 10 ዓመት / ድምር</td><td>-</td><td>-</td><td>${S.srvTxt}</td><td>${S.pctTot.toFixed(2)}%</td></tr>
+    </table>
+    <table>
+      <tr><th colspan="4">6. የ36 ወራት አማካይ ደመወዝ (S₃₇ = ${fm(S.s37)})</th></tr>
+      <tr><th>ዓመት</th><th>Av</th><th>25%</th><th>የተወሰደ አማካይ</th></tr>
+      <tr><td>1ኛ ዓመት</td><td class="num">${fm(S.av[0])}</td><td class="num">${fm(S.cap[0])}</td><td class="num">${fm(S.tak[0])}</td></tr>
+      <tr><td>2ኛ ዓመት</td><td class="num">${fm(S.av[1])}</td><td class="num">${fm(S.cap[1])}</td><td class="num">${fm(S.tak[1])}</td></tr>
+      <tr><td>3ኛ ዓመት</td><td class="num">${fm(S.av[2])}</td><td class="num">${fm(S.cap[2])}</td><td class="num">${fm(S.tak[2])}</td></tr>
+      <tr><th colspan="3">የ36 ወራት አማካይ ደመወዝ</th><th class="num">${fm(S.avg36)}</th></tr>
+    </table>
+    <table>
+      <tr><th rowspan="2">7. የተወሰነው አበል</th><th colspan="2">የዘለቄታ ጡረታ አበል</th><th colspan="2">ዳረጎት</th><th colspan="2">የመዋጮ ተመላሽ</th></tr>
+      <tr><th>ብር</th><th>ሳ</th><th>ብር</th><th>ሳ</th><th>ብር</th><th>ሳ</th></tr>
+      <tr><td>ሀ. በስሌት</td><td class="num">${S.grat>0?'':cSplit.b}</td><td class="num">${S.grat>0?'':cSplit.c}</td><td class="num">${gSplit.b}</td><td class="num">${gSplit.c}</td><td class="num">${rSplit.b}</td><td class="num">${rSplit.c}</td></tr>
+      <tr><td>ለ. በማሻሻያ</td><td class="num">${aSplit.b}</td><td class="num">${aSplit.c}</td><td></td><td></td><td></td><td></td></tr>
+      <tr><th>ድምር</th><th class="num">${pSplit.b}</th><th class="num">${pSplit.c}</th><th class="num">${gSplit.b}</th><th class="num">${gSplit.c}</th><th class="num">${rSplit.b}</th><th class="num">${rSplit.c}</th></tr>
+    </table>
+    <p style="margin:8px 0"><strong>8.</strong> ከ <strong>${S.startD}</strong> ጀምሮ ${S.grat>0?'በአንድ ጊዜ':'በየወሩ'} <strong>${fm(finVal)}</strong> ብር (በፊደል <strong>${words}</strong>) በ <strong>${station}</strong> ክፍያ ጣቢያ እንዲከፈል ተወስኗል። ${S.arrTot>0?`ውዝፍ: ${fm(S.arrTot)} ብር።`:''}</p>
+    <p class="muted" style="margin:4px 0">ማብራሪያ፡ ${S.benNote} | ${S.limNote}</p>
+    <table>
+      <tr><th>10. ውሳኔውን ያዘጋጀው</th><th>ያረጋገጠው/ያፀደቀው</th><th>ያፀደቀው (≤50,000)</th><th>ያፀደቀው (>50,000)</th></tr>
+      <tr><td>ስም: ${prep}<br>ፊርማ: ________<br>ቀን: ${pdt}</td><td>ስም: ________<br>ፊርማ: ________<br>ቀን: ________</td><td>ስም: ________<br>ፊርማ: ________<br>ቀን: ________</td><td>ስም: ________<br>ፊርማ: ________<br>ቀን: ________</td></tr>
+    </table>
+    <p class="muted" style="text-align:right;margin-top:6px"><em>Developed by Shambel Lamesgen Zewdie</em></p>`;
 }
 
-const STORE='poessa_cases_v2';
+const STORE='poessa_cases_v3';
 function saveCase(){
   buildFinal();
   const list=JSON.parse(localStorage.getItem(STORE)||'[]');
   list.unshift({ts:new Date().toLocaleString(),benName:document.getElementById('benName').value||'-',benId:document.getElementById('benId').value||'-',orgName:document.getElementById('orgName').value||'-',S:{...S}});
-  localStorage.setItem(STORE,JSON.stringify(list));
-  renderSaved();
-  alert('መዝገቡ በተሳካ ሁኔታ ተቀምጧል!');
+  localStorage.setItem(STORE,JSON.stringify(list));renderSaved();alert('መዝገቡ ተቀምጧል!');
 }
-
 function renderSaved(){
   const list=JSON.parse(localStorage.getItem(STORE)||'[]');
   if(!list.length){document.getElementById('savedList').innerHTML='<p class="muted">እስካሁን የተቀመጠ መዝገብ የለም።</p>';return;}
-  document.getElementById('savedList').innerHTML=`<table><thead><tr><th>ቀን</th><th>ስም / መለያ</th><th>ውሳኔ</th><th>መጠን</th><th>ድርጊት</th></tr></thead><tbody>${list.map((c,i)=>`<tr><td>${c.ts}</td><td>${c.benName} (${c.benId})</td><td>${c.S.benTitle}</td><td class="num">${c.S.grat>0?fm(c.S.grat):fm(c.S.netMon)}</td><td><button class="btn btn-s btn-sm" onclick="loadCase(${i})">ጫን</button> <button class="btn btn-d" onclick="delCase(${i})">አጥፋ</button></td></tr>`).join('')}</tbody></table>`;
+  document.getElementById('savedList').innerHTML=`<table><thead><tr><th>ቀን</th><th>ስም (መለያ)</th><th>ውሳኔ</th><th>መጠን</th><th>ድርጊት</th></tr></thead><tbody>${list.map((c,i)=>`<tr><td>${c.ts}</td><td>${c.benName} (${c.benId})</td><td>${c.S.benTitle}</td><td class="num">${c.S.grat>0?fm(c.S.grat):fm(c.S.netMon)}</td><td><button class="btn btn-s btn-sm" onclick="loadCase(${i})">ጫን</button> <button class="btn btn-d" onclick="delCase(${i})">አጥፋ</button></td></tr>`).join('')}</tbody></table>`;
 }
-
 function loadCase(i){
-  const c=JSON.parse(localStorage.getItem(STORE)||'[]')[i]; if(!c)return;
+  const c=JSON.parse(localStorage.getItem(STORE)||'[]')[i];if(!c)return;
   Object.assign(S,c.S);
   document.getElementById('benName').value=c.benName;document.getElementById('benId').value=c.benId;document.getElementById('orgName').value=c.orgName;
   document.getElementById('s37').value=S.s37;
   const c1=document.querySelectorAll('.m1'),c2=document.querySelectorAll('.m2'),c3=document.querySelectorAll('.m3');
   for(let k=0;k<12;k++){c1[k].value=S.y1[k]||0;c2[k].value=S.y2[k]||0;c3[k].value=S.y3[k]||0;}
-  calcSal();
-  document.getElementById('bNorm').value=S.normY;document.getElementById('bMil').value=S.milY;
-  buildFinal(); alert('መዝገቡ ተጭኗል!');
+  calcSal();document.getElementById('bNorm').value=S.normY;document.getElementById('bMil').value=S.milY;buildFinal();alert('መዝገቡ ተጭኗል!');
 }
-
 function delCase(i){const l=JSON.parse(localStorage.getItem(STORE)||'[]');l.splice(i,1);localStorage.setItem(STORE,JSON.stringify(l));renderSaved();}
-
-function exportBackup(){
-  const data=localStorage.getItem(STORE)||'[]';
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
-  a.download='POESSA_Backup.json';a.click();
-}
-function importBackup(ev){
-  const f=ev.target.files[0];if(!f)return;
-  const r=new FileReader();r.onload=e=>{localStorage.setItem(STORE,e.target.result);renderSaved();alert('Backup ተጭኗል!');};r.readAsText(f);
-}
+function exportBackup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([localStorage.getItem(STORE)||'[]'],{type:'application/json'}));a.download='POESSA_Backup.json';a.click();}
+function importBackup(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{localStorage.setItem(STORE,e.target.result);renderSaved();alert('Backup ተጭኗል!');};r.readAsText(f);}
 
 function exportExcel(){
   buildFinal();
-  let rows='';for(let i=0;i<12;i++)rows+=`<tr><td>ወር ${i+1}</td><td>${S.y1[i]||0}</td><td>${S.y2[i]||0}</td><td>${S.y3[i]||0}</td></tr>`;
+  let rows='';for(let i=0;i<12;i++)rows+=`<tr><td>${i+1}</td><td>${S.y1[i]||0}</td><td>${S.y2[i]||0}</td><td>${S.y3[i]||0}</td></tr>`;
   const h=`<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body>
-    <h3>POESSA የጡረታ አበል ውሳኔ ቅጽ</h3>
-    <table border="1"><tr><th>ስም</th><td>${document.getElementById('benName').value||'-'}</td><th>መለያ</th><td>${document.getElementById('benId').value||'-'}</td></tr><tr><th>S37</th><td>${S.s37}</td><th>መነሻ ቀን</th><td>${S.startD}</td></tr><tr><th>አገልግሎት</th><td colspan="3">${S.srvTxt}</td></tr></table><br>
-    <table border="1"><tr><th>ወር</th><th>1ኛ ዓመት</th><th>2ኛ ዓመት</th><th>3ኛ ዓመት</th></tr>${rows}<tr><td><b>ድምር</b></td><td><b>${S.sum[0]}</b></td><td><b>${S.sum[1]}</b></td><td><b>${S.sum[2]}</b></td></tr><tr><td><b>Av</b></td><td><b>${S.av[0]}</b></td><td><b>${S.av[1]}</b></td><td><b>${S.av[2]}</b></td></tr></table><br>
-    <table border="1"><tr><th>${S.s37}</th><th>Av</th><th>25%</th><th>የተወሰደ አማካይ</th></tr><tr><td>1ኛ ዓመት</td><td>${S.av[0]}</td><td>${S.cap[0]}</td><td>${S.tak[0]}</td></tr><tr><td>2ኛ ዓመት</td><td>${S.av[1]}</td><td>${S.cap[1]}</td><td>${S.tak[1]}</td></tr><tr><td>3ኛ ዓመት</td><td>${S.av[2]}</td><td>${S.cap[2]}</td><td>${S.tak[2]}</td></tr><tr><td colspan="3"><b>36 ወር አማካይ</b></td><td><b>${S.avg36}</b></td></tr></table><br>
-    <table border="1"><tr><th>ውሳኔ</th><td>${S.benTitle}</td></tr><tr><th>ማብራሪያ</th><td>${S.benNote}</td></tr><tr><th>ወርሃዊ አበል</th><td>${S.monPen}</td></tr><tr><th>ዳረጎት</th><td>${S.grat}</td></tr><tr><th>ውዝፍ</th><td>${S.arrTot}</td></tr><tr><th>የተጣራ ወርሃዊ</th><td>${S.netMon}</td></tr></table></body></html>`;
+    ${document.getElementById('form21Box').innerHTML}<br/>
+    <table border="1"><tr><th>ወር</th><th>1ኛ ዓመት</th><th>2ኛ ዓመት</th><th>3ኛ ዓመት</th></tr>${rows}<tr><td><b>total</b></td><td><b>${S.sum[0]}</b></td><td><b>${S.sum[1]}</b></td><td><b>${S.sum[2]}</b></td></tr><tr><td><b>Ave</b></td><td><b>${S.av[0]}</b></td><td><b>${S.av[1]}</b></td><td><b>${S.av[2]}</b></td></tr></table></body></html>`;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+h],{type:'application/vnd.ms-excel;charset=utf-8'}));
-  a.download=`POESSA_${document.getElementById('benId').value||'Decision'}.xls`;a.click();
+  a.download=`Form_2_1_${document.getElementById('benId').value||'POESSA'}.xls`;a.click();
 }
-
 function exportCSV(){
   buildFinal();
-  let csv='POESSA የጡረታ ውሳኔ\n';
+  let csv='ቅፅ ግ.ድ.ጡ/2.1 - Developed by Shambel Lamesgen Zewdie\n';
   csv+=`ስም,${document.getElementById('benName').value||'-'},መለያ,${document.getElementById('benId').value||'-'}\n`;
-  csv+=`አገልግሎት,"${S.srvTxt}",መነሻ ቀን,"${S.startD}"\n\n`;
-  csv+='ወር,1ኛ ዓመት,2ኛ ዓመት,3ኛ ዓመት\n';
-  for(let i=0;i<12;i++)csv+=`ወር ${i+1},${S.y1[i]||0},${S.y2[i]||0},${S.y3[i]||0}\n`;
-  csv+=`ድምር,${S.sum[0]},${S.sum[1]},${S.sum[2]}\nአማካይ (Av),${S.av[0]},${S.av[1]},${S.av[2]}\n\n`;
-  csv+=`S37=${S.s37},Av,25%,የተወሰደ አማካይ\n1ኛ ዓመት,${S.av[0]},${S.cap[0]},${S.tak[0]}\n2ኛ ዓመት,${S.av[1]},${S.cap[1]},${S.tak[1]}\n3ኛ ዓመት,${S.av[2]},${S.cap[2]},${S.tak[2]}\n`;
-  csv+=`36 ወር አማካይ,,,${S.avg36}\n\nውሳኔ,${S.benTitle}\nወርሃዊ አበል,${S.monPen}\nዳረጎት,${S.grat}\nውዝፍ,${S.arrTot}\nየተጣራ ወርሃዊ,${S.netMon}\n`;
+  csv+=`አገልግሎት,"${S.srvTxt}",መነሻ ቀን,"${S.startD}"\n\nወር,1ኛ ዓመት,2ኛ ዓመት,3ኛ ዓመት\n`;
+  for(let i=0;i<12;i++)csv+=`${i+1},${S.y1[i]||0},${S.y2[i]||0},${S.y3[i]||0}\n`;
+  csv+=`total,${S.sum[0]},${S.sum[1]},${S.sum[2]}\nAve,${S.av[0]},${S.av[1]},${S.av[2]}\n\n`;
+  csv+=`S37=${S.s37},ave,25%,የተወሰደ\n1,${S.av[0]},${S.cap[0]},${S.tak[0]}\n2,${S.av[1]},${S.cap[1]},${S.tak[1]}\n3,${S.av[2]},${S.cap[2]},${S.tak[2]}\n`;
+  csv+=`36 ወር አማካይ,,,${S.avg36}\n\nውሳኔ,${S.benTitle}\nበስሌት,${S.calcPen}\nበማሻሻያ,${S.adjPen}\nወርሃዊ/ዳረጎት,${S.grat>0?S.grat:S.netMon}\nመዋጮ ተመላሽ,${S.refAmt}\n`;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
-  a.download=`POESSA_${document.getElementById('benId').value||'Decision'}.csv`;a.click();
+  a.download=`Form_2_1_${document.getElementById('benId').value||'POESSA'}.csv`;a.click();
 }
 </script>
 </body>
