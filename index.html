@@ -751,6 +751,24 @@ function exportCSV(){
     <h2>POESSA — የጡረታ አበል ውሳኔ ሲስተም (ቅፅ ግ.ድ.ጡ/2.1)</h2>
     <p style="font-weight:700;color:#063144;">Developed by Shambel Lamesgen Zewdie</p>
     <p>ይህ ሲስተም በፓስወርድ የተቆለፈ ነው። መጠቀም የሚፈልግ ማንኛውም ሰው ፈቃድ እና የመግቢያ ፓስወርድ ከባለቤቱ <strong>(Shambel Lamesgen Zewdie)</strong> መጠየቅ አለበት።</p>
+    <div style="display:flex;gap:8px;margin:10px 0 8px;flex-wrap:wrap;">
+      <a href="tel:+251900104869" style="flex:1;min-width:125px;padding:8px;background:#059669;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:.82rem;">📞 ስልክ<br><span style="font-size:.74rem;font-weight:400;">0900 10 48 69</span></a>
+      <a href="https://t.me/abelak1624" target="_blank" style="flex:1;min-width:125px;padding:8px;background:#0284c7;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:.82rem;">✈️ ቴሌግራም<br><span style="font-size:.74rem;font-weight:400;">@abelak1624</span></a>
+    </div>
+    <a href="mailto:abelaklamesgen@gmail.com?subject=POESSA%20Access%20Request" style="display:block;padding:8px;margin-bottom:12px;background:#475569;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:.8rem;">✉️ ኢሜይል: abelaklamesgen@gmail.com</a>
+    <div class="lock-row">
+      <input type="password" id="lockPassInput" placeholder="የመግቢያ ፓስወርድ ያስገቡ..." onkeydown="if(event.key==='Enter')unlockApp()">
+      <button type="button" onclick="togglePassVis()" style="padding:0 12px;border:1px solid #cbd5e1;border-radius:8px;background:#f1f5f9;cursor:pointer;">👁️</button>
+    </div>
+    <button type="button" onclick="unlockApp()" style="width:100%;padding:10px;background:#0b4f6c;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:.95rem;cursor:pointer;">ግባ (Unlock)</button>
+    <div id="lockErr" style="color:#991b1b;font-size:.82rem;margin-top:8px;font-weight:700;"></div>
+  </div>
+</div>
+  <div class="lock-card">
+    <div style="font-size:2.2rem;margin-bottom:4px;">🔒</div>
+    <h2>POESSA — የጡረታ አበል ውሳኔ ሲስተም (ቅፅ ግ.ድ.ጡ/2.1)</h2>
+    <p style="font-weight:700;color:#063144;">Developed by Shambel Lamesgen Zewdie</p>
+    <p>ይህ ሲስተም በፓስወርድ የተቆለፈ ነው። መጠቀም የሚፈልግ ማንኛውም ሰው ፈቃድ እና የመግቢያ ፓስወርድ ከባለቤቱ <strong>(Shambel Lamesgen Zewdie)</strong> መጠየቅ አለበት።</p>
    <div style="display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap;">
       <a href="tel:+251900104869" style="flex:1;min-width:130px;padding:9px 10px;background:#059669;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:.83rem;display:inline-block;">📞 ደውለው ይጠይቁ<br><span style="font-size:.76rem;font-weight:400;">0900 10 48 69</span></a>
       <a href="https://t.me/abelak1624" target="_blank" style="flex:1;min-width:130px;padding:9px 10px;background:#0284c7;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:.83rem;display:inline-block;">✈️ በቴሌግራም ይጠይቁ<br><span style="font-size:.76rem;font-weight:400;">@abelak1624</span></a>
@@ -868,7 +886,7 @@ function exportCSV(){
       <select id="extRegMo" onchange="renderExtSaved()">
         <option value="">ሁሉም ወራት</option>
         <option value="መስከረም">መስከረም</option><option value="ጥቅምት">ጥቅምት</option><option value="ኅዳር">ኅዳር</option>
-        <option value="ታኅሣሥ">ታኅሣሥ</option><option value="ጥር">ጥቅምት</option><option value="የካቲት">የካቲት</option>
+        <option value="ታኅሣሥ">ታኅሣሥ</option><option value="ጥር">ጥር</option>><option value="የካቲት">የካቲት</option>
         <option value="መጋቢት">መጋቢት</option><option value="ሚያዝያ">ሚያዝያ</option><option value="ግንቦት">ግንቦት</option>
         <option value="ሰኔ">ሰኔ</option><option value="ሐምሌ">ሐምሌ</option><option value="ነሐሴ">ነሐሴ</option><option value="ጳጉሜን">ጳጉሜን</option>
       </select>
