@@ -704,6 +704,338 @@ function exportCSV(){
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));
   a.download=`POESSA_${document.getElementById('benId').value||'Decision'}.csv`;a.click();
 }
+</script><!-- === ADD-ON: LOCK + MANUAL + 3-TIER SIGNATURES + MASTER REGISTRY (Developed by Shambel Lamesgen Zewdie) === -->
+<style>
+  body.locked > *:not(#lockOverlay):not(script):not(style) { display: none !important; }
+  body.manual-open > *:not(#adminBar):not(#manualGate):not(#hashModal):not(script):not(style) { display: none !important; }
+  #lockOverlay {
+    position: fixed; inset: 0; z-index: 999999;
+    background: linear-gradient(135deg, #063144, #0b4f6c);
+    display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto;
+  }
+  .lock-card {
+    background: #fff; color: #0f172a; width: 100%; max-width: 430px;
+    border-radius: 14px; padding: 22px 18px; box-shadow: 0 12px 32px rgba(0,0,0,.35); text-align: center;
+  }
+  .lock-card h2 { margin: 0 0 6px; color: #0b4f6c; font-size: 1.05rem; }
+  .lock-card p { margin: 6px 0 12px; font-size: .84rem; color: #475569; }
+  .lock-row { display: flex; gap: 6px; margin-bottom: 10px; }
+  .lock-row input { flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: .95rem; }
+  #adminBar {
+    background: #063144; color: #fff; padding: 7px 12px; font-size: .77rem;
+    display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+  }
+  #adminBar button {
+    background: #d97706; color: #fff; border: none; padding: 5px 9px;
+    border-radius: 6px; cursor: pointer; font-weight: 700; font-size: .75rem;
+  }
+  #hashModal {
+    position: fixed; inset: 0; z-index: 999998; background: rgba(0,0,0,.6);
+    display: none; align-items: center; justify-content: center; padding: 14px;
+  }
+  #manualGate { max-width: 920px; margin: 14px auto; padding: 0 10px 40px; }
+  .man-step { background: #f8fafc; border-left: 4px solid #0b4f6c; padding: 9px 12px; margin-bottom: 8px; border-radius: 6px; font-size: .87rem; }
+  canvas.sig-pad { width: 100%; height: 90px; border: 1.5px dashed #64748b; border-radius: 7px; background: #fff; touch-action: none; cursor: crosshair; }
+  .ext-sig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 8px; }
+  .ext-sig-print { border: 1px solid #94a3b8; padding: 8px; border-radius: 6px; text-align: center; font-size: .82rem; background: #fff; }
+  @media print {
+    #lockOverlay, #adminBar, #hashModal, #manualGate, .no-print { display: none !important; }
+    body.ext-print-reg #t7 > .card:not(#extRegistryCard) { display: none !important; }
+    body.ext-print-single #extRegistryCard, body.ext-print-single #extSignPanel { display: none !important; }
+  }
+</style>
+
+<div id="lockOverlay">
+  <div class="lock-card">
+    <div style="font-size:2.2rem;margin-bottom:4px;">🔒</div>
+    <h2>POESSA — የጡረታ አበል ውሳኔ ሲስተም (ቅፅ ግ.ድ.ጡ/2.1)</h2>
+    <p style="font-weight:700;color:#063144;">Developed by Shambel Lamesgen Zewdie</p>
+    <p>ይህ ሲስተም በፓስወርድ የተቆለፈ ነው። መጠቀም የሚፈልግ ማንኛውም ሰው ፈቃድ እና የመግቢያ ፓስወርድ ከባለቤቱ <strong>(Shambel Lamesgen Zewdie)</strong> መጠየቅ አለበት።</p>
+    <div class="lock-row">
+      <input type="password" id="lockPassInput" placeholder="የመግቢያ ፓስወርድ ያስገቡ..." onkeydown="if(event.key==='Enter')unlockApp()">
+      <button type="button" onclick="togglePassVis()" style="padding:0 12px;border:1px solid #cbd5e1;border-radius:8px;background:#f1f5f9;cursor:pointer;">👁️</button>
+    </div>
+    <button type="button" onclick="unlockApp()" style="width:100%;padding:10px;background:#0b4f6c;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:.95rem;cursor:pointer;">ግባ (Unlock)</button>
+    <div id="lockErr" style="color:#991b1b;font-size:.82rem;margin-top:8px;font-weight:700;"></div>
+  </div>
+</div>
+
+<div id="adminBar" class="no-print">
+  <span>🔓 ተከፍቷል | Developed by Shambel Lamesgen Zewdie</span>
+  <div style="display:flex;gap:5px;flex-wrap:wrap;">
+    <button type="button" style="background:#0284c7;" onclick="openManual()">📖 ማንዋል</button>
+    <button type="button" onclick="document.getElementById('hashModal').style.display='flex'">🔑 ፓስወርድ ፍጠር</button>
+    <button type="button" style="background:#dc2626;" onclick="lockNow()">🔒 ቆልፍ</button>
+  </div>
+</div>
+
+<div id="hashModal" class="no-print">
+  <div class="lock-card" style="text-align:left;">
+    <h2 style="text-align:center;">🔑 አዲስ ፓስወርድ መፍጠሪያ</h2>
+    <p>ለራስዎ ወይም ፈቃድ ለሰጡት ሰው አዲስ ፓስወርድ ይጻፉ፤ ከዚያ የተፈጠረውን <strong>Hash</strong> ኮፒ አድርገው GitHub ላይ <code>ALLOWED_HASHES</code> ውስጥ ያስገቡት።</p>
+    <input type="text" id="newPassGen" placeholder="አዲስ ፓስወርድ (ለምሳሌ Shambel@2026)" style="width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:7px;margin-bottom:8px;">
+    <button type="button" onclick="makeHash()" style="width:100%;padding:9px;background:#059669;color:#fff;border:none;border-radius:7px;font-weight:700;cursor:pointer;">Hash ፍጠር</button>
+    <textarea id="hashOut" readonly rows="3" style="width:100%;margin-top:8px;padding:7px;font-size:.78rem;border:1px solid #cbd5e1;border-radius:7px;" placeholder="የተፈጠረው Hash እዚህ ይታያል..."></textarea>
+    <div style="display:flex;gap:6px;margin-top:8px;">
+      <button type="button" onclick="copyHash()" style="flex:1;padding:8px;background:#0b4f6c;color:#fff;border:none;border-radius:7px;font-weight:700;cursor:pointer;">📋 ኮፒ</button>
+      <button type="button" onclick="document.getElementById('hashModal').style.display='none'" style="flex:1;padding:8px;background:#475569;color:#fff;border:none;border-radius:7px;font-weight:700;cursor:pointer;">ዝጋ</button>
+    </div>
+  </div>
+</div>
+
+<div id="manualGate">
+  <div style="background:#fff;border-radius:12px;padding:18px;border:1px solid #cbd5e1;box-shadow:0 2px 6px rgba(0,0,0,.06);">
+    <h2 style="margin:0 0 8px;color:#0b4f6c;border-bottom:2px solid #e2e8f0;padding-bottom:6px;">📖 ከመጀመሩ በፊት፡ የሲስተሙ አጠቃቀም ሙሉ ማንዋል</h2>
+    <p style="font-size:.86rem;color:#334155;">ይህ ሲስተም <strong>በአዋጅ ቁጥር 1268/2014</strong> እና <strong>በመመሪያ ቁጥር 01/2016</strong> መሠረት የጡረታ አበል ውሳኔዎችን (<strong>ቅፅ ግ.ድ.ጡ/2.1</strong>) ለመወሰን፣ በ3 ደረጃ <strong>(የወሰነው ባለሙያ፣ ያረጋገጠው እና ያፀደቀው)</strong> ስም፣ ቀንና ፊርማ ለማረጋገጥ እና ሁሉንም ውሳኔዎች በወር/ዓ.ም በመረጃ ቋት፣ በExcel እና በPDF ለማውጣት ተዘጋጅቷል። (Developed by Shambel Lamesgen Zewdie)</p>
+    <div class="man-step"><strong>1. መረጃና ልደት (ታብ 1)፦</strong> የባለመብቱን ሙሉ ስም፣ ማዕረግ፣ ፆታ፣ መለያ ቁጥር፣ የምክንያት ቀን፣ ድርጅት እና የልደት ዘመን ይሙሉ።</div>
+    <div class="man-step"><strong>2. አገልግሎት (ታብ 2)፦</strong> የግል/ሲቪል (1.25%) እና የመከላከያ/ፖሊስ (1.65%) አገልግሎትን ያስሉ (ከ15 ዓመት ዕድሜ በፊት ያለው ይቀነሳል)።</div>
+    <div class="man-step"><strong>3. 36 ወር Excel (ታብ 3)፦</strong> የ37ኛ ወር (S₀) እና የ36 ወራት ደመወዝ ይሙሉ (የ25% ገደብ በራሱ ይሰላል)።</div>
+    <div class="man-step"><strong>4. አበል ስሌት (ታብ 4)፦</strong> የአገልግሎት፣ የጤና ጉድለት፣ የሥራ ላይ ጉዳት (≥10% / 47%)፣ የተተኪዎች (50%/20%/30%/15% + 100% Pro-rata) እና ዳረጎት ያስሉ።</div>
+    <div class="man-step"><strong>5. ውዝፍና ይርጋ (ታብ 5)፦</strong> የ5 ዓመት ይርጋ (አዋጅ 48)፣ ውዝፍ፣ 1/3 ተመላሽ እና የፍርድ ቤት ተቀናሽ ያስሉ።</div>
+    <div class="man-step"><strong>6. ማስረጃና ቅሬታ (ታብ 6)፦</strong> የቀረቡ ማስረጃዎችን ቼክ ያድርጉና የቅሬታ ቀነ-ገደቦችን ይመልከቱ።</div>
+    <div class="man-step"><strong>7. ቅፅ 2.1፣ ፊርማ እና ማህደር (ታብ 7)፦</strong> የውሳኔ ቀን/ወር/ዓ.ም፣ የወሰነው ባለሙያ፣ ያረጋገጠው እና ያፀደቀው ስም፣ ቀንና በጣት የሚፈረም ፊርማ ሞልተው Save ሲሉ በቋሚ ማህደር ይቀመጣል፤ በወርና ዓ.ም አጣርተው ወደ Excel እና PDF ማውጣት ይችላሉ!</div>
+    <button type="button" onclick="startApp()" style="width:100%;padding:12px;background:#059669;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:.98rem;cursor:pointer;margin-top:8px;">▶️ ማንዋሉን አንብቤያለሁ — ሲስተሙን ጀምር</button>
+  </div>
+</div>
+
+<!-- 3-TIER SIGNATURE & REGISTRY EXTENSION (Moved into Tab 7 by JS) -->
+<div id="extSignPanel" class="card no-print">
+  <h2>7.2 የውሳኔ ቀን፣ የማስረጃ ማስታወሻ፣ የወሰነው ባለሙያ፣ ያረጋገጠው እና ያፀደቀው (ስም፣ ፊርማ እና ቀን)</h2>
+  <div class="grid">
+    <div><label>የውሳኔ ቀን (1–30)</label><input type="number" id="extDecDay" min="1" max="30" placeholder="ለምሳሌ 4" oninput="renderExtSigPrint()"></div>
+    <div>
+      <label>የውሳኔ ወር</label>
+      <select id="extDecMonth" onchange="renderExtSigPrint()">
+        <option value="መስከረም">መስከረም</option><option value="ጥቅምት">ጥቅምት</option><option value="ኅዳር">ኅዳር</option>
+        <option value="ታኅሣሥ">ታኅሣሥ</option><option value="ጥር">ጥር</option><option value="የካቲት">የካቲት</option>
+        <option value="መጋቢት">መጋቢት</option><option value="ሚያዝያ">ሚያዝያ</option><option value="ግንቦት">ግንቦት</option>
+        <option value="ሰኔ">ሰኔ</option><option value="ሐምሌ">ሐምሌ</option><option value="ነሐሴ">ነሐሴ</option><option value="ጳጉሜን">ጳጉሜን</option>
+      </select>
+    </div>
+    <div><label>ዓመተ ምህረት (ዓ.ም)</label><input type="number" id="extDecYear" value="2019" oninput="renderExtSigPrint()"></div>
+  </div>
+  <div style="margin-top:8px">
+    <label>የቀረቡ ማስረጃዎች ማስታወሻ (ከታብ 6 ቼክሊስት ጋር አብሮ ይቀመጣል)</label>
+    <textarea id="extEvNote" rows="2" placeholder="ለምሳሌ፡ የቅጥርና ስንብት ደብዳቤ፣ የ36 ወር ደመወዝ፣ መታወቂያ ተሟልቷል..." oninput="renderExtSigPrint()"></textarea>
+  </div>
+  <div class="ext-sig-grid">
+    <div class="box">
+      <h3 style="margin:0 0 6px;font-size:.9rem">1) የወሰነው ባለሙያ</h3>
+      <label>ሙሉ ስም</label><input id="extDecName" placeholder="ስም" oninput="renderExtSigPrint()">
+      <label style="margin-top:5px">ቀን (ቀን/ወር/ዓ.ም)</label><input id="extDecDate" placeholder="04/04/2019" oninput="renderExtSigPrint()">
+      <label style="margin-top:5px">ፊርማ (በጣት / በማውዝ ይፈርሙ)</label>
+      <canvas id="sigDec" class="sig-pad" width="280" height="90"></canvas>
+      <button type="button" class="btn btn-s btn-sm" onclick="clearExtSig('sigDec')">ፊርማ አጽዳ</button>
+    </div>
+    <div class="box">
+      <h3 style="margin:0 0 6px;font-size:.9rem">2) ያረጋገጠው</h3>
+      <label>ሙሉ ስም</label><input id="extVerName" placeholder="ስም" oninput="renderExtSigPrint()">
+      <label style="margin-top:5px">ቀን (ቀን/ወር/ዓ.ም)</label><input id="extVerDate" placeholder="04/04/2019" oninput="renderExtSigPrint()">
+      <label style="margin-top:5px">ፊርማ (በጣት / በማውዝ ይፈርሙ)</label>
+      <canvas id="sigVer" class="sig-pad" width="280" height="90"></canvas>
+      <button type="button" class="btn btn-s btn-sm" onclick="clearExtSig('sigVer')">ፊርማ አጽዳ</button>
+    </div>
+    <div class="box">
+      <h3 style="margin:0 0 6px;font-size:.9rem">3) ያፀደቀው</h3>
+      <label>ሙሉ ስም</label><input id="extAppName" placeholder="ስም" oninput="renderExtSigPrint()">
+      <label style="margin-top:5px">ቀን (ቀን/ወር/ዓ.ም)</label><input id="extAppDate" placeholder="04/04/2019" oninput="renderExtSigPrint()">
+      <label style="margin-top:5px">ፊርማ (በጣት / በማውዝ ይፈርሙ)</label>
+      <canvas id="sigApp" class="sig-pad" width="280" height="90"></canvas>
+      <button type="button" class="btn btn-s btn-sm" onclick="clearExtSig('sigApp')">ፊርማ አጽዳ</button>
+    </div>
+  </div>
+  <div style="margin-top:8px">
+    <button type="button" class="btn btn-ok" onclick="saveExtCase()">💾 ውሳኔውን ከማስረጃና ፊርማ ጋር በቋሚ ማህደር አስቀምጥ</button>
+    <button type="button" class="btn btn-a" onclick="printSingleWithSig()">🖨️ ቅፅ 2.1 ከፊርማ ጋር Print / PDF</button>
+  </div>
+</div>
+
+<div id="extSigPrintCard" class="card">
+  <div id="extSigPrintBlock"></div>
+</div>
+
+<div id="extRegistryCard" class="card">
+  <h2>7.3 ከዚህ በፊት የተወሰኑ የጡረታ አበል ውሳኔዎች ቋሚ መረጃ ቋት (Master Registry)</h2>
+  <div class="grid no-print" style="margin-bottom:8px">
+    <div><label>ፈልግ (ስም / መለያ / ድርጅት / ባለሙያ)</label><input id="extRegSearch" placeholder="ይፈልጉ..." oninput="renderExtSaved()"></div>
+    <div><label>በዓመተ ምህረት (ዓ.ም) አጣራ</label><input id="extRegYr" placeholder="ሁሉም (ለምሳሌ 2019)" oninput="renderExtSaved()"></div>
+    <div>
+      <label>በወር አጣራ</label>
+      <select id="extRegMo" onchange="renderExtSaved()">
+        <option value="">ሁሉም ወራት</option>
+        <option value="መስከረም">መስከረም</option><option value="ጥቅምት">ጥቅምት</option><option value="ኅዳር">ኅዳር</option>
+        <option value="ታኅሣሥ">ታኅሣሥ</option><option value="ጥር">ጥቅምት</option><option value="የካቲት">የካቲት</option>
+        <option value="መጋቢት">መጋቢት</option><option value="ሚያዝያ">ሚያዝያ</option><option value="ግንቦት">ግንቦት</option>
+        <option value="ሰኔ">ሰኔ</option><option value="ሐምሌ">ሐምሌ</option><option value="ነሐሴ">ነሐሴ</option><option value="ጳጉሜን">ጳጉሜን</option>
+      </select>
+    </div>
+  </div>
+  <div class="no-print" style="margin-bottom:8px">
+    <button type="button" class="btn" onclick="exportExtExcel()">📊 ሁሉንም ውሳኔዎች ወደ Excel (.xls) አውርድ</button>
+    <button type="button" class="btn btn-s" onclick="exportExtCSV()">📄 ሁሉንም ወደ CSV አውርድ</button>
+    <button type="button" class="btn btn-a" onclick="printExtRegistry()">🖨️ የውሳኔዎች መዝገብ PDF / Print</button>
+    <button type="button" class="btn btn-s" onclick="exportExtBackup()">📤 Backup (.json)</button>
+    <label class="btn btn-s" style="cursor:pointer;display:inline-flex">📥 Backup ጫን<input type="file" accept=".json" onchange="importExtBackup(event)" style="display:none"></label>
+  </div>
+  <div class="tbl-wrap" id="extSavedList"></div>
+</div>
+
+<script>
+(function(){
+  // Put adminBar at top of body, and move Sign/Registry cards cleanly into Tab 7
+  const bar = document.getElementById('adminBar');
+  if(bar && document.body.firstChild !== bar) document.body.insertBefore(bar, document.body.firstChild);
+  const t7 = document.getElementById('t7') || document.querySelectorAll('.tc')[6];
+  if(t7){
+    t7.appendChild(document.getElementById('extSignPanel'));
+    t7.appendChild(document.getElementById('extSigPrintCard'));
+    t7.appendChild(document.getElementById('extRegistryCard'));
+  }
+  document.body.classList.add('locked','manual-open');
+})();
+
+// === LOCK & MANUAL ===
+const ALLOWED_HASHES = [
+  "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92" // ጊዜያዊ ፓስወርድ: 123456
+];
+const LOCK_KEY = "poessa_unlocked_hash_v1";
+
+async function sha256(str){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");}
+function showUnlocked(){document.body.classList.remove("locked");document.getElementById("lockOverlay").style.display="none";}
+function startApp(){document.body.classList.remove("manual-open");window.scrollTo(0,0);renderExtSigPrint();renderExtSaved();}
+function openManual(){document.body.classList.add("manual-open");window.scrollTo(0,0);}
+function lockNow(){sessionStorage.removeItem(LOCK_KEY);document.getElementById("lockPassInput").value="";document.getElementById("lockErr").textContent="";document.body.classList.add("locked","manual-open");document.getElementById("lockOverlay").style.display="flex";}
+function togglePassVis(){const i=document.getElementById("lockPassInput");i.type=i.type==="password"?"text":"password";}
+async function unlockApp(){
+  const v=document.getElementById("lockPassInput").value,e=document.getElementById("lockErr");
+  if(!v){e.textContent="እባክዎ ፓስወርድ ያስገቡ!";return;}
+  try{
+    const h=await sha256(v);
+    if(ALLOWED_HASHES.includes(h)){sessionStorage.setItem(LOCK_KEY,h);e.textContent="";showUnlocked();}
+    else e.textContent="❌ የተሳሳተ ፓስወርድ! እባክዎ የሲስተሙን ባለቤት (Shambel Lamesgen Zewdie) ይጠይቁ።";
+  }catch(err){e.textContent="ስህተት ተፈጥሯል፤ በ HTTPS ሊንክ ይክፈቱ።";}
+}
+async function makeHash(){const p=document.getElementById("newPassGen").value;if(!p)return alert("ፓስወርድ ይጻፉ!");document.getElementById("hashOut").value=`"${await sha256(p)}"`;}
+function copyHash(){const t=document.getElementById("hashOut");if(!t.value)return;t.select();navigator.clipboard?.writeText(t.value);alert("Hash ተኮፕቷል!");}
+(function(){const s=sessionStorage.getItem(LOCK_KEY);if(s&&ALLOWED_HASHES.includes(s))showUnlocked();})();
+
+// === SIGNATURE PADS ===
+const extSigDirty={};
+function initExtSig(id){
+  const c=document.getElementById(id),ctx=c.getContext("2d");
+  ctx.lineWidth=2;ctx.lineCap="round";ctx.strokeStyle="#0f172a";
+  let draw=false;
+  const pos=e=>{const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*(c.width/r.width),y:(e.clientY-r.top)*(c.height/r.height)};};
+  c.addEventListener("pointerdown",e=>{draw=true;extSigDirty[id]=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
+  c.addEventListener("pointermove",e=>{if(!draw)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();});
+  window.addEventListener("pointerup",()=>{if(draw){draw=false;renderExtSigPrint();}});
+}
+function clearExtSig(id){const c=document.getElementById(id);c.getContext("2d").clearRect(0,0,c.width,c.height);extSigDirty[id]=false;renderExtSigPrint();}
+function getExtSig(id){return extSigDirty[id]?document.getElementById(id).toDataURL("image/png"):"";}
+["sigDec","sigVer","sigApp"].forEach(initExtSig);
+
+function getExtEv(){
+  const chks=Array.from(document.querySelectorAll('#t6 input[type="checkbox"]:checked, #chkList input[type="checkbox"]:checked')).map(c=>c.parentElement?.innerText?.trim()||c.value).filter(Boolean);
+  const note=document.getElementById('extEvNote').value.trim();
+  if(note)chks.push(note);
+  return chks.length?chks.join('፤ '):'ማስረጃ አልተመረጠም';
+}
+
+function renderExtSigPrint(){
+  const dd=document.getElementById('extDecDay').value||'-',dm=document.getElementById('extDecMonth').value||'-',dy=document.getElementById('extDecYear').value||'-';
+  const decN=document.getElementById('extDecName').value||'-',decD=document.getElementById('extDecDate').value||'-',decS=getExtSig('sigDec');
+  const verN=document.getElementById('extVerName').value||'-',verD=document.getElementById('extVerDate').value||'-',verS=getExtSig('sigVer');
+  const appN=document.getElementById('extAppName').value||'-',appD=document.getElementById('extAppDate').value||'-',appS=getExtSig('sigApp');
+  const box=(t,n,d,s)=>`<div class="ext-sig-print"><div class="muted">${t}</div>${s?`<img src="${s}" style="height:40px;display:block;margin:4px auto;">`:'<div style="height:36px;border-bottom:1px solid #999;margin:4px 12px;"></div>'}<strong>${n}</strong><br><span class="muted">ቀን: ${d}</span></div>`;
+  document.getElementById('extSigPrintBlock').innerHTML=`
+    <div style="font-size:.84rem;margin-bottom:6px"><strong>የውሳኔ ቀን፦</strong> ${dd} ${dm} ${dy} ዓ.ም | <strong>የቀረቡ ማስረጃዎች፦</strong> ${getExtEv()}</div>
+    <div class="ext-sig-grid">${box('የወሰነው ባለሙያ',decN,decD,decS)}${box('ያረጋገጠው',verN,verD,verS)}${box('ያፀደቀው',appN,appD,appS)}</div>`;
+}
+
+// === MASTER REGISTRY ===
+const EXT_STORE='poessa_master_registry_v1';
+function saveExtCase(){
+  renderExtSigPrint();
+  const g=id=>document.getElementById(id)?.value||'';
+  const sObj=(typeof S!=='undefined')?JSON.parse(JSON.stringify(S)):{};
+  const payTxt=sObj.grat>0?`${Number(sObj.grat).toFixed(2)} (ዳረጎት)`:`${Number(sObj.netMon||sObj.monPen||0).toFixed(2)}/ወር`;
+  const rec={
+    id:Date.now(),
+    decDay:g('extDecDay')||'-', decMonth:g('extDecMonth')||'-', decYear:g('extDecYear')||'-',
+    benName:g('benName')||'-', titlePref:g('benTitlePref')||'', sex:g('benSex')||'-',
+    benId:g('benId')||'-', orgName:g('orgName')||'-', reasonDate:g('reasonDate')||'-',
+    srvTxt:sObj.srvTxt||'-', avg36:sObj.avg36||0, benTitle:sObj.benTitle||'-', payTxt:payTxt,
+    evidence:getExtEv(), evNote:g('extEvNote'),
+    decBy:{name:g('extDecName')||'-',date:g('extDecDate')||'-',sig:getExtSig('sigDec')},
+    verBy:{name:g('extVerName')||'-',date:g('extVerDate')||'-',sig:getExtSig('sigVer')},
+    appBy:{name:g('extAppName')||'-',date:g('extAppDate')||'-',sig:getExtSig('sigApp')},
+    S:sObj
+  };
+  const list=JSON.parse(localStorage.getItem(EXT_STORE)||'[]');
+  list.unshift(rec);
+  localStorage.setItem(EXT_STORE,JSON.stringify(list));
+  renderExtSaved();
+  alert('ውሳኔው ከማስረጃና ከ3ቱ ፊርማዎች ጋር በቋሚ ማህደር ተቀምጧል!');
+}
+
+function getExtFiltered(){
+  const list=JSON.parse(localStorage.getItem(EXT_STORE)||'[]');
+  const q=(document.getElementById('extRegSearch').value||'').toLowerCase();
+  const yr=(document.getElementById('extRegYr').value||'').trim();
+  const mo=document.getElementById('extRegMo').value;
+  return list.filter(c=>{
+    const txt=`${c.benName} ${c.benId} ${c.orgName} ${c.decBy?.name} ${c.verBy?.name} ${c.appBy?.name}`.toLowerCase();
+    return (!q||txt.includes(q)) && (!yr||String(c.decYear).includes(yr)) && (!mo||c.decMonth===mo);
+  });
+}
+
+function renderExtSaved(){
+  const list=getExtFiltered();
+  if(!list.length){document.getElementById('extSavedList').innerHTML='<p class="muted">ምንም የተቀመጠ ውሳኔ የለም።</p>';return;}
+  document.getElementById('extSavedList').innerHTML=`<table><thead><tr><th>ተ.ቁ</th><th>የውሳኔ ቀን</th><th>ባለመብት (መለያ)</th><th>ድርጅት</th><th>አገልግሎት / 36ወር</th><th>ውሳኔ &amp; መጠን</th><th>ማስረጃዎች</th><th>የወሰነው ባለሙያ</th><th>ያረጋገጠው</th><th>ያፀደቀው</th><th class="no-print">ድርጊት</th></tr></thead><tbody>${list.map((c,i)=>`<tr>
+    <td>${i+1}</td><td><strong>${c.decDay} ${c.decMonth} ${c.decYear}</strong></td>
+    <td>${c.titlePref} ${c.benName} (${c.sex})<br><span class="muted">${c.benId}</span></td><td>${c.orgName}</td>
+    <td>${c.srvTxt}<br><span class="muted">36ወር: ${Number(c.avg36||0).toFixed(2)}</span></td>
+    <td>${c.benTitle}<br><strong>${c.payTxt}</strong></td><td style="max-width:150px">${c.evidence}</td>
+    <td>${c.decBy?.sig?`<img src="${c.decBy.sig}" style="height:24px;display:block">`:''}${c.decBy?.name||'-'}<br><span class="muted">${c.decBy?.date||'-'}</span></td>
+    <td>${c.verBy?.sig?`<img src="${c.verBy.sig}" style="height:24px;display:block">`:''}${c.verBy?.name||'-'}<br><span class="muted">${c.verBy?.date||'-'}</span></td>
+    <td>${c.appBy?.sig?`<img src="${c.appBy.sig}" style="height:24px;display:block">`:''}${c.appBy?.name||'-'}<br><span class="muted">${c.appBy?.date||'-'}</span></td>
+    <td class="no-print"><button type="button" class="btn btn-s btn-sm" onclick="loadExtCase(${c.id})">ጫን</button> <button type="button" class="btn btn-d" onclick="delExtCase(${c.id})">አጥፋ</button></td>
+  </tr>`).join('')}</tbody></table>`;
+}
+
+function drawExtSig(id,data){clearExtSig(id);if(!data)return;const c=document.getElementById(id),ctx=c.getContext("2d"),img=new Image();img.onload=()=>{ctx.drawImage(img,0,0,c.width,c.height);extSigDirty[id]=true;renderExtSigPrint();};img.src=data;}
+function loadExtCase(id){
+  const c=JSON.parse(localStorage.getItem(EXT_STORE)||'[]').find(x=>x.id===id);if(!c)return;
+  const s=(k,v)=>{if(document.getElementById(k))document.getElementById(k).value=v;};
+  s('benName',c.benName);s('benTitlePref',c.titlePref);s('benSex',c.sex);s('benId',c.benId);s('orgName',c.orgName);s('reasonDate',c.reasonDate);
+  s('extDecDay',c.decDay==='-'?'':c.decDay);if(c.decMonth!=='-')s('extDecMonth',c.decMonth);s('extDecYear',c.decYear==='-'?'':c.decYear);s('extEvNote',c.evNote||'');
+  s('extDecName',c.decBy?.name==='-'?'':c.decBy?.name||'');s('extDecDate',c.decBy?.date==='-'?'':c.decBy?.date||'');
+  s('extVerName',c.verBy?.name==='-'?'':c.verBy?.name||'');s('extVerDate',c.verBy?.date==='-'?'':c.verBy?.date||'');
+  s('extAppName',c.appBy?.name==='-'?'':c.appBy?.name||'');s('extAppDate',c.appBy?.date==='-'?'':c.appBy?.date||'');
+  drawExtSig('sigDec',c.decBy?.sig);drawExtSig('sigVer',c.verBy?.sig);drawExtSig('sigApp',c.appBy?.sig);
+  if(typeof S!=='undefined'&&c.S)Object.assign(S,c.S);
+  if(typeof buildFinal==='function')buildFinal();
+  renderExtSigPrint();alert('መዝገቡ ከፊርማዎቹ ጋር ተጭኗል!');
+}
+function delExtCase(id){localStorage.setItem(EXT_STORE,JSON.stringify(JSON.parse(localStorage.getItem(EXT_STORE)||'[]').filter(x=>x.id!==id)));renderExtSaved();}
+function exportExtBackup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([localStorage.getItem(EXT_STORE)||'[]'],{type:'application/json'}));a.download='POESSA_Decisions_Backup.json';a.click();}
+function importExtBackup(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{localStorage.setItem(EXT_STORE,e.target.result);renderExtSaved();alert('Backup ተጭኗል!');};r.readAsText(f);}
+function printSingleWithSig(){if(typeof buildFinal==='function')buildFinal();renderExtSigPrint();document.body.classList.add('ext-print-single');window.print();document.body.classList.remove('ext-print-single');}
+function printExtRegistry(){renderExtSaved();document.body.classList.add('ext-print-reg');window.print();document.body.classList.remove('ext-print-reg');}
+
+function exportExtExcel(){
+  const list=getExtFiltered();if(!list.length)return alert('የተቀመጠ መዝገብ የለም!');
+  const rows=list.map((c,i)=>`<tr><td>${i+1}</td><td>${c.decDay}</td><td>${c.decMonth}</td><td>${c.decYear}</td><td>${c.titlePref} ${c.benName}</td><td>${c.sex}</td><td>${c.benId}</td><td>${c.orgName}</td><td>${c.srvTxt}</td><td>${c.avg36}</td><td>${c.benTitle}</td><td>${c.payTxt}</td><td>${c.evidence}</td><td>${c.decBy?.name} (${c.decBy?.date}) [${c.decBy?.sig?'ተፈርሟል':'-'}]</td><td>${c.verBy?.name} (${c.verBy?.date}) [${c.verBy?.sig?'ተፈርሟል':'-'}]</td><td>${c.appBy?.name} (${c.appBy?.date}) [${c.appBy?.sig?'ተፈርሟል':'-'}]</td></tr>`).join('');
+  const h=`<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><h3>POESSA የተወሰኑ ውሳኔዎች መረጃ ቋት (Developed by Shambel Lamesgen Zewdie)</h3><table border="1"><tr><th>ተ.ቁ</th><th>ቀን</th><th>ወር</th><th>ዓ.ም</th><th>ባለመብት ስም</th><th>ፆታ</th><th>መለያ</th><th>ድርጅት</th><th>አገልግሎት</th><th>36ወር አማካይ</th><th>ውሳኔ</th><th>መጠን</th><th>ማስረጃዎች</th><th>የወሰነው ባለሙያ</th><th>ያረጋገጠው</th><th>ያፀደቀው</th></tr>${rows}</table></body></html>`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+h],{type:'application/vnd.ms-excel;charset=utf-8'}));a.download='POESSA_Master_Registry.xls';a.click();
+}
+function exportExtCSV(){
+  const list=getExtFiltered();if(!list.length)return alert('የተቀመጠ መዝገብ የለም!');
+  let csv='ተ.ቁ,ቀን,ወር,ዓ.ም,ስም,ፆታ,መለያ,ድርጅት,አገልግሎት,36ወር አማካይ,ውሳኔ,መጠን,ማስረጃዎች,የወሰነው ባለሙያ,ያረጋገጠው,ያፀደቀው\n';
+  list.forEach((c,i)=>{csv+=`${i+1},${c.decDay},${c.decMonth},${c.decYear},"${c.titlePref} ${c.benName}",${c.sex},${c.benId},"${c.orgName}","${c.srvTxt}",${c.avg36},"${c.benTitle}","${c.payTxt}","${c.evidence}","${c.decBy?.name} (${c.decBy?.date})","${c.verBy?.name} (${c.verBy?.date})","${c.appBy?.name} (${c.appBy?.date})"\n`;});
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='POESSA_Master_Registry.csv';a.click();
+}
 </script>
 </body>
 </html>
