@@ -707,7 +707,7 @@ function exportCSV(){
 </script><!-- === ADD-ON: LOCK + MANUAL + 3-TIER SIGNATURES + MASTER REGISTRY (Developed by Shambel Lamesgen Zewdie) === -->
 <style>
   body.locked > *:not(#lockOverlay):not(script):not(style) { display: none !important; }
-  body.manual-open :not(.locked)> *:not(#adminBar):not(#manualGate):not(#hashModal):not(script):not(style) { display: none !important; }
+  body.manual-open > *:not(#lockOverlay):not(#adminBar):not(#manualGate):not(#hashModal):not(script):not(style) { display: none !important; }
   #lockOverlay {
     position: fixed; inset: 0; z-index: 999999;
     background: linear-gradient(135deg, #063144, #0b4f6c);
@@ -751,7 +751,11 @@ function exportCSV(){
     <h2>POESSA — የጡረታ አበል ውሳኔ ሲስተም (ቅፅ ግ.ድ.ጡ/2.1)</h2>
     <p style="font-weight:700;color:#063144;">Developed by Shambel Lamesgen Zewdie</p>
     <p>ይህ ሲስተም በፓስወርድ የተቆለፈ ነው። መጠቀም የሚፈልግ ማንኛውም ሰው ፈቃድ እና የመግቢያ ፓስወርድ ከባለቤቱ <strong>(Shambel Lamesgen Zewdie)</strong> መጠየቅ አለበት።</p>
-   phone 0900104869 telegram @abelak1624 gmail abelaklamesgen@gmail.com<div class="lock-row">
+   <div style="display:flex;gap:8px;margin:10px 0 14px;flex-wrap:wrap;">
+      <a href="tel:+251900104869" style="flex:1;min-width:130px;padding:9px 10px;background:#059669;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:.83rem;display:inline-block;">📞 ደውለው ይጠይቁ<br><span style="font-size:.76rem;font-weight:400;">0900 10 48 69</span></a>
+      <a href="https://t.me/abelak1624" target="_blank" style="flex:1;min-width:130px;padding:9px 10px;background:#0284c7;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;font-size:.83rem;display:inline-block;">✈️ በቴሌግራም ይጠይቁ<br><span style="font-size:.76rem;font-weight:400;">@abelak1624</span></a>
+    </div>
+    <div class="lock-row"> gmail abelaklamesgen@gmail.com<div class="lock-row">
       <input type="password" id="lockPassInput" placeholder="የመግቢያ ፓስወርድ ያስገቡ..." onkeydown="if(event.key==='Enter')unlockApp()">
       <button type="button" onclick="togglePassVis()" style="padding:0 12px;border:1px solid #cbd5e1;border-radius:8px;background:#f1f5f9;cursor:pointer;">👁️</button>
     </div>
