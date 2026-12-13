@@ -1041,6 +1041,8 @@ function exportExtCSV(){
   list.forEach((c,i)=>{csv+=`${i+1},${c.decDay},${c.decMonth},${c.decYear},"${c.titlePref} ${c.benName}",${c.sex},${c.benId},"${c.orgName}","${c.srvTxt}",${c.avg36},"${c.benTitle}","${c.payTxt}","${c.evidence}","${c.decBy?.name} (${c.decBy?.date})","${c.verBy?.name} (${c.verBy?.date})","${c.appBy?.name} (${c.appBy?.date})"\n`;});
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='POESSA_Master_Registry.csv';a.click();
 }
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }</script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js'); }                                                                                                                                                                                                                                                                                                                                                                                          
+  if ('serviceWorker' in navigator) { ... }
+</script>
 </body>
 </html>
