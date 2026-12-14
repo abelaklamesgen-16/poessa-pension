@@ -15,7 +15,7 @@
   header{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;padding:12px 14px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.18)}
   header h1{margin:0;font-size:1rem}
   header p{margin:2px 0 0;font-size:.75rem;opacity:.92}
-  .wrap{max-width:1180px;margin:10px auto;padding:0 10px 70px}
+  .wrap{max-width:1200px;margin:10px auto;padding:0 10px 70px}
   .tabs{display:flex;flex-wrap:wrap;gap:5px;background:#e2e8f0;padding:5px;border-radius:10px;margin-bottom:10px}
   .tb{flex:1 1 112px;border:none;background:transparent;padding:8px 6px;border-radius:7px;cursor:pointer;font-weight:700;font-size:.77rem;color:var(--t)}
   .tb.active{background:var(--p);color:#fff}
@@ -143,6 +143,7 @@
         <div><label>ፆታ</label><select id="benSex" onchange="autoBuild()"><option value="ሴ">ሴ</option><option value="ወ">ወ</option></select></div>
         <div><label>የማህበራዊ ዋስትና መለያ ቁጥር</label><input id="benId" placeholder="ለምሳሌ 14540" oninput="autoBuild()"></div>
         <div><label>የምክንያት ቀን (ስንብት/ሞት/ዕድሜ ቀን)</label><input id="reasonDate" placeholder="ለምሳሌ 15/11/2018" oninput="autoBuild()"></div>
+        <div><label>የጉዳቱ መቶኛ (% - ጉዳት ከሆነ)</label><input id="injPctForm" placeholder="ለምሳሌ -" oninput="autoBuild()"></div>
         <div><label>የመጨረሻው የግል ድርጅት</label><input id="orgName" placeholder="የድርጅቱ ስም" oninput="autoBuild()"></div>
         <div><label>3. በሕጋዊ ፈቃድ የኢትዮጵያ ዜግነት የተሰጠበት ቀን</label><input id="citDate" placeholder="አስፈላጊ ከሆነ" oninput="autoBuild()"></div>
         <div><label>4. የጡረታ አበል የተጠየቀበት ቀን</label><input id="reqDate" placeholder="አስፈላጊ ከሆነ" oninput="autoBuild()"></div>
@@ -206,9 +207,9 @@
   <!-- TAB 2 -->
   <div id="t2" class="tc">
     <div class="card">
-      <h2>2. የአገልግሎት ዘመን ማስያ እና ከ60 ዓመት በኋላ የተሰራ የ7% መዋጮ ተመላሽ</h2>
+      <h2>2. የአገልግሎት ዘመን ማስያ (በልዩ መቶኛ) እና ከ60 ዓመት በኋላ የተሰራ የ7% መዋጮ ተመላሽ</h2>
       <p class="muted">
-        • አገልግሎት የሚቆጠረው <strong>15 ዓመት ከሞላበት ቀን ጀምሮ</strong> ነው (መመሪያ 37)።<br>
+        • በእያንዳንዱ የአገልግሎት ክፍል <strong>የልዩ መቶኛ (%)</strong> በቀጥታ ማስገባት ወይም በራሱ እንዲሰላ ማድረግ ይችላሉ (ለምሳሌ <code>30.00</code>፣ <code>4.37</code>፣ <code>0.31</code>፣ <code>13.54</code>፣ <code>2.44</code> = <strong>50.66%</strong>)።<br>
         • ሠራተኛው በመስራት ላይ እያለ <strong>60 ዓመት ከሞላ በኋላ</strong> ያገለገለበትና የጡረታ መዋጮ የተከፈለበት ጊዜ ሲኖር፣ ከ60 ዓመት በኋላ የሰራው ጊዜ ተለይቶ <strong>የእያንዳንዱ የወር ደመወዝ 7% ብቻ ተመላሽ</strong> እንዲሆን በራሱ ያሰላል።
       </p>
       <div class="box grid">
@@ -224,9 +225,16 @@
           </select>
         </div>
         <div>
+          <label>የአገልግሎት መቶኛ ስሌት ዘዴ</label>
+          <select id="srvPctMode" onchange="calcSrv()">
+            <option value="custom">በእያንዳንዱ ክፍል የገባውን ልዩ መቶኛ (%) ተጠቀም (ይደምራል)</option>
+            <option value="auto">በቀመር (1ኛ 10 ዓመት 30% + ቀሪ 1.25%/1.65%) በራሱ አስላ</option>
+          </select>
+        </div>
+        <div>
           <label>ከ60 ዓመት በኋላ የተሰራበት የወር ደመወዝ ስሌት</label>
           <select id="post60Mode" onchange="calcOver60Refund()">
-            <option value="auto">በታብ 3 / 5 በተገባ የወር ደመወዝ (የ36 ወር / ጊዜያዊ ደመወዝ)</option>
+            <option value="auto">በታብ 3 / በክፍሉ በተገባ የወር ደመወዝ</option>
             <option value="custom">ልዩ የ60+ የወር ደመወዝ በቀጥታ አስገባ</option>
           </select>
         </div>
@@ -235,14 +243,17 @@
           <input type="number" step="0.01" id="post60Sal" placeholder="ለምሳሌ 23424.37" oninput="calcOver60Refund()">
         </div>
         <div>
-          <label>የተመላሽ መቶኛ (%)</label>
+          <label>ከ60+ የተመላሽ መቶኛ (%)</label>
           <input type="number" step="0.01" id="post60Pct" value="7" oninput="calcOver60Refund()">
         </div>
       </div>
 
       <div id="srvRows"></div>
-      <button type="button" class="btn btn-s" onclick="addSrv()">+ የሥራ ዘመን ክፍል ጨምር</button>
-      <button type="button" class="btn" onclick="calcSrv()">አገልግሎት እና የ60+ የ7% ተመላሽ አስላ</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-s" onclick="addSrv()">+ የሥራ ዘመን ክፍል ጨምር</button>
+        <button type="button" class="btn btn-s" onclick="loadSampleSrv5066()">📋 ናሙና ሙላ (50.66%)</button>
+        <button type="button" class="btn" onclick="calcSrv()">አገልግሎት፣ ልዩ % እና የ60+ 7% ተመላሽ አስላ</button>
+      </div>
       <div id="srvOut"></div>
 
       <div id="post60Box" class="box" style="margin-top:10px;background:#fffbeb;border-color:#fcd34d;">
@@ -587,9 +598,9 @@
 <div id="manualGate">
   <div style="background:#fff;border-radius:12px;padding:18px;border:1px solid #cbd5e1;box-shadow:0 2px 6px rgba(0,0,0,.06);">
     <h2 style="margin:0 0 8px;color:#0b4f6c;border-bottom:2px solid #e2e8f0;padding-bottom:6px;">📖 ከመጀመሩ በፊት፡ የሲስተሙ አጠቃቀም ሙሉ ማንዋል</h2>
-    <p style="font-size:.86rem;color:#334155;">ይህ ሲስተም <strong>በአዋጅ ቁጥር 1268/2014</strong> እና <strong>በመመሪያ ቁጥር 01/2016</strong> መሠረት የጡረታ አበል ውሳኔዎችን (<strong>ቅፅ ግ.ድ.ጡ/2.1</strong>) ለመወሰን፣ ከ60 ዓመት በኋላ የተሰራ የመዋጮ ጊዜን ለይቶ <strong>የወር ደመወዙን 7% ተመላሽ</strong> ለማስላት፣ ማስረጃዎችን <strong>በፎቶ፣ በPDF እና በExcel</strong> ለማያያዝ፣ በ3 ደረጃ <strong>(የወሰነው ባለሙያ፣ ያረጋገጠው እና ያፀደቀው)</strong> ስም፣ ቀንና ፊርማ ለማረጋገጥ ተዘጋጅቷል። (Developed by Shambel Lamesgen Zewdie)</p>
+    <p style="font-size:.86rem;color:#334155;">ይህ ሲስተም <strong>በአዋጅ ቁጥር 1268/2014</strong> እና <strong>በመመሪያ ቁጥር 01/2016</strong> መሠረት የጡረታ አበል ውሳኔዎችን (<strong>ቅፅ ግ.ድ.ጡ/2.1</strong>) ለመወሰን፣ በእያንዳንዱ የአገልግሎት ክፍል ልዩ መቶኛ (%) ለማስገባት፣ ከ60 ዓመት በኋላ የተሰራ የመዋጮ ጊዜን ለይቶ <strong>የወር ደመወዙን 7% ተመላሽ</strong> ለማስላት፣ ማስረጃዎችን <strong>በፎቶ፣ በPDF እና በExcel</strong> ለማያያዝ፣ በ3 ደረጃ <strong>(የወሰነው ባለሙያ፣ ያረጋገጠው እና ያፀደቀው)</strong> ስም፣ ቀንና ፊርማ ለማረጋገጥ ተዘጋጅቷል። (Developed by Shambel Lamesgen Zewdie)</p>
     <div class="man-step"><strong>1. መረጃና ልደት (ታብ 1)፦</strong> የባለመብቱን ሙሉ ስም፣ ማዕረግ፣ ፆታ፣ መለያ ቁጥር፣ የምክንያት ቀን፣ የልደት ቀን እና ድርጅት ይሙሉ።</div>
-    <div class="man-step"><strong>2. አገልግሎትና ከ60 ዓመት በኋላ የ7% ተመላሽ (ታብ 2)፦</strong> የአገልግሎት ክፍሎችን ያስገቡ፤ ከ60 ዓመት በኋላ ያለው ጊዜ ተለይቶ <strong>የእያንዳንዱ የወር ደመወዝ 7% ብቻ ተመላሽ</strong> እንዲሆን ይሰላል።</div>
+    <div class="man-step"><strong>2. አገልግሎት፣ ልዩ % እና 60+ 7% ተመላሽ (ታብ 2)፦</strong> የአገልግሎት ክፍሎችንና ልዩ መቶኛዎችን (ለምሳሌ 30.00፣ 4.37፣ 0.31፣ 13.54፣ 2.44) ያስገቡ፤ ከ60 ዓመት በኋላ ያለው ጊዜ ተለይቶ <strong>የእያንዳንዱ የወር ደመወዝ 7% ብቻ ተመላሽ</strong> እንዲሆን ይሰላል።</div>
     <div class="man-step"><strong>3. 36 ወር ደመወዝ (ታብ 3)፦</strong> የ36 ወራት ደመወዝ እና የ37ኛ ወር ገደብ (ካለ) ያስገቡ።</div>
     <div class="man-step"><strong>4. አበል ስሌት (ታብ 4)፦</strong> የጡረታ አበል ወይም ዳረጎት በራሱ ይሰላል።</div>
     <div class="man-step"><strong>5. ውዝፍና ይርጋ (ታብ 5)፦</strong> ውዝፍ፣ የ5 ዓመት ይርጋ፣ የክፍያ ጣቢያ እና ማብራሪያ ያስገቡ።</div>
@@ -601,7 +612,7 @@
 
 <script>
 const S={
-  cov:'መደበኛ የግል ድርጅት ሠራተኛ',dob:'-',startD:'-',
+  cov:'መደበኛ የግል ድርጅት ሠራተኛ',dob:'16/11/1958 (EC)',startD:'-',
   normY:0,milY:0,totY:0,sy:0,sm:0,sd:0,srvTxt:'-',srvRows:[],
   post60Days:0,post60Y:0,post60M:0,post60D:0,post60Months:0,post60Txt:'0 ዓመት፣ 0 ወር፣ 0 ቀን',
   post60Pct:7,post60Sal:0,post60Refund:0,post60MonthsDetail:[],
@@ -732,18 +743,45 @@ function calcDOB(){
   calcSrv();
 }
 
-function addSrv(){
+function addSrv(data={}){
   const d=document.createElement('div');d.className='box';
+  const labelVal=data.label||'';
+  const typeVal=data.t||'n';
+  const ssVal=data.ss||'';
+  const seVal=data.se||'';
+  const dedVal=data.ded||0;
+  const pctVal=data.customPct!==undefined?data.customPct:'';
+  const salVal=data.rowSal||'';
   d.innerHTML=`<div class="grid">
-    <div><label>የአገልግሎት ዓይነት</label><select class="st" onchange="calcSrv()"><option value="n">ግል / ሲቪል (1.25%)</option><option value="m">መከላከያ / ፖሊስ (1.65%)</option></select></div>
-    <div><label>መነሻ ቀን/ወር/ዓ.ም</label><input class="ss" placeholder="1/11/1978" oninput="calcSrv()"></div>
-    <div><label>መድረሻ ቀን/ወር/ዓ.ም</label><input class="se" placeholder="30/10/1988" oninput="calcSrv()"></div>
-    <div><label>የተቋረጡ ቀናት</label><input type="number" class="sd" value="0" min="0" oninput="calcSrv()"></div>
-    <div><label>የዚህ ክፍል የወር ደመወዝ (ለ60+ 7%)</label><input type="number" step="0.01" class="sSal" placeholder="አማራጭ" oninput="calcOver60Refund()"></div>
+    <div><label>የአገልግሎት ዓይነት / ስያሜ</label><input class="sLbl" value="${labelVal}" placeholder="ለምሳሌ የመጀመሪያ አስር ዓመት" oninput="calcSrv()"></div>
+    <div><label>ምድብ</label><select class="st" onchange="calcSrv()"><option value="n" ${typeVal==='n'?'selected':''}>ግል / ሲቪል</option><option value="m" ${typeVal==='m'?'selected':''}>መከላከያ / ፖሊስ</option></select></div>
+    <div><label>መነሻ ቀን/ወር/ዓ.ም</label><input class="ss" value="${ssVal}" placeholder="01/11/1978" oninput="calcSrv()"></div>
+    <div><label>መድረሻ ቀን/ወር/ዓ.ም</label><input class="se" value="${seVal}" placeholder="30/10/1988" oninput="calcSrv()"></div>
+    <div><label>ልዩ መቶኛ (%) — በቀጥታ</label><input type="number" step="0.01" class="sPct" value="${pctVal}" placeholder="ለምሳሌ 30.00" oninput="calcSrv()"></div>
+    <div><label>የተቋረጡ ቀናት</label><input type="number" class="sd" value="${dedVal}" min="0" oninput="calcSrv()"></div>
+    <div><label>የዚህ ክፍል የወር ደመወዝ (ለ60+ 7%)</label><input type="number" step="0.01" class="sSal" value="${salVal}" placeholder="አማራጭ" oninput="calcOver60Refund()"></div>
   </div><div style="text-align:right;margin-top:4px"><button type="button" class="btn btn-d" onclick="this.parentElement.parentElement.remove();calcSrv()">አጥፋ</button></div>`;
   document.getElementById('srvRows').appendChild(d);
 }
-addSrv();
+
+function loadSampleSrv5066(){
+  document.getElementById('srvDob').value='16/11/1958';
+  document.getElementById('reasonDate').value='15/11/2018';
+  document.getElementById('benName').value='መሠረት ጥላሁን ገብረዮሐንስ';
+  document.getElementById('benId').value='14540';
+  document.getElementById('srvRows').innerHTML='';
+  const rows=[
+    {label:'የመጀመሪያ አስር ዓመት',t:'n',ss:'01/11/1978',se:'30/10/1988',customPct:30.00},
+    {label:'የቀጠለ አገልግሎት',t:'n',ss:'1/11/1988',se:'30/04/1992',customPct:4.37},
+    {label:'የቀጠለ አገልግሎት',t:'n',ss:'1/11/2003',se:'30/01/2004',customPct:0.31},
+    {label:'የቀጠለ አገልግሎት',t:'n',ss:'1/2/2006',se:'30/11/2016',customPct:13.54},
+    {label:'የቀጠለ አገልግሎት',t:'n',ss:'1/12/2016',se:'15/11/2018',customPct:2.44}
+  ];
+  rows.forEach(r=>addSrv(r));
+  document.getElementById('srvPctMode').value='custom';
+  calcSrv();
+}
+addSrv({label:'የመጀመሪያ አስር ዓመት',t:'n',ss:'01/11/1978',se:'30/10/1988',customPct:30.00});
 
 function pFlexDate(s){
   const p=(s||'').trim().split(/[-\/]/).map(Number);
@@ -762,63 +800,73 @@ function calcSrv(){
   const dob=pFlexDate(dobRaw);
   if(dobRaw)S.dob=`${dobRaw} (${document.getElementById('calType')?.value||'EC'})`;
   const retAge=parseInt(document.getElementById('retAge')?.value)||60;
+  const pctMode=document.getElementById('srvPctMode')?.value||'custom';
   const age15D=dob?(toD({y:dob.y+15,m:dob.m,d:dob.d})-1):0;
   const age60D=dob?toD({y:dob.y+retAge,m:dob.m,d:dob.d}):0;
 
-  let nd=0,md=0,post60Days=0,warn15=false;
+  let nd=0,md=0,post60Days=0,warn15=false,customPctSum=0,hasAnyCustomPct=false;
   S.srvRows=[];
   S.post60MonthsDetail=[];
 
   for(let r of document.querySelectorAll('#srvRows .box')){
+    const label=(r.querySelector('.sLbl')?.value||'').trim();
     const t=r.querySelector('.st').value;
-    const ss=r.querySelector('.ss').value.trim();
-    const se=r.querySelector('.se').value.trim();
+    const ss=(r.querySelector('.ss').value||'').trim();
+    const se=(r.querySelector('.se').value||'').trim();
     const ded=parseInt(r.querySelector('.sd').value)||0;
+    const rawPctStr=(r.querySelector('.sPct')?.value||'').trim();
+    const customPct=rawPctStr!==''?parseFloat(rawPctStr):NaN;
     const rowSal=parseFloat(r.querySelector('.sSal')?.value)||0;
     const s=pFlexDate(ss),e=pFlexDate(se);
-    if(!s||!e)continue;
 
-    let sd=toD(s)-1, ed=toD(e);
-    if(ed<=sd)continue;
+    if(!s&&!e&&isNaN(customPct))continue;
 
-    if(age15D && sd<age15D){sd=age15D;warn15=true;}
-    if(ed<=sd)continue;
+    let ry=0,rm=0,rd=0,overNet=0,startDisp=ss||'-',endDisp=se||'-';
+    if(s&&e){
+      let sd=toD(s)-1, ed=toD(e);
+      if(ed>sd){
+        if(age15D && sd<age15D){sd=age15D;warn15=true;}
+        if(ed>sd){
+          let pre60Start=sd, pre60End=ed, over60Start=ed, over60End=ed;
+          if(age60D>0 && ed>age60D){
+            over60Start=Math.max(sd,age60D);
+            over60End=ed;
+            pre60End=Math.min(ed,age60D);
+          }
+          const preNet=Math.max(0,(pre60End-pre60Start)-ded);
+          overNet=Math.max(0,over60End-over60Start);
+          post60Days+=overNet;
 
-    let pre60Start=sd, pre60End=ed, over60Start=ed, over60End=ed;
-    if(age60D>0 && ed>age60D){
-      over60Start=Math.max(sd,age60D);
-      over60End=ed;
-      pre60End=Math.min(ed,age60D);
+          ry=Math.floor(preNet/360);rm=Math.floor((preNet%360)/30);rd=preNet%30;
+          startDisp=ss;
+          endDisp=se;
+          if(overNet>0){
+            S.post60MonthsDetail.push({
+              from:fmtYMD(over60Start+1),
+              to:fmtYMD(over60End),
+              days:overNet,
+              months:r2(overNet/30),
+              rowSal
+            });
+          }
+          if(t==='m')md+=preNet;else nd+=preNet;
+        }
+      }
     }
 
-    const preNet=Math.max(0,(pre60End-pre60Start)-ded);
-    const overNet=Math.max(0,over60End-over60Start);
-    post60Days+=overNet;
+    if(!isNaN(customPct)){
+      hasAnyCustomPct=true;
+      customPctSum=r2(customPctSum+customPct);
+    }
 
-    const ry=Math.floor(preNet/360),rm=Math.floor((preNet%360)/30),rd=preNet%30;
     S.srvRows.push({
-      t,
-      ss:fmtYMD(sd+1),
-      se:fmtYMD(pre60End>sd?pre60End:ed),
-      rawSs:ss,
-      rawSe:se,
+      label,t,ss:startDisp,se:endDisp,
       y:ry,m:rm,d:rd,
+      customPct:isNaN(customPct)?null:r2(customPct),
       over60Days:overNet,
       over60Months:r2(overNet/30),
       rowSal
     });
-
-    if(overNet>0){
-      S.post60MonthsDetail.push({
-        from:fmtYMD(over60Start+1),
-        to:fmtYMD(over60End),
-        days:overNet,
-        months:r2(overNet/30),
-        rowSal
-      });
-    }
-
-    if(t==='m')md+=preNet;else nd+=preNet;
   }
 
   const td=nd+md;
@@ -826,7 +874,7 @@ function calcSrv(){
   S.normY=nd/360;
   S.milY=md/360;
   S.totY=S.normY+S.milY;
-  S.srvTxt=`${S.sy} ዓመት፣ ${S.sm} ወር፣ ${S.sd} ቀን (${S.totY.toFixed(2)} ዓመት)`;
+  S.srvTxt=`${S.sy} ዓመት፣ ${S.sm} ወር፣ ${S.sd} ቀን`;
 
   S.post60Days=post60Days;
   S.post60Y=Math.floor(post60Days/360);
@@ -840,7 +888,8 @@ function calcSrv(){
 
   const sep=document.getElementById('sepReason').value;
   let el=S.totY>=25?(sep==='disc'?'≥25 ዓመት (በዲስፕሊን ስለተሰናበተ በ60 ብቻ)':'ለ60 እና ለ55 ዓመት ቅድመ-ጡረታ ብቁ'):(S.totY>=10?'ለአበል ብቁ (≥10 ዓመት)':'ከ10 ዓመት በታች (ዳረጎት)');
-  document.getElementById('srvOut').innerHTML=`<div class="al al-ok"><strong>ጠቅላላ የጡረታ አገልግሎት (እስከ ${retAge} ዓመት)፦</strong> ${S.srvTxt}<br><strong>ብቁነት፦</strong> ${el}${warn15?'<br><span style="color:#92400e">ከ15 ዓመት በፊት የነበረው ጊዜ ተቀንሷል።</span>':''}${post60Days>0?`<br><span style="color:#075985"><strong>ከ${retAge} ዓመት በኋላ የተሰራና መዋጮ የተከፈለበት፦</strong> ${S.post60Txt} — የእያንዳንዱ የወር ደመወዝ <strong>7%</strong> ብቻ ተመላሽ ይሰላል።</span>`:''}</div>`;
+  const activePct=(pctMode==='custom' && hasAnyCustomPct)?customPctSum:pctF(S.normY,S.milY).pct;
+  document.getElementById('srvOut').innerHTML=`<div class="al al-ok"><strong>ጠቅላላ የአገልግሎት ጊዜ፦</strong> ${S.srvTxt} | <strong>ጠቅላላ መቶኛ፦</strong> <strong>${activePct.toFixed(2)}%</strong><br><strong>ብቁነት፦</strong> ${el}${warn15?'<br><span style="color:#92400e">ከ15 ዓመት በፊት የነበረው ጊዜ ተቀንሷል።</span>':''}${post60Days>0?`<br><span style="color:#075985"><strong>ከ${retAge} ዓመት በኋላ የተሰራና መዋጮ የተከፈለበት፦</strong> ${S.post60Txt} — የእያንዳንዱ የወር ደመወዝ <strong>7%</strong> ብቻ ተመላሽ ይሰላል።</span>`:''}</div>`;
 
   calcOver60Refund();
   calcBen();
@@ -970,678 +1019,21 @@ function pctF(ny,my){
   return{pct:r2(cap),txt:`30% + (${exN.toFixed(2)}×1.25%) + (${exM.toFixed(2)}×1.65%) = ${cap.toFixed(2)}%`};
 }
 
+function getEffectivePct(ny,my){
+  const pctMode=document.getElementById('srvPctMode')?.value||'custom';
+  const customRows=(S.srvRows||[]).filter(r=>r.customPct!==null && !isNaN(r.customPct));
+  if(pctMode==='custom' && customRows.length>0){
+    const sum=r2(customRows.reduce((a,b)=>a+Number(b.customPct||0),0));
+    return{pct:sum,txt:`የተመዘገቡ የአገልግሎት ክፍሎች መቶኛ ድምር = ${sum.toFixed(2)}%`};
+  }
+  return pctF(ny,my);
+}
+
 function calcBen(){
   const t=document.getElementById('bType').value,minP=parseFloat(document.getElementById('minPen').value)||0;
   const ny=parseFloat(document.getElementById('bNorm').value)||0,my=parseFloat(document.getElementById('bMil').value)||0;
   const avg=parseFloat(document.getElementById('bAvg').value)||0,last=parseFloat(document.getElementById('bLast').value)||avg,tot=ny+my;
-  let out='';S.monPen=0;S.grat=0;S.calcAmt=0;S.adjAmt=0;S.pct=0;S.gratParts=[];
-  if(t==='ret'||t==='inv'){
-    if(tot>=10){
-      const r=pctF(ny,my);S.pct=r.pct;const rawP=r2(avg*(r.pct/100));S.calcAmt=rawP;
-      let fin=rawP;if(rawP<minP){S.adjAmt=r2(minP-rawP);fin=minP;}
-      S.monPen=fin;S.benTitle=t==='ret'?'የአገልግሎት ጡረታ አበል':'የጤና ጉድለት ጡረታ አበል';S.benNote=r.txt;
-      out=`<div class="al al-ok"><strong>ሀ. በስሌት፦</strong> ${fm(rawP)} ብር | <strong>ለ. በማሻሻያ፦</strong> ${fm(S.adjAmt)} ብር | <strong>ድምር (ወርሃዊ)፦ ${fm(fin)} ብር</strong><br>${S.benNote}</div>`;
-    }else{
-      const y=S.sy||Math.floor(tot),m=S.sm||Math.floor((tot-y)*12),d=S.sd||Math.round(((tot-y)*12-m)*30);
-      const py=r2(y*1.25*last),pm=r2((m/12)*1.25*last),pd=r2((d/360)*1.25*last),g=r2(py+pm+pd);
-      S.grat=g;S.calcAmt=g;S.gratParts=[{l:`${y}*1.25*${last}`,v:py},{l:`${m}/12*1.25*${last}`,v:pm},{l:`${d}/360*1.25*${last}`,v:pd}];
-      S.benTitle=t==='ret'?'የአገልግሎት ዳረጎት':'የጤና ጉድለት ዳረጎት';S.benNote=`${y} ዓ.ም ${m} ወር ${d} ቀን × 1.25 × ${fm(last)}`;
-      out=`<div class="al al-in"><strong>${S.benTitle}፦ ${fm(g)} ብር</strong><br>${S.gratParts.map(p=>`${p.l} = ${fm(p.v)}`).join(' | ')}</div>`;
-    }
-  }else if(t==='inj'){
-    const isal=parseFloat(document.getElementById('injSal').value)||0,ipct=parseFloat(document.getElementById('injPct').value)||0;
-    const cap=document.getElementById('injCap').value,comp=document.getElementById('injComp').value;
-    if(ipct<10){S.benTitle='ጉዳት (<10%)';S.benNote='አይከፈልም (34)';out=`<div class="al al-er">ከ10% በታች ክፍያ የለውም።</div>`;}
-    else if(cap==='unfit'){
-      const ip=r2(isal*0.47),sp=tot>=10?r2(avg*(pctF(ny,my).pct/100)):0,baseP=Math.max(ip,sp);
-      S.calcAmt=baseP;let fin=baseP;if(baseP<minP){S.adjAmt=r2(minP-baseP);fin=minP;}
-      S.monPen=fin;S.benTitle='የሥራ ላይ ጉዳት ጡረታ';S.benNote=sp>ip?'የአገልግሎት ስለበለጠ (36(2))':'47% (36(1))';
-      out=`<div class="al al-ok"><strong>ወርሃዊ አበል፦ ${fm(fin)} ብር</strong> (በስሌት=${fm(baseP)}፣ ማሻሻያ=${fm(S.adjAmt)})</div>`;
-    }else{
-      if(comp==='yes'){S.benTitle='የጉዳት ዳረጎት';S.benNote='ካሣ ስላገኘ አይከፈልም (37(2))';out=`<div class="al al-er">${S.benNote}</div>`;}
-      else{const g=r2(isal*0.47*60*(ipct/100));S.grat=g;S.calcAmt=g;S.benTitle='የጉዳት ዳረጎት';S.benNote=`${fm(isal)}×47%×60×${ipct}%`;out=`<div class="al al-in"><strong>የጉዳት ዳረጎት፦ ${fm(g)} ብር</strong></div>`;}
-    }
-  }else if(t==='surv'){
-    const why=document.getElementById('survWhy').value,oldP=parseFloat(document.getElementById('survOldP').value)||0;
-    const sp=parseInt(document.getElementById('survSp').value),c20=parseInt(document.getElementById('survC20').value)||0,c30=parseInt(document.getElementById('survC30').value)||0,par=parseInt(document.getElementById('survPar').value)||0;
-    let base=0,isG=(why==='u10');
-    if(isG)base=r2(tot*1.25*last);else if(oldP>0)base=oldP;else if(why==='inj')base=Math.max(r2(avg*0.47),tot>=10?r2(avg*(pctF(ny,my).pct/100)):0,minP);else base=Math.max(r2(avg*(pctF(ny,my).pct/100)),minP);
-    const pSp=sp?50:0,pC20=c20*20,pC30=c30*30,pParE=(!isG&&par>0)?((!sp&&c20===0&&c30===0)?20:15):0,rawP=pSp+pC20+pC30+(par*pParE),fac=rawP>100?(100/rawP):1,tp=r2(base*(Math.min(rawP,100)/100));
-    if(isG)S.grat=tp;else S.monPen=tp; S.calcAmt=tp;
-    S.benTitle=`የተተኪዎች ${isG?'ዳረጎት':'ጡረታ'}`;S.benNote=`መነሻ ${fm(base)} | ድምር ${rawP}%${rawP>100?' (Pro-rata 100%)':''}`;
-    out=`<div class="al al-ok"><strong>${S.benTitle}፦ ${fm(tp)} ብር</strong> (${S.benNote})</div>`;
-  }else if(t==='reemp'){
-    const prev=parseFloat(document.getElementById('prevPen').value)||0,ok=document.getElementById('reElig').value==='yes';
-    const np=Math.max(r2(avg*(pctF(ny,my).pct/100)),minP),fin=(ok&&np>prev)?np:prev;
-    S.monPen=fin;S.calcAmt=fin;S.benTitle='እንደገና የተቀጠረ ማሻሻያ';S.benNote=ok?(np>prev?'ተሻሽሏል':'ቀድሞው ይቀጥላል'):'በ60 ዓመት ይታያል';
-    out=`<div class="al al-ok"><strong>ወርሃዊ አበል፦ ${fm(fin)} ብር</strong></div>`;
-  }
-  S.netMon=S.monPen;
-  calcOver60Refund();
-  document.getElementById('benOut').innerHTML=out;
-}
+  const eff=getEffectivePct(ny,my);
+  const hasCustomPct=(document.getElementById('srvPctMode')?.value==='custom' && (S.srvRows||[]).some(r=>r.customPct!==null && !isNaN(r.customPct)));
 
-function calcArr(){
-  calcOver60Refund();
-  const s=document.getElementById('limS').value,e=document.getElementById('limE').value,ex=parseInt(document.getElementById('limEx').value)||0;
-  const mon=parseInt(document.getElementById('arrMon').value)||0,debt=parseFloat(document.getElementById('debtAmt').value)||0,cDed=parseFloat(document.getElementById('courtDed').value)||0;
-  S.contribRef=r2(parseFloat(document.getElementById('contribRef').value)||0);
-  let lm='ቀናት አልተሞሉም';
-  if(s&&e){
-    const net=Math.floor((new Date(e)-new Date(s))/86400000)-ex;
-    lm=`የተጣራ ${net} ቀናት (${(net/365.25).toFixed(2)} ዓመት) &rarr; ${net>1826?'ከ5 ዓመት በልጧል (በይርጋ ይታገዳል!)':'በይርጋ ጊዜ ውስጥ ነው'}`;
-  }
-  const ga=r2(mon*S.monPen),td=debt>0?r2(S.monPen/3):0,nm=Math.max(0,r2(S.monPen-td-cDed));
-  S.arrTot=ga;S.arrMon=mon;S.netMon=nm;S.limNote=lm;
-  document.getElementById('arrOut').innerHTML=`<div class="al al-in"><strong>ይርጋ፦</strong> ${lm}<br><strong>ውዝፍ (${mon} ወር)፦</strong> ${fm(ga)} ብር | <strong>የ60+ የ7% ተመላሽ፦</strong> ${fm(S.post60Refund)} ብር | <strong>መዋጮ ተመላሽ፦</strong> ${fm(S.contribRef)} ብር | <strong>የተጣራ ወርሃዊ፦</strong> <strong>${fm(nm)} ብር</strong></div>`;
-  autoBuild();
-}
-
-const chks={
-  ret:["በአሠሪው የተሞላ የአበል መጠየቂያ ቅጽ","የቅጥር እና የስንብት ደብዳቤ","በመጀመሪያ ቅጥር የተሞላ የልደት መመዝገቢያ","የ36 ወራት ደመወዝ እና የመዋጮ ማረጋገጫ","25 ዓመት ከሆነ፡ በዲሲፕሊን አለመሰናበቱን ማረጋገጫ"],
-  inv:["መጠየቂያ ቅጽ እና ስንብት","መስራት አለመቻሉን የሚያረጋግጥ የሕክምና ቦርድ ውሳኔ","የ36 ወር/መጨረሻ ደመወዝ እና አገልግሎት"],
-  inj:["በ30 ቀን የቀረበ የአደጋ ማሳወቂያ ቅጽ","≥10% ጉዳት የሕክምና ቦርድ ውሳኔ","ከጉዳቱ ወር በፊት ደመወዝ እና የፖሊስ ሪፖርት","ለዳረጎት፡ ካሣ/መድን አለማግኘቱን ማረጋገጫ"],
-  surv:["የሞት ሰርተፍኬት","የጋብቻ ሰርተፍኬት (በህይወት እያለ የተመዘገበ)","የልጆች ልደት ሰርተፍኬት (<18 / <21 አካል ጉዳተኛ)","የወላጆች የፍ/ቤት የድጋፍ ማረጋገጫ"],
-  spec:["ሁለቱም ዓይን ማየት የተሳናቸው / ሽባ / አዕምሮ ህመም (በአካል ታይቶ በአፋጣኝ መወሰን)"]
-};
-function renderChk(){document.getElementById('chkList').innerHTML=(chks[document.getElementById('chkSel').value]||[]).map(t=>`<label class="chk"><input type="checkbox" onchange="renderExtSigPrint()"><span>${t}</span></label>`).join('');}
-renderChk();
-
-function splitBirr(n){const b=Math.floor(Math.max(0,n||0)),c=Math.round(((n||0)-b)*100);return{b:b.toLocaleString(),c:String(c).padStart(2,'0')};}
-
-function buildFinal(){
-  calcOver60Refund();
-  const nm=document.getElementById('benName').value||'-';
-  const tit=document.getElementById('benTitleM').value||'';
-  const sex=document.getElementById('benSex').value;
-  const id=document.getElementById('benId').value||'-';
-  const rDt=document.getElementById('reasonDate').value||'-';
-  const citDt=document.getElementById('citDate').value||'';
-  const reqDt=document.getElementById('reqDate').value||'';
-  const station=document.getElementById('payStation').value||'ክልል';
-  const payFreq=document.getElementById('payFreq').value||'በየወሩ';
-  const prep=document.getElementById('prepOfficer').value||'…………………';
-  const appLim=parseFloat(document.getElementById('appLimit').value)||25000;
-  const noteTxt=document.getElementById('decisionNote').value.trim();
-  const rTxt=document.getElementById('sepReason').options[document.getElementById('sepReason').selectedIndex].text;
-
-  const isG=S.grat>0;
-  const finalAmt=isG?S.grat:(S.netMon||S.monPen);
-  const spCalc=splitBirr(S.calcAmt), spAdj=splitBirr(S.adjAmt), spTot=splitBirr(finalAmt);
-  const spRef=splitBirr(S.contribRef), sp60=splitBirr(S.post60Refund);
-  const words=numWordsAm(finalAmt);
-
-  let srvRowsHtml='';
-  if(S.srvRows && S.srvRows.length){
-    srvRowsHtml=S.srvRows.map((r,idx)=>{
-      const pctCell=idx===0&&S.totY>=10?Math.min(30,r2(r.y*3)).toFixed(2):r2((r.y+(r.m/12)+(r.d/360))*(r.t==='m'?1.65:1.25)).toFixed(2);
-      return `<tr>
-        <td>${idx===0?'የመጀመሪያ አገልግሎት / ክፍል 1':'የቀጠለ አገልግሎት / ክፍል '+(idx+1)} (${r.t==='m'?'መከላከያ/ፖሊስ':'ግል/ሲቪል'})</td>
-        <td>${r.ss}</td>
-        <td>${r.se}</td>
-        <td class="num">${r.y}</td>
-        <td class="num">${r.m}</td>
-        <td class="num">${r.d}</td>
-        <td class="num">${pctCell}</td>
-      </tr>`;
-    }).join('');
-  }else{
-    srvRowsHtml=`<tr><td>የአገልግሎት ዘመን</td><td>-</td><td>-</td><td class="num">${S.sy}</td><td class="num">${S.sm}</td><td class="num">${S.sd}</td><td class="num">${S.pct.toFixed(2)}</td></tr>`;
-  }
-
-  const post60RowHtml=S.post60Days>0?`
-    <tr style="background:#fffbeb">
-      <td><strong>ከ60 ዓመት በኋላ የተሰራ (የ${S.post60Pct}% መዋጮ ተመላሽ)</strong></td>
-      <td>${S.post60MonthsDetail[0]?.from||'-'}</td>
-      <td>${S.post60MonthsDetail[S.post60MonthsDetail.length-1]?.to||'-'}</td>
-      <td class="num">${S.post60Y}</td>
-      <td class="num">${S.post60M}</td>
-      <td class="num">${S.post60D}</td>
-      <td class="num"><strong>${fm(S.post60Refund)} ብር</strong></td>
-    </tr>`:'';
-
-  const sal36SummaryRows=[1,2,3].map(yrIdx=>{
-    const arr=yrIdx===1?S.y1:(yrIdx===2?S.y2:S.y3);
-    const activeMonths=arr.filter(v=>Number(v)>0);
-    const mCount=activeMonths.length||12;
-    const salVal=activeMonths.length?r2(activeMonths.reduce((a,b)=>a+b,0)/activeMonths.length):0;
-    const prod=r2(mCount*salVal);
-    return `<tr>
-      <td>${yrIdx}ኛ ዓመት</td>
-      <td class="num">${mCount}</td>
-      <td class="num">${fm(salVal)}</td>
-      <td class="num">${fm(prod)}</td>
-    </tr>`;
-  }).join('');
-
-  document.getElementById('form21').innerHTML=`
-    <div style="display:flex;justify-content:space-between;font-size:.82rem;font-weight:700">
-      <span>የግል ድርጅት ሠራተኞች ማህበራዊ ዋስትና አስተዳደር (POESSA)</span>
-      <span>ቅፅ ግ.ድ.ጡ/2.1</span>
-    </div>
-    <div style="text-align:center;font-weight:700;font-size:1.02rem;margin:4px 0 8px">የዋና ባለመብት አበል መወሰኛ ቅፅ</div>
-
-    <table>
-      <tr>
-        <th>የማህበራዊ ዋስትና መለያ ቁጥር</th>
-        <td><strong>${id}</strong></td>
-        <th>ምክንያት</th>
-        <td>${rTxt}</td>
-        <th>የምክንያት ቀን</th>
-        <td>${rDt}</td>
-      </tr>
-      <tr>
-        <th>1. የባለመብቱ/ዋ ሙሉ ስም</th>
-        <td colspan="2"><strong>${nm}</strong></td>
-        <th>ማዕረግ</th>
-        <td>${tit}</td>
-        <th>ፆታ</th>
-        <td>${sex}</td>
-      </tr>
-      <tr>
-        <th>2. የልደት ዘመን</th>
-        <td colspan="2">${S.dob}</td>
-        <th>3. የዜግነት ቀን</th>
-        <td>${citDt || '-'}</td>
-        <th>4. የተጠየቀበት ቀን</th>
-        <td>${reqDt || '-'}</td>
-      </tr>
-    </table>
-
-    <h3>5. የአገልግሎት ዘመን ትንተና</h3>
-    <table>
-      <thead>
-        <tr>
-          <th rowspan="2">የአገልግሎት ዓይነት</th>
-          <th rowspan="2">መነሻ ቀን/ወር/ዓ.ም</th>
-          <th rowspan="2">መድረሻ ቀን/ወር/ዓ.ም</th>
-          <th colspan="3">የአገልግሎት ዘመን ብዛት</th>
-          <th rowspan="2">መቶኛ / ተመላሽ</th>
-        </tr>
-        <tr>
-          <th>ዓመት</th><th>ወር</th><th>ቀን</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${srvRowsHtml}
-        ${post60RowHtml}
-        <tr style="font-weight:700;background:#f1f5f9">
-          <td colspan="3">ድምር (የጡረታ አገልግሎት እስከ 60 ዓመት)</td>
-          <td class="num">${S.sy}</td>
-          <td class="num">${S.sm}</td>
-          <td class="num">${S.sd}</td>
-          <td class="num"><strong>${S.pct.toFixed(2)}%</strong></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h3>6. የ36 ወራት አማካይ ደመወዝ እና የአበል ስሌት</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>የክፍያ ጊዜ / ዓመት</th>
-          <th>የወር ብዛት</th>
-          <th>የወር ደመወዝ</th>
-          <th>ብዜት</th>
-        </tr>
-      </thead>
-      <tbody>
-        ${sal36SummaryRows}
-        <tr style="font-weight:700;background:#f8fafc">
-          <td>ድምር</td>
-          <td class="num">36.00</td>
-          <td class="num">አማካይ ደመወዝ</td>
-          <td class="num"><strong>${fm(S.avg36)}</strong></td>
-        </tr>
-        <tr style="font-weight:700;background:#ecfdf5">
-          <td colspan="3">የተወሰነ አበል (አማካይ ደመወዝ × ጠቅላላ አገልግሎት በመቶኛ)</td>
-          <td class="num"><strong>${fm(S.calcAmt)}</strong></td>
-        </tr>
-      </tbody>
-    </table>
-
-    <h3>7. የተወሰነው አበል</h3>
-    <table>
-      <thead>
-        <tr>
-          <th rowspan="2">የተወሰነው አበል</th>
-          <th colspan="2">የዘለቄታ ጡረታ አበል</th>
-          <th colspan="2">ዳረጎት</th>
-          <th colspan="2">የመዋጮ ተመላሽ</th>
-          <th colspan="2">ከ60+ የ${S.post60Pct}% ተመላሽ</th>
-        </tr>
-        <tr>
-          <th>ብር</th><th>ሳንቲም</th>
-          <th>ብር</th><th>ሳንቲም</th>
-          <th>ብር</th><th>ሳንቲም</th>
-          <th>ብር</th><th>ሳንቲም</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>ሀ. በስሌት</td>
-          <td class="num">${!isG?spCalc.b:''}</td><td class="num">${!isG?spCalc.c:''}</td>
-          <td class="num">${isG?spCalc.b:''}</td><td class="num">${isG?spCalc.c:''}</td>
-          <td class="num">${S.contribRef>0?spRef.b:''}</td><td class="num">${S.contribRef>0?spRef.c:''}</td>
-          <td class="num">${S.post60Refund>0?sp60.b:''}</td><td class="num">${S.post60Refund>0?sp60.c:''}</td>
-        </tr>
-        <tr>
-          <td>ለ. በማሻሻያ</td>
-          <td class="num">${!isG&&S.adjAmt>0?spAdj.b:''}</td><td class="num">${!isG&&S.adjAmt>0?spAdj.c:''}</td>
-          <td></td><td></td>
-          <td></td><td></td>
-          <td></td><td></td>
-        </tr>
-        <tr style="font-weight:700;background:#d1fae5">
-          <td>ድምር</td>
-          <td class="num">${!isG?spTot.b:''}</td><td class="num">${!isG?spTot.c:''}</td>
-          <td class="num">${isG?spTot.b:''}</td><td class="num">${isG?spTot.c:''}</td>
-          <td class="num">${S.contribRef>0?spRef.b:''}</td><td class="num">${S.contribRef>0?spRef.c:''}</td>
-          <td class="num">${S.post60Refund>0?sp60.b:''}</td><td class="num">${S.post60Refund>0?sp60.c:''}</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="al al-ok" style="margin-top:8px">
-      <strong>8.</strong> ከ <strong>${S.startD}</strong> ጀምሮ <strong>${payFreq}</strong> ብር <strong>${fm(finalAmt)}</strong> በፊደል <strong>${words}</strong> በ <strong>${station}</strong> ክፍያ ጣቢያ እንዲከፈል ተወስኗል።
-      ${S.post60Refund>0?`<br><strong>ከ60 ዓመት በኋላ የተሰራና መዋጮ የተከፈለበት የ${S.post60Pct}% ተመላሽ (${S.post60Months} ወራት)፦</strong> ብር <strong>${fm(S.post60Refund)}</strong> (${numWordsAm(S.post60Refund)})`:''}
-      ${S.arrTot>0?`<br>ውዝፍ (${S.arrMon} ወር): ብር <strong>${fm(S.arrTot)}</strong>`:''}
-      ${S.limNote!=='-'?` | ይርጋ: ${S.limNote}`:''}
-    </div>
-
-    <div style="border:1px solid var(--b);padding:6px 8px;border-radius:5px;margin-top:6px;font-size:.8rem;">
-      <strong>9. ማብራሪያ፦</strong> ${noteTxt || (S.post60Refund>0 ? `ከ60 ዓመት በኋላ የተሰራው ${S.post60Txt} የወር ደመወዙ ${S.post60Pct}% ተመላሽ (${fm(S.post60Refund)} ብር) ተካቷል።` : 'በአዋጅ ቁጥር 1268/2014 እና በመመሪያ ቁጥር 01/2016 መሠረት ተወስኗል።')}
-    </div>
-
-    <table>
-      <tr>
-        <th>10. ውሳኔውን ያዘጋጀው</th>
-        <th>ያረጋገጠው/ያፀደቀው</th>
-        <th>ያፀደቀው (≤${fm(appLim)})</th>
-        <th>ያፀደቀው (&gt;${fm(appLim)})</th>
-      </tr>
-      <tr>
-        <td>ስም፡ ${prep}<br>ፊርማ፡ …………</td>
-        <td>ስም፡ …………<br>ፊርማ፡ …………</td>
-        <td>ስም፡ …………<br>ፊርማ፡ …………</td>
-        <td>ስም፡ …………<br>ፊርማ፡ …………</td>
-      </tr>
-    </table>`;
-}
-
-const STORE='poessa_cases_v3';
-function saveCase(){
-  buildFinal();
-  const list=JSON.parse(localStorage.getItem(STORE)||'[]');
-  list.unshift({ts:new Date().toLocaleString(),benName:document.getElementById('benName').value||'-',benId:document.getElementById('benId').value||'-',orgName:document.getElementById('orgName').value||'-',S:{...S}});
-  localStorage.setItem(STORE,JSON.stringify(list));
-  renderSaved();
-  alert('መዝገቡ ተቀምጧል!');
-}
-
-function renderSaved(){
-  const list=JSON.parse(localStorage.getItem(STORE)||'[]');
-  if(!list.length){document.getElementById('savedList').innerHTML='<p class="muted">እስካሁን የተቀመጠ መዝገብ የለም።</p>';return;}
-  document.getElementById('savedList').innerHTML=`<table><thead><tr><th>ቀን</th><th>ስም / መለያ</th><th>ውሳኔ</th><th>መጠን</th><th>60+ 7% ተመላሽ</th><th>ድርጊት</th></tr></thead><tbody>${list.map((c,i)=>`<tr><td>${c.ts}</td><td>${c.benName} (${c.benId})</td><td>${c.S.benTitle}</td><td class="num">${c.S.grat>0?fm(c.S.grat):fm(c.S.netMon||c.S.monPen)}</td><td class="num">${fm(c.S.post60Refund||0)}</td><td><button type="button" class="btn btn-s btn-sm" onclick="loadCase(${i})">ጫን</button> <button type="button" class="btn btn-d" onclick="delCase(${i})">አጥፋ</button></td></tr>`).join('')}</tbody></table>`;
-}
-
-function loadCase(i){
-  const c=JSON.parse(localStorage.getItem(STORE)||'[]')[i];if(!c)return;
-  Object.assign(S,c.S);
-  document.getElementById('benName').value=c.benName;document.getElementById('benId').value=c.benId;document.getElementById('orgName').value=c.orgName;
-  document.getElementById('s37').value=S.s37||'';
-  if(S.post60Sal)document.getElementById('post60Sal').value=S.post60Sal;
-  if(S.post60Pct)document.getElementById('post60Pct').value=S.post60Pct;
-  const c1=document.querySelectorAll('.m1'),c2=document.querySelectorAll('.m2'),c3=document.querySelectorAll('.m3');
-  for(let k=0;k<12;k++){c1[k].value=S.y1[k]||'';c2[k].value=S.y2[k]||'';c3[k].value=S.y3[k]||'';}
-  calcSal();
-  document.getElementById('bNorm').value=S.normY;document.getElementById('bMil').value=S.milY;
-  buildFinal();renderExtSigPrint();alert('መዝገቡ ተጭኗል!');
-}
-
-function delCase(i){const l=JSON.parse(localStorage.getItem(STORE)||'[]');l.splice(i,1);localStorage.setItem(STORE,JSON.stringify(l));renderSaved();}
-function exportBackup(){const d=localStorage.getItem(STORE)||'[]';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d],{type:'application/json'}));a.download='POESSA_Backup.json';a.click();}
-function importBackup(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{localStorage.setItem(STORE,e.target.result);renderSaved();alert('Backup ተጭኗል!');};r.readAsText(f);}
-
-function exportExcel(){
-  buildFinal();
-  let sRows='';for(let i=0;i<12;i++)sRows+=`<tr><td>${i+1}</td><td>${S.y1[i]||0}</td><td>${S.y2[i]||0}</td><td>${S.y3[i]||0}</td></tr>`;
-  const h=`<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body>
-    ${document.getElementById('form21').innerHTML}<br>
-    <table border="1"><tr><th>ወር</th><th>1ኛ ዓመት</th><th>2ኛ ዓመት</th><th>3ኛ ዓመት</th></tr>${sRows}
-      <tr><td><b>ድምር</b></td><td><b>${S.sum[0]}</b></td><td><b>${S.sum[1]}</b></td><td><b>${S.sum[2]}</b></td></tr>
-      <tr><td><b>አማካይ</b></td><td><b>${S.av[0]}</b></td><td><b>${S.av[1]}</b></td><td><b>${S.av[2]}</b></td></tr>
-    </table><br>
-    <table border="1">
-      <tr><th>ከ60 ዓመት በኋላ አገልግሎት</th><th>ወራት</th><th>የወር ደመወዝ</th><th>ተመላሽ %</th><th>የ7% ተመላሽ ድምር</th></tr>
-      <tr><td>${S.post60Txt}</td><td>${S.post60Months}</td><td>${S.post60Sal}</td><td>${S.post60Pct}%</td><td><b>${S.post60Refund}</b></td></tr>
-    </table>
-    <p><b>Developed by Shambel Lamesgen Zewdie</b></p></body></html>`;
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+h],{type:'application/vnd.ms-excel;charset=utf-8'}));a.download=`POESSA_Form21_${document.getElementById('benId').value||'Report'}.xls`;a.click();
-}
-
-function exportCSV(){
-  buildFinal();
-  let csv='POESSA ቅፅ ግ.ድ.ጡ/2.1 (Developed by Shambel Lamesgen Zewdie)\n';
-  csv+=`ስም,${document.getElementById('benName').value||'-'},መለያ,${document.getElementById('benId').value||'-'}\n`;
-  csv+=`አገልግሎት,"${S.srvTxt}",መቶኛ,${S.pct}%,መነሻ ቀን,"${S.startD}"\n`;
-  csv+=`ከ60+ አገልግሎት,"${S.post60Txt}",የ60+ ደመወዝ,${S.post60Sal},ተመላሽ %,${S.post60Pct}%,የ60+ ተመላሽ ብር,${S.post60Refund}\n\n`;
-  csv+='ወር,1ኛ ዓመት,2ኛ ዓመት,3ኛ ዓመት\n';
-  for(let i=0;i<12;i++)csv+=`${i+1},${S.y1[i]||0},${S.y2[i]||0},${S.y3[i]||0}\n`;
-  csv+=`ድምር,${S.sum[0]},${S.sum[1]},${S.sum[2]}\nአማካይ,${S.av[0]},${S.av[1]},${S.av[2]}\n\n`;
-  csv+=`ውሳኔ,${S.benTitle}\nበስሌት,${S.calcAmt}\nማሻሻያ,${S.adjAmt}\nወርሃዊ ድምር,${S.monPen}\nየተጣራ ወርሃዊ,${S.netMon}\nዳረጎት,${S.grat}\nመዋጮ ተመላሽ,${S.contribRef}\nከ60+ ${S.post60Pct}% ተመላሽ,${S.post60Refund}\n`;
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download=`POESSA_${document.getElementById('benId').value||'Decision'}.csv`;a.click();
-}
-
-// === LOCK & MANUAL ===
-const ALLOWED_HASHES = [
-  "e95988aee8440f75cca7afd55e0634689437ab703fb0f424a27f7ecd81c38165",
-  "8d969eef6ecad3c29a3a629280e686cf0c3f5d5a86aff3ca12020c923adc6c92"
-];
-const LOCK_KEY = "poessa_unlocked_hash_v1";
-
-async function sha256(str){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");}
-function showUnlocked(){document.body.classList.remove("locked");document.getElementById("lockOverlay").style.display="none";}
-function startApp(){document.body.classList.remove("manual-open");window.scrollTo(0,0);renderExtAttachments();renderExtSigPrint();renderExtSaved();}
-function openManual(){document.body.classList.add("manual-open");window.scrollTo(0,0);}
-function lockNow(){sessionStorage.removeItem(LOCK_KEY);document.getElementById("lockPassInput").value="";document.getElementById("lockErr").textContent="";document.body.classList.add("locked","manual-open");document.getElementById("lockOverlay").style.display="flex";}
-function togglePassVis(){const i=document.getElementById("lockPassInput");i.type=i.type==="password"?"text":"password";}
-async function unlockApp(){
-  const v=document.getElementById("lockPassInput").value,e=document.getElementById("lockErr");
-  if(!v){e.textContent="እባክዎ ፓስወርድ ያስገቡ!";return;}
-  try{
-    const h=await sha256(v);
-    if(ALLOWED_HASHES.includes(h)){sessionStorage.setItem(LOCK_KEY,h);e.textContent="";showUnlocked();}
-    else e.textContent="❌ የተሳሳተ ፓስወርድ! እባክዎ የሲስተሙን ባለቤት (Shambel Lamesgen Zewdie) ይጠይቁ።";
-  }catch(err){e.textContent="ስህተት ተፈጥሯል፤ በ HTTPS ሊንክ ይክፈቱ።";}
-}
-async function makeHash(){const p=document.getElementById("newPassGen").value;if(!p)return alert("ፓስወርድ ይጻፉ!");document.getElementById("hashOut").value=`"${await sha256(p)}"`;}
-function copyHash(){const t=document.getElementById("hashOut");if(!t.value)return;t.select();navigator.clipboard?.writeText(t.value);alert("Hash ተኮፕቷል!");}
-(function(){const s=sessionStorage.getItem(LOCK_KEY);if(s&&ALLOWED_HASHES.includes(s))showUnlocked();})();
-
-// === INDEXEDDB & EVIDENCE ATTACHMENTS ===
-const IDB_NAME="poessa_files_db", IDB_STORE="files";
-let extAttachments=[];
-
-function openFilesDB(){
-  return new Promise((res,rej)=>{
-    if(!window.indexedDB)return rej("no-idb");
-    const req=indexedDB.open(IDB_NAME,1);
-    req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(IDB_STORE))db.createObjectStore(IDB_STORE,{keyPath:"id"});};
-    req.onsuccess=()=>res(req.result);
-    req.onerror=()=>rej(req.error);
-  });
-}
-async function idbPut(rec){try{const db=await openFilesDB();return new Promise((res,rej)=>{const tx=db.transaction(IDB_STORE,"readwrite");tx.objectStore(IDB_STORE).put(rec);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}catch(e){}}
-async function idbGet(id){try{const db=await openFilesDB();return new Promise((res)=>{const tx=db.transaction(IDB_STORE,"readonly");const r=tx.objectStore(IDB_STORE).get(id);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null);});}catch(e){return null;}}
-async function idbDel(id){try{const db=await openFilesDB();return new Promise((res)=>{const tx=db.transaction(IDB_STORE,"readwrite");tx.objectStore(IDB_STORE).delete(id);tx.oncomplete=()=>res();tx.onerror=()=>res();});}catch(e){}}
-
-function readAsDataURL(blob){return new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>res("");r.readAsDataURL(blob);});}
-function makeThumb(file){
-  return new Promise(res=>{
-    const img=new Image(), url=URL.createObjectURL(file);
-    img.onload=()=>{
-      const max=180, sc=Math.min(1,max/Math.max(img.width,img.height));
-      const cv=document.createElement("canvas");cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
-      cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
-      URL.revokeObjectURL(url);
-      res(cv.toDataURL("image/jpeg",0.65));
-    };
-    img.onerror=()=>{URL.revokeObjectURL(url);res("");};
-    img.src=url;
-  });
-}
-function fmtBytes(b){if(!b)return"0 B";if(b<1024)return b+" B";if(b<1048576)return(b/1024).toFixed(1)+" KB";return(b/1048576).toFixed(2)+" MB";}
-function fileKind(name,type){
-  const n=(name||"").toLowerCase(), t=(type||"").toLowerCase();
-  if(t.startsWith("image/")||/\.(jpg|jpeg|png|webp|gif|bmp)$/.test(n))return"img";
-  if(t.includes("pdf")||n.endsWith(".pdf"))return"pdf";
-  return"xls";
-}
-
-async function handleExtFiles(files){
-  if(!files||!files.length)return;
-  for(const f of Array.from(files)){
-    const kind=fileKind(f.name,f.type);
-    const id="f_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
-    let thumb="";
-    if(kind==="img")thumb=await makeThumb(f);
-    extAttachments.push({id,name:f.name,type:f.type||"",size:f.size,kind,thumb,blob:f});
-  }
-  renderExtAttachments();
-  renderExtSigPrint();
-}
-
-function renderExtAttachments(){
-  const box=document.getElementById("extAttachList");
-  if(!extAttachments.length){box.innerHTML='<p class="muted" style="margin:4px 0 0;">ምንም የተያያዘ ፋይል የለም።</p>';return;}
-  box.innerHTML=extAttachments.map((a,i)=>{
-    const icon=a.kind==="img"&&a.thumb?`<img src="${a.thumb}" class="att-thumb">`:`<span class="att-badge ${a.kind==='pdf'?'att-pdf':'att-xls'}">${a.kind==='pdf'?'📕 PDF':'📗 Excel'}</span>`;
-    return `<div class="att-item">
-      <div class="att-left">${icon}<div><strong style="font-size:.82rem;word-break:break-all;">${a.name}</strong><div class="muted">${fmtBytes(a.size)}</div></div></div>
-      <div style="display:flex;gap:5px;flex-wrap:wrap;">
-        ${a.kind!=="xls"?`<button type="button" class="btn btn-s btn-sm" style="margin:0" onclick="viewAtt('${a.id}')">👁️ እይ</button>`:''}
-        <button type="button" class="btn btn-sm" style="margin:0" onclick="dlAtt('${a.id}')">⬇️ አውርድ</button>
-        <button type="button" class="btn btn-d" onclick="remAtt(${i})">✖ አጥፋ</button>
-      </div>
-    </div>`;
-  }).join("");
-}
-
-async function getBlobById(id){
-  const mem=extAttachments.find(x=>x.id===id);
-  if(mem&&mem.blob)return{blob:mem.blob,name:mem.name,kind:mem.kind};
-  const rec=await idbGet(id);
-  if(rec&&rec.blob)return{blob:rec.blob,name:rec.name,kind:fileKind(rec.name,rec.type)};
-  return null;
-}
-async function viewAtt(id){
-  const item=await getBlobById(id);
-  if(!item)return alert("ፋይሉ አልተገኘም!");
-  const url=URL.createObjectURL(item.blob);
-  if(item.kind==="pdf"){
-    window.open(url,"_blank");
-  }else{
-    document.getElementById("fileModalTitle").textContent=item.name;
-    document.getElementById("fileModalBody").innerHTML=`<img src="${url}" style="max-width:100%;max-height:78vh;border-radius:6px;">`;
-    document.getElementById("filePreviewModal").style.display="flex";
-  }
-}
-function closeFileModal(){document.getElementById("filePreviewModal").style.display="none";document.getElementById("fileModalBody").innerHTML="";}
-async function dlAtt(id){
-  const item=await getBlobById(id);
-  if(!item)return alert("ፋይሉ አልተገኘም!");
-  const a=document.createElement("a");a.href=URL.createObjectURL(item.blob);a.download=item.name;a.click();
-}
-function remAtt(i){extAttachments.splice(i,1);renderExtAttachments();renderExtSigPrint();}
-
-// === SIGNATURE PADS ===
-const extSigDirty={};
-function initExtSig(id){
-  const c=document.getElementById(id),ctx=c.getContext("2d");
-  ctx.lineWidth=2;ctx.lineCap="round";ctx.strokeStyle="#0f172a";
-  let draw=false;
-  const pos=e=>{const r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*(c.width/r.width),y:(e.clientY-r.top)*(c.height/r.height)};};
-  c.addEventListener("pointerdown",e=>{draw=true;extSigDirty[id]=true;const p=pos(e);ctx.beginPath();ctx.moveTo(p.x,p.y);});
-  c.addEventListener("pointermove",e=>{if(!draw)return;const p=pos(e);ctx.lineTo(p.x,p.y);ctx.stroke();});
-  window.addEventListener("pointerup",()=>{if(draw){draw=false;renderExtSigPrint();}});
-}
-function clearExtSig(id){const c=document.getElementById(id);c.getContext("2d").clearRect(0,0,c.width,c.height);extSigDirty[id]=false;renderExtSigPrint();}
-function getExtSig(id){return extSigDirty[id]?document.getElementById(id).toDataURL("image/png"):"";}
-["sigDec","sigVer","sigApp"].forEach(initExtSig);
-
-function getExtEv(){
-  const chks=Array.from(document.querySelectorAll('#t6 input[type="checkbox"]:checked, #chkList input[type="checkbox"]:checked')).map(c=>c.parentElement?.innerText?.trim()||c.value).filter(Boolean);
-  const note=document.getElementById('extEvNote').value.trim();
-  if(note)chks.push(note);
-  if(extAttachments.length)chks.push(`የተያያዙ ፋይሎች (${extAttachments.length}): ${extAttachments.map(a=>a.name).join(', ')}`);
-  return chks.length?chks.join('፤ '):'ማስረጃ አልተመረጠም';
-}
-
-function renderExtSigPrint(){
-  const dd=document.getElementById('extDecDay').value||'-',dm=document.getElementById('extDecMonth').value||'-',dy=document.getElementById('extDecYear').value||'-';
-  const decN=document.getElementById('extDecName').value||'-',decD=document.getElementById('extDecDate').value||'-',decS=getExtSig('sigDec');
-  const verN=document.getElementById('extVerName').value||'-',verD=document.getElementById('extVerDate').value||'-',verS=getExtSig('sigVer');
-  const appN=document.getElementById('extAppName').value||'-',appD=document.getElementById('extAppDate').value||'-',appS=getExtSig('sigApp');
-  const box=(t,n,d,s)=>`<div class="ext-sig-print"><div class="muted">${t}</div>${s?`<img src="${s}" style="height:40px;display:block;margin:4px auto;">`:'<div style="height:36px;border-bottom:1px solid #999;margin:4px 12px;"></div>'}<strong>${n}</strong><br><span class="muted">ቀን: ${d}</span></div>`;
-  const showPhotos=document.getElementById('extPrintPhotos')?.checked;
-  const imgs=extAttachments.filter(a=>a.kind==='img'&&a.thumb);
-  const imgHtml=(showPhotos&&imgs.length)?`<div class="print-thumbs">${imgs.map(a=>`<div class="print-thumb-card"><img src="${a.thumb}"><div>${a.name}</div></div>`).join('')}</div>`:'';
-  document.getElementById('extSigPrintBlock').innerHTML=`
-    <div style="font-size:.84rem;margin-bottom:6px"><strong>የውሳኔ ቀን፦</strong> ${dd} ${dm} ${dy} ዓ.ም | <strong>የቀረቡ ማስረጃዎች፦</strong> ${getExtEv()}</div>
-    <div class="ext-sig-grid">${box('የወሰነው ባለሙያ',decN,decD,decS)}${box('ያረጋገጠው',verN,verD,verS)}${box('ያፀደቀው',appN,appD,appS)}</div>
-    ${imgHtml}`;
-}
-
-// === MASTER REGISTRY ===
-const EXT_STORE='poessa_master_registry_v1';
-async function saveExtCase(){
-  buildFinal();
-  renderExtSigPrint();
-  const g=id=>document.getElementById(id)?.value||'';
-  const sObj=JSON.parse(JSON.stringify(S));
-  const payTxt=sObj.grat>0?`${Number(sObj.grat).toFixed(2)} (ዳረጎት)`:`${Number(sObj.netMon||sObj.monPen||0).toFixed(2)}/ወር`;
-  const ref60Txt=sObj.post60Refund>0?` | 60+ ${sObj.post60Pct}% ተመላሽ: ${Number(sObj.post60Refund).toFixed(2)}`:'';
-
-  const fileMeta=[];
-  for(const a of extAttachments){
-    if(a.blob)await idbPut({id:a.id,name:a.name,type:a.type,size:a.size,blob:a.blob});
-    fileMeta.push({id:a.id,name:a.name,type:a.type,size:a.size,kind:a.kind,thumb:a.thumb||""});
-  }
-
-  const rec={
-    id:Date.now(),
-    decDay:g('extDecDay')||'-', decMonth:g('extDecMonth')||'-', decYear:g('extDecYear')||'-',
-    benName:g('benName')||'-', titlePref:g('benTitleM')||'', sex:g('benSex')||'-',
-    benId:g('benId')||'-', orgName:g('orgName')||'-', reasonDate:g('reasonDate')||'-',
-    srvTxt:sObj.srvTxt||'-', avg36:sObj.avg36||0, benTitle:sObj.benTitle||'-', payTxt:payTxt+ref60Txt,
-    post60Refund:sObj.post60Refund||0, post60Txt:sObj.post60Txt||'-',
-    evidence:getExtEv(), evNote:g('extEvNote'), files:fileMeta,
-    decBy:{name:g('extDecName')||'-',date:g('extDecDate')||'-',sig:getExtSig('sigDec')},
-    verBy:{name:g('extVerName')||'-',date:g('extVerDate')||'-',sig:getExtSig('sigVer')},
-    appBy:{name:g('extAppName')||'-',date:g('extAppDate')||'-',sig:getExtSig('sigApp')},
-    S:sObj
-  };
-  const list=JSON.parse(localStorage.getItem(EXT_STORE)||'[]');
-  list.unshift(rec);
-  localStorage.setItem(EXT_STORE,JSON.stringify(list));
-  renderExtSaved();
-  alert('ውሳኔው ከማስረጃ ፋይሎችና ከ3ቱ ፊርማዎች ጋር በቋሚ ማህደር ተቀምጧል!');
-}
-
-function getExtFiltered(){
-  const list=JSON.parse(localStorage.getItem(EXT_STORE)||'[]');
-  const q=(document.getElementById('extRegSearch').value||'').toLowerCase();
-  const yr=(document.getElementById('extRegYr').value||'').trim();
-  const mo=document.getElementById('extRegMo').value;
-  return list.filter(c=>{
-    const txt=`${c.benName} ${c.benId} ${c.orgName} ${c.decBy?.name} ${c.verBy?.name} ${c.appBy?.name}`.toLowerCase();
-    return (!q||txt.includes(q)) && (!yr||String(c.decYear).includes(yr)) && (!mo||c.decMonth===mo);
-  });
-}
-
-function renderExtSaved(){
-  const list=getExtFiltered();
-  if(!list.length){document.getElementById('extSavedList').innerHTML='<p class="muted">ምንም የተቀመጠ ውሳኔ የለም።</p>';return;}
-  document.getElementById('extSavedList').innerHTML=`<table><thead><tr><th>ተ.ቁ</th><th>የውሳኔ ቀን</th><th>ባለመብት (መለያ)</th><th>ድርጅት</th><th>አገልግሎት / 36ወር</th><th>ውሳኔ &amp; መጠን</th><th>ማስረጃዎች እና ፋይሎች</th><th>የወሰነው ባለሙያ</th><th>ያረጋገጠው</th><th>ያፀደቀው</th><th class="no-print">ድርጊት</th></tr></thead><tbody>${list.map((c,i)=>{
-    const fBtns=(c.files||[]).map(f=>`<div style="margin-top:3px;"><button type="button" class="btn btn-s btn-sm" style="margin:0;padding:2px 6px;font-size:.7rem" onclick="${f.kind==='xls'?`dlAtt('${f.id}')`:`viewAtt('${f.id}')`}">${f.kind==='img'?'🖼️':(f.kind==='pdf'?'📕':'📗')} ${f.name}</button></div>`).join('');
-    return `<tr>
-    <td>${i+1}</td><td><strong>${c.decDay} ${c.decMonth} ${c.decYear}</strong></td>
-    <td>${c.titlePref} ${c.benName} (${c.sex})<br><span class="muted">${c.benId}</span></td><td>${c.orgName}</td>
-    <td>${c.srvTxt}<br><span class="muted">36ወር: ${Number(c.avg36||0).toFixed(2)}</span></td>
-    <td>${c.benTitle}<br><strong>${c.payTxt}</strong></td><td style="max-width:190px">${c.evidence}${fBtns}</td>
-    <td>${c.decBy?.sig?`<img src="${c.decBy.sig}" style="height:24px;display:block">`:''}${c.decBy?.name||'-'}<br><span class="muted">${c.decBy?.date||'-'}</span></td>
-    <td>${c.verBy?.sig?`<img src="${c.verBy.sig}" style="height:24px;display:block">`:''}${c.verBy?.name||'-'}<br><span class="muted">${c.verBy?.date||'-'}</span></td>
-    <td>${c.appBy?.sig?`<img src="${c.appBy.sig}" style="height:24px;display:block">`:''}${c.appBy?.name||'-'}<br><span class="muted">${c.appBy?.date||'-'}</span></td>
-    <td class="no-print"><button type="button" class="btn btn-s btn-sm" onclick="loadExtCase(${c.id})">ጫን</button> <button type="button" class="btn btn-d" onclick="delExtCase(${c.id})">አጥፋ</button></td>
-  </tr>`;}).join('')}</tbody></table>`;
-}
-
-function drawExtSig(id,data){clearExtSig(id);if(!data)return;const c=document.getElementById(id),ctx=c.getContext("2d"),img=new Image();img.onload=()=>{ctx.drawImage(img,0,0,c.width,c.height);extSigDirty[id]=true;renderExtSigPrint();};img.src=data;}
-
-async function loadExtCase(id){
-  const c=JSON.parse(localStorage.getItem(EXT_STORE)||'[]').find(x=>x.id===id);if(!c)return;
-  const s=(k,v)=>{if(document.getElementById(k))document.getElementById(k).value=v;};
-  s('benName',c.benName);s('benTitleM',c.titlePref||'ወ/ሮ');s('benSex',c.sex);s('benId',c.benId);s('orgName',c.orgName);s('reasonDate',c.reasonDate);
-  s('extDecDay',c.decDay==='-'?'':c.decDay);if(c.decMonth!=='-')s('extDecMonth',c.decMonth);s('extDecYear',c.decYear==='-'?'':c.decYear);s('extEvNote',c.evNote||'');
-  s('extDecName',c.decBy?.name==='-'?'':c.decBy?.name||'');s('extDecDate',c.decBy?.date==='-'?'':c.decBy?.date||'');
-  s('extVerName',c.verBy?.name==='-'?'':c.verBy?.name||'');s('extVerDate',c.verBy?.date==='-'?'':c.verBy?.date||'');
-  s('extAppName',c.appBy?.name==='-'?'':c.appBy?.name||'');s('extAppDate',c.appBy?.date==='-'?'':c.appBy?.date||'');
-  drawExtSig('sigDec',c.decBy?.sig);drawExtSig('sigVer',c.verBy?.sig);drawExtSig('sigApp',c.appBy?.sig);
-  extAttachments=[];
-  for(const fm of (c.files||[])){
-    const rec=await idbGet(fm.id);
-    extAttachments.push({id:fm.id,name:fm.name,type:fm.type,size:fm.size,kind:fm.kind||fileKind(fm.name,fm.type),thumb:fm.thumb||"",blob:rec?rec.blob:null});
-  }
-  renderExtAttachments();
-  if(c.S)Object.assign(S,c.S);
-  buildFinal();
-  renderExtSigPrint();alert('መዝገቡ ከማስረጃ ፋይሎቹና ከፊርማዎቹ ጋር ተጭኗል!');
-}
-
-async function delExtCase(id){
-  const list=JSON.parse(localStorage.getItem(EXT_STORE)||'[]');
-  const tgt=list.find(x=>x.id===id);
-  if(tgt&&tgt.files){for(const f of tgt.files)await idbDel(f.id);}
-  localStorage.setItem(EXT_STORE,JSON.stringify(list.filter(x=>x.id!==id)));
-  renderExtSaved();
-}
-
-async function exportExtBackup(){
-  const list=JSON.parse(localStorage.getItem(EXT_STORE)||'[]');
-  const filesData={};
-  for(const c of list){
-    for(const f of (c.files||[])){
-      const rec=await idbGet(f.id);
-      if(rec&&rec.blob)filesData[f.id]={name:rec.name,type:rec.type,size:rec.size,dataUrl:await readAsDataURL(rec.blob)};
-    }
-  }
-  const payload=JSON.stringify({registry:list,files:filesData});
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([payload],{type:'application/json'}));a.download='POESSA_Full_Backup.json';a.click();
-}
-
-function importExtBackup(ev){
-  const f=ev.target.files[0];if(!f)return;
-  const r=new FileReader();
-  r.onload=async e=>{
-    try{
-      const parsed=JSON.parse(e.target.result);
-      if(Array.isArray(parsed)){localStorage.setItem(EXT_STORE,JSON.stringify(parsed));}
-      else if(parsed&&Array.isArray(parsed.registry)){
-        localStorage.setItem(EXT_STORE,JSON.stringify(parsed.registry));
-        for(const [fid,fdata] of Object.entries(parsed.files||{})){
-          const res=await fetch(fdata.dataUrl);const blob=await res.blob();
-          await idbPut({id:fid,name:fdata.name,type:fdata.type,size:fdata.size,blob});
-        }
-      }
-      renderExtSaved();alert('Backup ከሁሉም ፋይሎች ጋር ተጭኗል!');
-    }catch(err){alert('የBackup ፋይሉ ትክክል አይደለም!');}
-  };
-  r.readAsText(f);
-}
-
-function printSingleWithSig(){buildFinal();renderExtSigPrint();document.body.classList.add('ext-print-single');window.print();document.body.classList.remove('ext-print-single');}
-function printExtRegistry(){renderExtSaved();document.body.classList.add('ext-print-reg');window.print();document.body.classList.remove('ext-print-reg');}
-
-function exportExtExcel(){
-  const list=getExtFiltered();if(!list.length)return alert('የተቀመጠ መዝገብ የለም!');
-  const rows=list.map((c,i)=>`<tr><td>${i+1}</td><td>${c.decDay}</td><td>${c.decMonth}</td><td>${c.decYear}</td><td>${c.titlePref} ${c.benName}</td><td>${c.sex}</td><td>${c.benId}</td><td>${c.orgName}</td><td>${c.srvTxt}</td><td>${c.post60Txt||'-'}</td><td>${fm(c.post60Refund||0)}</td><td>${c.avg36}</td><td>${c.benTitle}</td><td>${c.payTxt}</td><td>${c.evidence}</td><td>${c.decBy?.name} (${c.decBy?.date}) [${c.decBy?.sig?'ተፈርሟል':'-'}]</td><td>${c.verBy?.name} (${c.verBy?.date}) [${c.verBy?.sig?'ተፈርሟል':'-'}]</td><td>${c.appBy?.name} (${c.appBy?.date}) [${c.appBy?.sig?'ተፈርሟል':'-'}]</td></tr>`).join('');
-  const h=`<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><h3>POESSA የተወሰኑ ውሳኔዎች መረጃ ቋት (Developed by Shambel Lamesgen Zewdie)</h3><table border="1"><tr><th>ተ.ቁ</th><th>ቀን</th><th>ወር</th><th>ዓ.ም</th><th>ባለመብት ስም</th><th>ፆታ</th><th>መለያ</th><th>ድርጅት</th><th>አገልግሎት</th><th>ከ60+ አገልግሎት</th><th>የ60+ 7% ተመላሽ</th><th>36ወር አማካይ</th><th>ውሳኔ</th><th>መጠን</th><th>ማስረጃዎች</th><th>የወሰነው ባለሙያ</th><th>ያረጋገጠው</th><th>ያፀደቀው</th></tr>${rows}</table></body></html>`;
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+h],{type:'application/vnd.ms-excel;charset=utf-8'}));a.download='POESSA_Master_Registry.xls';a.click();
-}
-function exportExtCSV(){
-  const list=getExtFiltered();if(!list.length)return alert('የተቀመጠ መዝገብ የለም!');
-  let csv='ተ.ቁ,ቀን,ወር,ዓ.ም,ስም,ፆታ,መለያ,ድርጅት,አገልግሎት,ከ60+ አገልግሎት,የ60+ 7% ተመላሽ,36ወር አማካይ,ውሳኔ,መጠን,ማስረጃዎች,የወሰነው ባለሙያ,ያረጋገጠው,ያፀደቀው\n';
-  list.forEach((c,i)=>{csv+=`${i+1},${c.decDay},${c.decMonth},${c.decYear},"${c.titlePref} ${c.benName}",${c.sex},${c.benId},"${c.orgName}","${c.srvTxt}","${c.post60Txt||'-'}",${c.post60Refund||0},${c.avg36},"${c.benTitle}","${c.payTxt}","${c.evidence}","${c.decBy?.name} (${c.decBy?.date})","${c.verBy?.name} (${c.verBy?.date})","${c.appBy?.name} (${c.appBy?.date})"\n`;});
-  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='POESSA_Master_Registry.csv';a.click();
-}
-
-document.body.classList.add('locked','manual-open');
-renderExtAttachments();
-renderExtSigPrint();
-renderSaved();
-renderExtSaved();
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
-</script>
-</body>
-</html>
+  let out='';S.monPen=0;S.grat=0;S.calcAmt=0;S.adjAmt=
