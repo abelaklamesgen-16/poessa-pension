@@ -103,7 +103,7 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
 
 <header>
   <h1>POESSA — የጡረታ አበል ውሳኔ ሲስተም (ቅፅ ግ.ድ.ጡ/2.1)</h1>
-  <p>አዋጅ 1268/2014 እና መመሪያ 01/2016 | ራስ-ሰር የአገልግሎት፣ የ36 ወር ደመወዝ፣ የ25% ገደብ፣ የ60+ 7% ተመላሽ እና Excel Export</p>
+  <p>አዋጅ 1268/2014 እና መመሪያ 01/2016 | በገባው መረጃ መሠረት ራስ-ሰር የአገልግሎት፣ የ36 ወር ደመወዝ፣ የ25% ገደብ፣ የ60+ 7% ተመላሽ እና Excel Export</p>
 </header>
 
 <div class="wrap">
@@ -122,15 +122,15 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
     <div class="card">
       <h2>1.1 የባለመብት መረጃ (ቅፅ ግ.ድ.ጡ/2.1) እና የሽፋን ብቁነት</h2>
       <div style="margin-bottom:10px;">
-        <button type="button" class="btn btn-ok btn-sm" onclick="loadSampleForm21()">📋 ናሙና ዳታ ሙላ (53.03% | 36ወር አማካይ 87,054.61 | አበል 46,165.05)</button>
         <button type="button" class="btn btn-s btn-sm" onclick="resetAllFields()">🔄 ሁሉንም ባዶ አድርግ (አዲስ ባለመብት)</button>
+        <button type="button" class="btn btn-ok btn-sm" onclick="loadSampleForm21()">🧪 ናሙና ሙከራ ጫን (አማራጭ)</button>
       </div>
       <div class="grid">
         <div><label>1. የባለመብቱ/ዋ ሙሉ ስም</label><input id="benName" placeholder="ሙሉ ስም ያስገቡ" oninput="autoBuild()"></div>
         <div><label>ማዕረግ</label><input id="benTitleM" value="አቶ" placeholder="አቶ / ወ/ሮ" oninput="autoBuild()"></div>
         <div><label>ፆታ</label><select id="benSex" onchange="autoBuild()"><option value="ወ">ወ</option><option value="ሴ">ሴ</option></select></div>
-        <div><label>የማህበራዊ ዋስትና መለያ ቁጥር</label><input id="benId" placeholder="ለምሳሌ 220760" oninput="autoBuild()"></div>
-        <div><label>የምክንያት ቀን (ስንብት/ሞት/ዕድሜ ቀን)</label><input id="reasonDate" placeholder="22/12/2018" oninput="autoBuild()"></div>
+        <div><label>የማህበራዊ ዋስትና መለያ ቁጥር</label><input id="benId" placeholder="የመለያ ቁጥር ያስገቡ" oninput="autoBuild()"></div>
+        <div><label>የምክንያት ቀን (ስንብት/ሞት/ዕድሜ ቀን)</label><input id="reasonDate" placeholder="ቀን/ወር/ዓ.ም" oninput="autoBuild()"></div>
         <div><label>የጉዳቱ መቶኛ (% - ጉዳት ከሆነ)</label><input id="injPctForm" placeholder="-" oninput="autoBuild()"></div>
         <div><label>የመጨረሻው የግል ድርጅት</label><input id="orgName" placeholder="የድርጅቱ ስም" oninput="autoBuild()"></div>
         <div><label>3. ዜግነት የተሰጠበት ቀን (ካለ)</label><input id="citDate" placeholder="-" oninput="autoBuild()"></div>
@@ -176,14 +176,14 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
         <div><label>የጡረታ ዕድሜ ጣራ (ዓመት)</label><input type="number" id="retAge" value="60" oninput="calcDOB(true);calcSrv()"></div>
       </div>
       <div id="dobF" class="grid" style="margin-top:9px">
-        <div><label>የልደት ዓመት</label><input type="number" id="dY" placeholder="1958" oninput="syncDobFromParts()"></div>
-        <div><label>ወር (1–13 EC / 1–12 GC)</label><input type="number" id="dM" min="1" max="13" placeholder="12" oninput="syncDobFromParts()"></div>
-        <div id="dDW"><label>ቀን (1–31)</label><input type="number" id="dD" min="1" max="31" placeholder="23" oninput="syncDobFromParts()"></div>
+        <div><label>የልደት ዓመት</label><input type="number" id="dY" placeholder="ዓ.ም" oninput="syncDobFromParts()"></div>
+        <div><label>ወር (1–13 EC / 1–12 GC)</label><input type="number" id="dM" min="1" max="13" placeholder="ወር" oninput="syncDobFromParts()"></div>
+        <div id="dDW"><label>ቀን (1–31)</label><input type="number" id="dD" min="1" max="31" placeholder="ቀን" oninput="syncDobFromParts()"></div>
       </div>
-      <div id="dobY" class="grid" style="margin-top:9px;display:none"><div><label>የልደት ዓመት ብቻ</label><input type="number" id="dYO" placeholder="1958" oninput="syncDobFromParts()"></div></div>
+      <div id="dobY" class="grid" style="margin-top:9px;display:none"><div><label>የልደት ዓመት ብቻ</label><input type="number" id="dYO" placeholder="ዓ.ም" oninput="syncDobFromParts()"></div></div>
       <div id="dobA" class="grid" style="margin-top:9px;display:none">
-        <div><label>የተመዘገበው ዕድሜ</label><input type="number" id="rAge" placeholder="28" oninput="syncDobFromParts()"></div>
-        <div><label>ቅጹ የተሞላበት ዓመት</label><input type="number" id="rYr" placeholder="1986" oninput="syncDobFromParts()"></div>
+        <div><label>የተመዘገበው ዕድሜ</label><input type="number" id="rAge" placeholder="ዕድሜ" oninput="syncDobFromParts()"></div>
+        <div><label>ቅጹ የተሞላበት ዓመት</label><input type="number" id="rYr" placeholder="ዓ.ም" oninput="syncDobFromParts()"></div>
       </div>
       <button type="button" class="btn" onclick="calcDOB(false)">የልደት ዘመንና መነሻ ቀን አስላ</button>
       <div id="dobOut"></div>
@@ -194,9 +194,9 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
   <div id="t2" class="tc">
     <div class="card">
       <h2>2. የአገልግሎት ዘመን ማስያ እና ከዕድሜ ጣራ (60+) በኋላ የተሰራ የ7% ተመላሽ</h2>
-      <p class="muted">የመጀመሪያዎቹ 10 ዓመታት = 30.00%። ከ10 ዓመት በላይ ያሉት እያንዳንዱ ዓመት (1.25% ወይም 1.65%)፣ ወር እና ቀን በራሳቸው ይሰላሉ። ከ60 ዓመት በኋላ የተሰራ አገልግሎት ካለ እያንዳንዱ ወር ደመወዝ በ7% ተባዝቶ የተመላሽ ድምር ይሰላል።</p>
+      <p class="muted">የመጀመሪያዎቹ 10 ዓመታት = 30.00%። ከ10 ዓመት በላይ ያሉት እያንዳንዱ ዓመት (1.25% ወይም 1.65%)፣ ወር እና ቀን በገባው መረጃ መሠረት በራሳቸው ይሰላሉ። ከ60 ዓመት በኋላ የተሰራ አገልግሎት ካለ እያንዳንዱ ወር ደመወዝ በ7% ተባዝቶ የተመላሽ ድምር ይሰላል።</p>
       <div class="box grid">
-        <div><label>የልደት ቀን (DD/MM/YYYY)</label><input id="srvDob" placeholder="23/12/1958" oninput="calcSrv()"></div>
+        <div><label>የልደት ቀን (DD/MM/YYYY)</label><input id="srvDob" placeholder="ቀን/ወር/ዓ.ም" oninput="calcSrv()"></div>
         <div>
           <label>የስንብት / ውሳኔ ምክንያት</label>
           <select id="sepReason" onchange="calcSrv();autoBuild()">
@@ -218,7 +218,7 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
         <div>
           <label>የቀን መቁጠሪያ ህግ (የመጨረሻ ቀን)</label>
           <select id="dayIncMode" onchange="calcSrv()">
-            <option value="inclusive">የመጨረሻውን ቀን የሚያካትት (25/12/1981–24/12/1991 = 10 ዓመት)</option>
+            <option value="inclusive">የመጨረሻውን ቀን የሚያካትት</option>
             <option value="exclusive">የመጨረሻውን ቀን የማያካትት (ቀጥታ ልዩነት)</option>
           </select>
         </div>
@@ -260,10 +260,9 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
       <div class="grid">
         <div><label>የ37ኛ ወር መደበኛ ደመወዝ (S₀ - 25% ጣሪያ)</label><input type="number" step="0.01" id="s37" placeholder="ባዶ ከሆነ ገደብ የለም" oninput="calcSal()"></div>
         <div>
-          <label>ፈጣን ሙከራ / ማጽጃ</label>
-          <button type="button" class="btn btn-ok btn-sm" onclick="loadSampleForm21()">ናሙና ዳታ ሙላ</button>
-          <button type="button" class="btn btn-s btn-sm" onclick="loadSample25()">ናሙና 25% ገደብ (79,552)</button>
+          <label>ፈጣን እርምጃዎች</label>
           <button type="button" class="btn btn-s btn-sm" onclick="clearSal()">ሁሉንም ደመወዝ አጽዳ</button>
+          <button type="button" class="btn btn-ok btn-sm" onclick="loadSampleForm21()">🧪 ናሙና ሙከራ ጫን</button>
         </div>
         <div><label>ከ3 ዓመት በታች ዳረጎት (43.5)</label><input type="number" step="0.01" id="salUnder3" placeholder="ከ3 ዓመት በታች ከሆነ" oninput="calcSal()"></div>
       </div>
@@ -496,9 +495,9 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
   <div style="background:#fff;border-radius:12px;padding:18px;border:1px solid #cbd5e1;box-shadow:0 2px 6px rgba(0,0,0,.06);">
     <h2 style="margin:0 0 8px;color:#0b4f6c;border-bottom:2px solid #e2e8f0;padding-bottom:6px;">📖 የሲስተሙ አጠቃቀም ማንዋል (POESSA ቅፅ ግ.ድ.ጡ/2.1)</h2>
     <p style="font-size:.86rem;color:#334155;">በ<strong>አዋጅ 1268/2014</strong> እና <strong>መመሪያ 01/2016</strong> መሠረት በሚሰጡት የልደት ዘመን፣ የአገልግሎት ዘመን እና የደመወዝ ቁጥሮች መሠረት በራሱ እያሰላ የሚሠራ ሲስተም።</p>
-    <div class="man-step"><strong>1–2. ልደት፣ አገልግሎት እና 60+ 7% ተመላሽ፦</strong> የመጀመሪያዎቹ 10 ዓመታት 30%፣ ከ10 ዓመት በላይ ያለው በራሱ ተሰልቶ ይደመራል። ከ60 ዓመት በኋላ የተሰራ ወር ካለ ለእያንዳንዱ ወር ደመወዝ አስገብተው 7% ተመላሽ ያሰላሉ።</div>
-    <div class="man-step"><strong>3–5. 36 ወር ደመወዝ፣ አበልና ውዝፍ፦</strong> የወር ደመወዞች ሲገቡ አማካዩ (÷36) እና ወርሃዊ የጡረታ አበል ወዲያው ይዘምናሉ።</div>
-    <div class="man-step"><strong>6–7. ቅፅ 2.1፣ ዝርዝር ፎርማት እና Excel፦</strong> የተሰላው ውጤት በቅፅ 2.1 እና በዝርዝር ክፍል 5 &amp; 6 ይታያል፤ ከስልክም ከኮምፒውተርም Excel (.xls / .csv) ማውረድ ይችላሉ።</div>
+    <div class="man-step"><strong>1–2. ልደት፣ አገልግሎት እና 60+ 7% ተመላሽ፦</strong> ሲስተሙ ቋሚ የናሙና ሰው ሳይጭን፣ በገባው መረጃ ላይ ተመሥርቶ የመጀመሪያዎቹ 10 ዓመታት 30% እና ከ10 ዓመት በላይ ያሉትን ክፍሎች በራሱ ያሰላል፤ ከ60 ዓመት በኋላ የተሰራ ወር ካለ የ7% ተመላሽ ያሰላል።</div>
+    <div class="man-step"><strong>3–5. 36 ወር ደመወዝ፣ አበልና ውዝፍ፦</strong> የወር ደመወዞች ሲገቡ ድምር፣ አማካይ (÷36) እና የተወሰነው አበል ወዲያው በራሱ ይዘምናሉ።</div>
+    <div class="man-step"><strong>6–7. ቅፅ 2.1፣ ዝርዝር ፎርማት እና Excel፦</strong> የተሰላው ውጤት በገባው መረጃ መሠረት በቅፅ ግ.ድ.ጡ/2.1 እና በዝርዝር ፎርማት ይወጣል፤ Excel (.xls / .csv) እና Print/PDF ማውረድ ይቻላል።</div>
     <button type="button" onclick="startApp()" style="width:100%;padding:12px;background:#059669;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:.98rem;cursor:pointer;margin-top:8px;">▶️ ማንዋሉን አንብቤያለሁ — ሲስተሙን ጀምር</button>
   </div>
 </div>
@@ -634,12 +633,13 @@ function calcDOB(silent=false){
 function addSrv(data={}){
   const d=document.createElement('div');d.className='box';
   const lv=data.label||'',tv=data.t||'n',sv=data.ss||'',ev=data.se||'',dv=data.ded||0,pv=(data.customPct!==undefined&&data.customPct!==null)?data.customPct:'',rv=data.rowSal||'';
-  d.innerHTML=`<div class="grid"><div><label>የአገልግሎት ዓይነት</label><input class="sLbl" value="${lv}" placeholder="የሥራ ዘመን ክፍል" oninput="calcSrv()"></div><div><label>ምድብ</label><select class="st" onchange="calcSrv()"><option value="n" ${tv==='n'?'selected':''}>ግል / ሲቪል</option><option value="m" ${tv==='m'?'selected':''}>መከላከያ / ፖሊስ</option></select></div><div><label>መነሻ (DD/MM/YYYY)</label><input class="ss" value="${sv}" placeholder="25/12/1981" oninput="calcSrv()"></div><div><label>መድረሻ (DD/MM/YYYY)</label><input class="se" value="${ev}" placeholder="24/12/1991" oninput="calcSrv()"></div><div><label>ልዩ መቶኛ (%)</label><input type="number" step="0.01" class="sPct" value="${pv}" placeholder="በራሱ ይሰላል" oninput="calcSrv()"></div><div><label>የተቋረጡ ቀናት</label><input type="number" class="sd" value="${dv}" min="0" oninput="calcSrv()"></div><div><label>የወር ደመወዝ (ለ60+)</label><input type="number" step="0.01" class="sSal" value="${rv}" placeholder="አማራጭ" oninput="calcOver60Refund()"></div></div><div style="text-align:right;margin-top:4px"><button type="button" class="btn btn-d" onclick="this.parentElement.parentElement.remove();calcSrv()">አጥፋ</button></div>`;
+  d.innerHTML=`<div class="grid"><div><label>የአገልግሎት ዓይነት</label><input class="sLbl" value="${lv}" placeholder="የሥራ ዘመን ክፍል" oninput="calcSrv()"></div><div><label>ምድብ</label><select class="st" onchange="calcSrv()"><option value="n" ${tv==='n'?'selected':''}>ግል / ሲቪል</option><option value="m" ${tv==='m'?'selected':''}>መከላከያ / ፖሊስ</option></select></div><div><label>መነሻ (DD/MM/YYYY)</label><input class="ss" value="${sv}" placeholder="ቀን/ወር/ዓ.ም" oninput="calcSrv()"></div><div><label>መድረሻ (DD/MM/YYYY)</label><input class="se" value="${ev}" placeholder="ቀን/ወር/ዓ.ም" oninput="calcSrv()"></div><div><label>ልዩ መቶኛ (%)</label><input type="number" step="0.01" class="sPct" value="${pv}" placeholder="በራሱ ይሰላል" oninput="calcSrv()"></div><div><label>የተቋረጡ ቀናት</label><input type="number" class="sd" value="${dv}" min="0" oninput="calcSrv()"></div><div><label>የወር ደመወዝ (ለ60+)</label><input type="number" step="0.01" class="sSal" value="${rv}" placeholder="አማራጭ" oninput="calcOver60Refund()"></div></div><div style="text-align:right;margin-top:4px"><button type="button" class="btn btn-d" onclick="this.parentElement.parentElement.remove();calcSrv()">አጥፋ</button></div>`;
   document.getElementById('srvRows').appendChild(d);
 }
 function clearSrvRows(){document.getElementById('srvRows').innerHTML='';addSrv();calcSrv();}
-addSrv({label:'የመጀመሪያ አስር ዓመት',t:'n'});
+addSrv({label:'የመጀመሪያዎቹ 10 ዓመታት',t:'n'});
 
+/* ለአማራጭ ሙከራ ብቻ የሚጠራ ናሙና (በቋሚነት አይጫንም) */
 function loadSampleForm21(){
   document.getElementById('benName').value='ጌታቸው ግርማ አበባው';
   document.getElementById('benTitleM').value='አቶ';
@@ -860,16 +860,6 @@ function calcOver60Refund(){
 
 (function(){let h='';for(let i=1;i<=12;i++)h+=`<tr><td>${i}</td><td><input type="number" step="0.01" class="m1" oninput="calcSal()"></td><td><input type="number" step="0.01" class="m2" oninput="calcSal()"></td><td><input type="number" step="0.01" class="m3" oninput="calcSal()"></td></tr>`;document.getElementById('salBody').innerHTML=h;})();
 function fillCol(c){const v=document.getElementById('f'+c).value;document.querySelectorAll('.m'+c).forEach(e=>e.value=v);calcSal();}
-function loadSample25(){
-  document.getElementById('s37').value=79552;
-  const c1=document.querySelectorAll('.m1'),c2=document.querySelectorAll('.m2'),c3=document.querySelectorAll('.m3');
-  for(let i=0;i<10;i++)c1[i].value=79552;
-  for(let i=10;i<12;i++)c1[i].value=86115;
-  for(let i=0;i<10;i++)c2[i].value=86115;
-  for(let i=10;i<12;i++)c2[i].value=93219;
-  for(let i=0;i<12;i++)c3[i].value=93219;
-  calcSal();
-}
 function clearSal(){document.getElementById('s37').value='';document.getElementById('salUnder3').value='';document.querySelectorAll('.m1,.m2,.m3').forEach(e=>e.value='');calcSal();}
 
 function calcSal(){
