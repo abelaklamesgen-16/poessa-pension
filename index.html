@@ -857,10 +857,10 @@ const S={
 };
 const ecM=["","መስከረም","ጥቅምት","ኅዳር","ታኅሣሥ","ጥር","የካቲት","መጋቢት","ሚያዝያ","ግንቦት","ሰኔ","ሐምሌ","ነሐሴ","ጳጉሜን"],gcM=["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const trunc2=n=>{const num=Number(n||0);return Math.trunc((num+(num>=0?1e-9:-1e-9))*100)/100;};
-const r2=n=>Math.round((Number(n||0)+Number.EPSILON)*100)/100;
+const r2=n=>trunc2(n);
 const d2=n=>trunc2(n);
 const f2=n=>d2(n).toFixed(2);
-const fm=n=>Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
+const fm=n=>d2(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 
 function go(id,b){document.querySelectorAll('.tc').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tb').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');b.classList.add('active');calcSrv();calcSal();calcBen();calcOver60Refund();calcMinEscalation();buildFinal();renderExtSigPrint();if(id==='t7')renderExtSaved();}
 function autoBuild(){calcOver60Refund();calcMinEscalation();buildFinal();}
@@ -880,7 +880,7 @@ function syncDobFromParts(){
 function numWordsAm(amount){
   const u=["","አንድ","ሁለት","ሶስት","አራት","አምስት","ስድስት","ሰባት","ስምንት","ዘጠኝ"],t=["","አስር","ሀያ","ሰላሳ","አርባ","ሀምሳ","ስልሳ","ሰባ","ሰማኒያ","ዘጠና"];
   const h3=n=>{let s=[],h=Math.floor(n/100),r=n%100,te=Math.floor(r/10),un=r%10;if(h>0)s.push(u[h]+" መቶ");if(te===1&&un>0)s.push("አስራ "+u[un]);else{if(te>0)s.push(t[te]);if(un>0)s.push(u[un]);}return s.join(" ");};
-  let birr=Math.floor(Math.max(0,amount||0)),cents=Math.round(((amount||0)-birr)*100);if(cents===100){birr++;cents=0;}
+  const trAmt=d2(Math.max(0,amount||0));let birr=Math.floor(trAmt),cents=Math.trunc(Math.round((trAmt-birr)*100));
   if(birr===0)return `ዜሮ ብር ከ ${String(cents).padStart(2,'0')}/100 ሳንቲም`;
   let p=[],mil=Math.floor(birr/1000000),rem=birr%1000000,th=Math.floor(rem/1000),un=rem%1000;
   if(mil>0)p.push(h3(mil)+" ሚሊዮን");if(th>0)p.push(h3(th)+" ሺ");if(un>0)p.push(h3(un));
@@ -1370,7 +1370,7 @@ const chks={ret:["በአሠሪው የተሞላ መጠየቂያ ቅጽ","የቅ�
 function renderChk(){document.getElementById('chkList').innerHTML=(chks[document.getElementById('chkSel').value]||[]).map(t=>`<label class="chk"><input type="checkbox" onchange="renderExtSigPrint()"><span>${t}</span></label>`).join('');}
 renderChk();
 
-function splitBirr(n){const b=Math.floor(Math.max(0,n||0)),c=Math.round(((n||0)-b)*100);return{b:b.toLocaleString(),c:String(c).padStart(2,'0')};}
+function splitBirr(n){const tr=d2(Math.max(0,n||0)),b=Math.floor(tr),c=Math.trunc(Math.round((tr-b)*100));return{b:b.toLocaleString(),c:String(c).padStart(2,'0')};}
 function toggleNoticeVisibility(){document.body.classList.toggle('hide-ben-notice',!document.getElementById('toggleNoticePrint').checked);}
 
 function buildFinal(){
