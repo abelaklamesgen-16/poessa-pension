@@ -13,25 +13,44 @@
 <link id="manifestLink" rel="manifest" href="manifest.json">
 <title>POESSA የጡረታ አበል ውሳኔ ሲስተም (ቅፅ ግ.ድ.ጡ/2.1)</title>
 <style>
-:root{--p:#0b4f6c;--pd:#063144;--a:#d97706;--bg:#f1f5f9;--c:#fff;--t:#0f172a;--m:#64748b;--b:#cbd5e1;--ok:#065f46;--okbg:#d1fae5;--w:#92400e;--wbg:#fef3c7;--er:#991b1b;--erbg:#fee2e2;--in:#075985;--inbg:#e0f2fe}
+:root{
+  --p:#0b4f6c;--pd:#063144;--a:#d97706;
+  --bg:#f7e7c6;--c:rgba(255,255,255,0.92);--t:#0f172a;--m:#475569;--b:#cbd5e1;
+  --ok:#065f46;--okbg:rgba(209,250,229,0.94);
+  --w:#92400e;--wbg:rgba(254,243,199,0.94);
+  --er:#991b1b;--erbg:rgba(254,226,226,0.94);
+  --in:#075985;--inbg:rgba(224,242,254,0.94)
+}
 *{box-sizing:border-box;font-family:"Noto Sans Ethiopic","Nyala",system-ui,sans-serif}
-body{margin:0;background:var(--bg);color:var(--t);font-size:14px;line-height:1.45}
-header{background:linear-gradient(135deg,var(--pd),var(--p));color:#fff;padding:12px 14px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+body{
+  margin:0;color:var(--t);font-size:14px;line-height:1.45;
+  background-color:#f6e2b8;
+  background-attachment:fixed;
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(circle at center,rgba(255,250,235,0.22) 0%,rgba(217,119,6,0.12) 100%);
+}
+header,.wrap,#adminBar{position:relative;z-index:2;}
+header{background:linear-gradient(135deg,rgba(6,49,68,0.95),rgba(11,79,108,0.95));color:#fff;padding:12px 14px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.22);backdrop-filter:blur(6px)}
 header h1{margin:0;font-size:1rem}header p{margin:2px 0 0;font-size:.75rem;opacity:.92}
 .wrap{max-width:1200px;margin:10px auto;padding:0 10px 70px}
-.tabs{display:flex;flex-wrap:wrap;gap:5px;background:#e2e8f0;padding:5px;border-radius:10px;margin-bottom:10px}
+.tabs{display:flex;flex-wrap:wrap;gap:5px;background:rgba(226,232,240,0.88);padding:5px;border-radius:10px;margin-bottom:10px;backdrop-filter:blur(6px)}
 .tb{flex:1 1 112px;border:none;background:transparent;padding:8px 6px;border-radius:7px;cursor:pointer;font-weight:700;font-size:.77rem;color:var(--t)}
 .tb.active{background:var(--p);color:#fff}
 .tc{display:none}.tc.active{display:block}
-.card{background:var(--c);border-radius:10px;padding:14px;margin-bottom:12px;border:1px solid #e2e8f0;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card{background:var(--c);border-radius:10px;padding:14px;margin-bottom:12px;border:1px solid rgba(203,213,225,0.9);box-shadow:0 4px 14px rgba(15,23,42,.08);backdrop-filter:blur(6px)}
 .card h2{margin:0 0 10px;font-size:.95rem;color:var(--p);border-bottom:2px solid #e2e8f0;padding-bottom:5px}
 .card h3{margin:10px 0 6px;font-size:.87rem;color:var(--pd)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:9px}
 .stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}
-.stat-card{background:#f8fafc;border:1px solid var(--b);border-radius:8px;padding:9px;text-align:center}
+.stat-card{background:rgba(248,250,252,0.92);border:1px solid var(--b);border-radius:8px;padding:9px;text-align:center}
 .stat-card strong{display:block;font-size:1rem;color:var(--p)}
 label{display:block;font-size:.77rem;font-weight:700;margin-bottom:3px;color:#334155}
-input,select,textarea{width:100%;padding:8px 9px;border:1px solid var(--b);border-radius:6px;font-size:.88rem;background:#fff}
+input,select,textarea{width:100%;padding:8px 9px;border:1px solid var(--b);border-radius:6px;font-size:.88rem;background:rgba(255,255,255,0.96)}
 .btn{background:var(--p);color:#fff;border:none;padding:9px 13px;border-radius:7px;cursor:pointer;font-weight:700;font-size:.82rem;display:inline-flex;align-items:center;gap:5px;margin-top:8px}
 .btn:hover{background:var(--pd)}
 .btn-s{background:#475569}.btn-a{background:var(--a)}.btn-ok{background:#059669}.btn-d{background:#dc2626;padding:5px 9px;font-size:.75rem;margin:0}
@@ -41,9 +60,9 @@ input,select,textarea{width:100%;padding:8px 9px;border:1px solid var(--b);borde
 .al-w{background:var(--wbg);color:var(--w);border-left:4px solid var(--w)}
 .al-er{background:var(--erbg);color:var(--er);border-left:4px solid var(--er)}
 .al-in{background:var(--inbg);color:var(--in);border-left:4px solid var(--in)}
-.box{border:1px solid var(--b);padding:10px;border-radius:8px;margin-bottom:9px;background:#f8fafc}
+.box{border:1px solid var(--b);padding:10px;border-radius:8px;margin-bottom:9px;background:rgba(248,250,252,0.92)}
 .tbl-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.79rem}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:.79rem;background:rgba(255,255,255,0.95)}
 th,td{border:1px solid var(--b);padding:5px 7px;text-align:left}
 th{background:#f1f5f9;color:var(--pd)}
 .num{text-align:right;font-variant-numeric:tabular-nums}
@@ -51,10 +70,10 @@ th{background:#f1f5f9;color:var(--pd)}
 .chk{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px dashed #e2e8f0;cursor:pointer}
 .chk input{width:17px;height:17px;margin-top:2px;flex-shrink:0}
 .muted{color:var(--m);font-size:.77rem}
-.form-box{border:2px solid #1e293b;padding:14px;border-radius:6px;background:#fff}
-.notice-box{border:2px dashed var(--p);padding:12px;border-radius:8px;background:#f8fafc;margin-top:10px}
-.detail-sec{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;margin-top:10px}
-footer{text-align:center;padding:14px 10px;color:var(--m);font-size:.78rem;border-top:1px solid #cbd5e1;margin-top:16px}
+.form-box{border:2px solid #1e293b;padding:14px;border-radius:6px;background:rgba(255,255,255,0.97)}
+.notice-box{border:2px dashed var(--p);padding:12px;border-radius:8px;background:rgba(248,250,252,0.95);margin-top:10px}
+.detail-sec{background:rgba(248,250,252,0.95);border:1px solid #cbd5e1;border-radius:8px;padding:10px 12px;margin-top:10px}
+footer{text-align:center;padding:14px 10px;color:#0f172a;font-size:.78rem;border-top:1px solid rgba(15,23,42,0.25);margin-top:16px;background:rgba(255,255,255,0.85);border-radius:8px;backdrop-filter:blur(4px)}
 .att-item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;background:#fff;border:1px solid var(--b);border-radius:7px;margin-top:6px;flex-wrap:wrap}
 .att-left{display:flex;align-items:center;gap:8px;min-width:160px;flex:1}
 .att-thumb{width:42px;height:42px;object-fit:cover;border-radius:5px;border:1px solid #cbd5e1;flex-shrink:0}
@@ -67,22 +86,24 @@ footer{text-align:center;padding:14px 10px;color:var(--m);font-size:.78rem;borde
 .modal-inner{background:#fff;border-radius:10px;max-width:95vw;max-height:92vh;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto}
 body.locked>*:not(#lockOverlay):not(script):not(style){display:none!important}
 body.manual-open>*:not(#lockOverlay):not(#adminBar):not(#manualGate):not(#hashModal):not(script):not(style){display:none!important}
-#lockOverlay{position:fixed;inset:0;z-index:999999;background:linear-gradient(135deg,#063144,#0b4f6c);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
-.lock-card{background:#fff;color:#0f172a;width:100%;max-width:430px;border-radius:14px;padding:22px 18px;box-shadow:0 12px 32px rgba(0,0,0,.35);text-align:center}
+#lockOverlay{position:fixed;inset:0;z-index:999999;background:rgba(6,49,68,0.72);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.lock-card{background:rgba(255,255,255,0.96);color:#0f172a;width:100%;max-width:430px;border-radius:14px;padding:22px 18px;box-shadow:0 12px 32px rgba(0,0,0,.35);text-align:center}
 .lock-card h2{margin:0 0 6px;color:#0b4f6c;font-size:1.05rem}.lock-card p{margin:6px 0 12px;font-size:.84rem;color:#475569}
 .lock-row{display:flex;gap:6px;margin-bottom:10px}.lock-row input{flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:.95rem}
-#adminBar{background:#063144;color:#fff;padding:7px 12px;font-size:.77rem;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
-#adminBar button{background:#d97706;color:#fff;border:none;padding:5px 9px;border-radius:6px;cursor:pointer;font-weight:700;font-size:.75rem}
+#adminBar{background:rgba(6,49,68,0.94);color:#fff;padding:7px 12px;font-size:.77rem;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between}
+#adminBar button,#adminBar label.bar-btn{background:#d97706;color:#fff;border:none;padding:5px 9px;border-radius:6px;cursor:pointer;font-weight:700;font-size:.75rem;margin:0;display:inline-flex;align-items:center;gap:4px}
 #hashModal{position:fixed;inset:0;z-index:999998;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:14px}
-#manualGate{max-width:920px;margin:14px auto;padding:0 10px 40px}
-.man-step{background:#f8fafc;border-left:4px solid #0b4f6c;padding:9px 12px;margin-bottom:8px;border-radius:6px;font-size:.87rem}
+#manualGate{max-width:920px;margin:14px auto;padding:0 10px 40px;position:relative;z-index:2}
+.man-step{background:rgba(248,250,252,0.95);border-left:4px solid #0b4f6c;padding:9px 12px;margin-bottom:8px;border-radius:6px;font-size:.87rem}
 canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:7px;background:#fff;touch-action:none;cursor:crosshair}
 .ext-sig-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:8px}
 .ext-sig-print{border:1px solid #94a3b8;padding:8px;border-radius:6px;text-align:center;font-size:.82rem;background:#fff}
 @media print{
+  body{background:#fff!important}
+  body::before{display:none!important}
   #lockOverlay,#adminBar,#hashModal,#manualGate,#filePreviewModal,header,.tabs,.no-print{display:none!important}
-  body{background:#fff}.wrap{margin:0;padding:0;max-width:100%}.tc{display:none!important}#t7{display:block!important}
-  .card{border:none;box-shadow:none;padding:0;margin:0 0 8px}.form-box{border:1.5px solid #000}footer{border-top:1px solid #999;color:#000;margin-top:10px}
+  .wrap{margin:0;padding:0;max-width:100%}.tc{display:none!important}#t7{display:block!important}
+  .card{border:none;box-shadow:none;padding:0;margin:0 0 8px;background:#fff!important;backdrop-filter:none!important}.form-box{border:1.5px solid #000}footer{border-top:1px solid #999;color:#000;margin-top:10px;background:#fff!important}
   body.ext-print-reg #t7>.card:not(#extRegistryCard){display:none!important}
   body.ext-print-single #extRegistryCard,body.ext-print-single #extSignPanel{display:none!important}
   body.hide-ben-notice #benNoticeCard{display:none!important}
@@ -93,7 +114,9 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
 
 <div id="adminBar" class="no-print">
   <span>🔓 ተከፍቷል | Developed by Shambel Lamesgen Zewdie</span>
-  <div style="display:flex;gap:5px;flex-wrap:wrap;">
+  <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+    <label class="bar-btn" style="background:#b45309;">🖼️ የዳራ ፎቶ ቀይር<input type="file" accept="image/*" onchange="setCustomBg(event)" style="display:none"></label>
+    <button type="button" style="background:#64748b;" onclick="resetDefaultBg()">↺ ነባር ዳራ</button>
     <button type="button" id="installPwaBtn" style="background:#059669;" onclick="installPWA()">📲 እንደ አፕ ጫን</button>
     <button type="button" style="background:#0284c7;" onclick="openManual()">📖 ማንዋል</button>
     <button type="button" onclick="document.getElementById('hashModal').style.display='flex'">🔑 ፓስወርድ ፍጠር</button>
@@ -103,7 +126,7 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
 
 <header>
   <h1>POESSA — የጡረታ አበል ውሳኔ ሲስተም (ቅፅ ግ.ድ.ጡ/2.1)</h1>
-  <p>አዋጅ 1268/2014 እና መመሪያ 01/2016 | በገባው መረጃ መሠረት ራስ-ሰር የአገልግሎት፣ የ36 ወር ደመወዝ፣ የ25% ገደብ፣ የ60+ 7% ተመላሽ እና Excel Export</p>
+  <p>አዋጅ 1268/2014 እና መመሪያ 01/2016 | ራስ-ሰር አገልግሎት፣ 36 ወር ደመወዝ፣ 25% ገደብ፣ 60+ 7% ተመላሽ እና የዝቅተኛ አበል ማሻሻያ ካልኩሌተር</p>
 </header>
 
 <div class="wrap">
@@ -240,7 +263,7 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
       </div>
       <div id="srvOut"></div>
 
-      <div class="box" style="margin-top:12px;background:#fffbeb;border-color:#f59e0b;">
+      <div class="box" style="margin-top:12px;background:rgba(255,251,235,0.95);border-color:#f59e0b;">
         <h3 style="margin:0 0 6px;">📊 ከዕድሜ ጣራ (60+) በኋላ የተሰራ የእያንዳንዱ ወር ደመወዝ እና የ7% ተመላሽ (Excel)</h3>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
           <button type="button" class="btn btn-ok btn-sm" onclick="downloadPost60Excel()">📥 60+ ወርሃዊ ደመወዝ &amp; 7% Excel (.xls)</button>
@@ -399,7 +422,7 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
       <h2>7.1 ቅፅ ግ.ድ.ጡ/2.1 ውሳኔ እና Excel Export</h2>
       <div style="display:flex;flex-wrap:wrap;gap:7px;align-items:center;">
         <button type="button" class="btn btn-ok" onclick="saveExtCase()">💾 ውሳኔውን በቋሚ ማህደር አስቀምጥ</button>
-        <button type="button" class="btn" onclick="exportExcel()">📥 Excel (ቅፅ 2.1 + 36ወር + 60+ 7% .xls)</button>
+        <button type="button" class="btn" onclick="exportExcel()">📥 Excel (ቅፅ 2.1 + 36ወር + 60+ 7% + ማሻሻያ .xls)</button>
         <button type="button" class="btn btn-s" onclick="exportCSV()">📄 CSV (Mobile Excel)</button>
         <button type="button" class="btn btn-a" onclick="printSingleWithSig()">🖨️ ቅፅ 2.1 Print / PDF</button>
         <label style="display:inline-flex;align-items:center;gap:5px;font-size:.78rem;margin:8px 0 0 6px;cursor:pointer;"><input type="checkbox" id="toggleNoticePrint" checked onchange="toggleNoticeVisibility()" style="width:15px;height:15px;"> የባለመብት ማሳወቂያን አብሮ አትም</label>
@@ -407,6 +430,41 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
     </div>
     <div class="card"><div id="form21" class="form-box">ስሌቱ ሲጠናቀቅ ቅፅ ግ.ድ.ጡ/2.1 እና የቁጥር ዝርዝር እዚህ ይሞላል።</div></div>
     <div id="benNoticeCard" class="card"><div id="benNotice" class="notice-box">ለባለመብቱ የሚሰጥ ውሳኔ ማሳወቂያ እዚህ ይታያል።</div></div>
+
+    <div id="minEscCard" class="card">
+      <h2>7.1ለ. የዝቅተኛ የጡረታ አበል ማሻሻያ ሲስተም (ሐምሌ 2006 – ሐምሌ 2017)</h2>
+      <p class="muted">የጡረታ አበሉ ከተወሰነ በኋላ ማሻሻያ ሲደረግ ከዚህ በታች ባሉት የዝቅተኛ የጡረታ አበል መነሻ ደረጃዎች መሠረት ራሱ ካልኩሌት እያደረገ ማሻሻያ ያሰላል።</p>
+      <div class="box grid no-print">
+        <div>
+          <label>የማሻሻያ ሁነታ (Calculation Mode)</label>
+          <select id="escMode" onchange="calcMinEscalation()">
+            <option value="allStages">በሁሉም ደረጃዎች በራሱ አስላ (ሐምሌ 2006 – ሐምሌ 2017)</option>
+            <option value="upToStage">እስከተመረጠው የማሻሻያ ደረጃ አስላ</option>
+            <option value="singleStage">በተመረጠው አንድ የማሻሻያ ደረጃ ብቻ አስላ</option>
+          </select>
+        </div>
+        <div>
+          <label>የማሻሻያ ደረጃ ይምረጡ</label>
+          <select id="escTargetStage" onchange="calcMinEscalation()">
+            <option value="1">1ኛ (ሐምሌ 2006 ዓ.ም — ዝቅተኛ 503.00 ብር)</option>
+            <option value="2">2ኛ (ጥር 2009 ዓ.ም — ዝቅተኛ 744.00 ብር)</option>
+            <option value="3">3ኛ (ሐምሌ 2011 ዓ.ም — ዝቅተኛ 1,258.00 ብር)</option>
+            <option value="4">4ኛ (መስከረም 2015 ዓ.ም — ዝቅተኛ 2,218.00 ብር)</option>
+            <option value="5">5ኛ (ጥር 2016 ዓ.ም — ዝቅተኛ 3,113.00 ብር)</option>
+            <option value="6" selected>6ኛ (ሐምሌ 2017 ዓ.ም — ዝቅተኛ 4,669.00 ብር)</option>
+          </select>
+        </div>
+        <div>
+          <label>የመነሻ የተወሰነ አበል (ብር - ከስሌት ወይም እጅ)</label>
+          <input type="number" step="0.01" id="escBaseAmt" placeholder="በራሱ ከውሳኔው ይወሰዳል" oninput="calcMinEscalation()">
+        </div>
+        <div>
+          <label>የማሻሻያ ወራት ብዛት (ለውዝፍ ድምር)</label>
+          <input type="number" min="0" id="escMonths" value="0" oninput="calcMinEscalation()">
+        </div>
+      </div>
+      <div id="minEscOut"></div>
+    </div>
 
     <div id="extSignPanel" class="card no-print">
       <h2>7.2 የውሳኔ ቀን፣ የቀረቡ ማስረጃዎች (ፎቶ/PDF/Excel) እና የ3 ደረጃ ፊርማ</h2>
@@ -416,7 +474,7 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
         <div><label>ዓ.ም</label><input type="number" id="extDecYear" value="2019" oninput="renderExtSigPrint()"></div>
       </div>
       <div style="margin-top:8px"><label>የቀረቡ ማስረጃዎች ማስታወሻ</label><textarea id="extEvNote" rows="2" placeholder="ማስረጃዎች..." oninput="renderExtSigPrint()"></textarea></div>
-      <div class="box" style="margin-top:10px;background:#f0f9ff;border-color:#7dd3fc;">
+      <div class="box" style="margin-top:10px;background:rgba(240,249,255,0.95);border-color:#7dd3fc;">
         <h3 style="margin:0 0 6px;">📎 ማስረጃዎችን በፎቶ፣ በPDF እና በExcel አያይዝ</h3>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
           <label class="btn btn-sm" style="cursor:pointer;display:inline-flex;margin:0;">📁 ፋይል ምረጥ<input type="file" id="extFileInput" multiple accept="image/*,.pdf,.xls,.xlsx,.csv" onchange="handleExtFiles(this.files);this.value='';" style="display:none"></label>
@@ -499,12 +557,12 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
 </div>
 
 <div id="manualGate">
-  <div style="background:#fff;border-radius:12px;padding:18px;border:1px solid #cbd5e1;box-shadow:0 2px 6px rgba(0,0,0,.06);">
+  <div style="background:rgba(255,255,255,0.95);border-radius:12px;padding:18px;border:1px solid #cbd5e1;box-shadow:0 4px 14px rgba(0,0,0,.1);backdrop-filter:blur(6px);">
     <h2 style="margin:0 0 8px;color:#0b4f6c;border-bottom:2px solid #e2e8f0;padding-bottom:6px;">📖 የሲስተሙ አጠቃቀም ማንዋል (POESSA ቅፅ ግ.ድ.ጡ/2.1)</h2>
-    <p style="font-size:.86rem;color:#334155;">በ<strong>አዋጅ 1268/2014</strong> እና <strong>መመሪያ 01/2016</strong> መሠረት በሚሰጡት የልደት ዘመን፣ የአገልግሎት ዘመን እና የደመወዝ ቁጥሮች መሠረት በራሱ እያሰላ የሚሠራ ሲስተም።</p>
+    <p style="font-size:.86rem;color:#334155;">በ<strong>አዋጅ 1268/2014</strong> እና <strong>መመሪያ 01/2016</strong> መሠረት በሚሰጡት የልደት ዘመን፣ የአገልግሎት ዘመን፣ የደመወዝ ቁጥሮች እና የዝቅተኛ አበል ማሻሻያ ደረጃዎች መሠረት በራሱ እያሰላ የሚሠራ ሲስተም።</p>
     <div class="man-step"><strong>1–2. ልደት፣ አገልግሎት እና 60+ 7% ተመላሽ፦</strong> የቀን እና የወር ስሌት በነጥብ ሲመጣ ከነጥብ በኋላ ሁለት ዲጂት ብቻ ተይዞ ይሰላል፤ ከ60 ዓመት በኋላ የተሰራ ወር ካለ የ7% ተመላሽ ያሰላል።</div>
     <div class="man-step"><strong>3–5. 36 ወር ደመወዝ፣ 25% ገደብና አበል፦</strong> የወር ደመወዞች እና የ37ኛ ወር ደመወዝ ሲገቡ የ25% ገደብ ሰንጠረዥ፣ ድምር፣ አማካይ እና የተወሰነው አበል በራሱ ይዘምናሉ።</div>
-    <div class="man-step"><strong>6–7. ቅፅ 2.1፣ ዝርዝር ፎርማት እና Excel፦</strong> የተሰላው ውጤት በገባው መረጃ መሠረት በቅፅ ግ.ድ.ጡ/2.1 እና በዝርዝር ፎርማት ይወጣል፤ Excel (.xls / .csv) እና Print/PDF ማውረድ ይቻላል።</div>
+    <div class="man-step"><strong>6–7. የዝቅተኛ አበል ማሻሻያ፣ ቅፅ 2.1 እና Excel፦</strong> ከሐምሌ 2006 (503 ብር) እስከ ሐምሌ 2017 (4,669 ብር) ያሉ የዝቅተኛ አበል ማሻሻያዎች በራሳቸው ይሰላሉ፤ Excel (`.xls` / `.csv`) እና Print/PDF ማውረድ ይቻላል።</div>
     <button type="button" onclick="startApp()" style="width:100%;padding:12px;background:#059669;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:.98rem;cursor:pointer;margin-top:8px;">▶️ ማንዋሉን አንብቤያለሁ — ሲስተሙን ጀምር</button>
   </div>
 </div>
@@ -516,6 +574,180 @@ const sSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){MEM[k]=v;}};
 const ssGet=k=>{try{return sessionStorage.getItem(k);}catch(e){return MEM['_s'+k]||null;}};
 const ssSet=(k,v)=>{try{sessionStorage.setItem(k,v);}catch(e){MEM['_s'+k]=v;}};
 const ssDel=k=>{try{sessionStorage.removeItem(k);}catch(e){delete MEM['_s'+k];}};
+
+function buildPoessaFloralBackground(){
+  const c=document.createElement('canvas');
+  c.width=1400;c.height=1400;
+  const ctx=c.getContext('2d');
+
+  const g=ctx.createLinearGradient(0,0,1400,1400);
+  g.addColorStop(0,'#fdf3d7');
+  g.addColorStop(0.55,'#f7dfab');
+  g.addColorStop(1,'#edd098');
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,1400,1400);
+
+  function drawFlower(fx,fy,rad,rot){
+    ctx.save();
+    ctx.translate(fx,fy);
+    ctx.rotate(rot);
+    const petals=10;
+    for(let i=0;i<petals;i++){
+      ctx.save();
+      ctx.rotate((i*2*Math.PI)/petals);
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      ctx.bezierCurveTo(-rad*0.42,-rad*0.35,-rad*0.45,-rad*0.92,0,-rad);
+      ctx.bezierCurveTo(rad*0.45,-rad*0.92,rad*0.42,-rad*0.35,0,0);
+      ctx.fillStyle='#fde047';
+      ctx.fill();
+      ctx.lineWidth=3;
+      ctx.strokeStyle='#ca8a04';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(0,-rad*0.2);
+      ctx.lineTo(0,-rad*0.78);
+      ctx.strokeStyle='#eab308';
+      ctx.lineWidth=2;
+      ctx.stroke();
+      ctx.restore();
+    }
+    ctx.beginPath();
+    ctx.arc(0,0,rad*0.24,0,Math.PI*2);
+    ctx.fillStyle='#fef08a';
+    ctx.fill();
+    ctx.lineWidth=2.5;
+    ctx.strokeStyle='#a16207';
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  const cx=700,cy=700;
+  for(let a=0;a<12;a++){
+    const ang=(a*2*Math.PI)/12;
+    drawFlower(cx+Math.cos(ang)*470,cy+Math.sin(ang)*470,155,ang+Math.PI/2);
+  }
+  for(let a=0;a<8;a++){
+    const ang=(a*2*Math.PI)/8+0.25;
+    drawFlower(cx+Math.cos(ang)*275,cy+Math.sin(ang)*275,110,ang+Math.PI/2);
+  }
+
+  ctx.save();
+  ctx.translate(cx,cy);
+
+  ctx.beginPath();
+  ctx.arc(0,0,340,0,Math.PI*2);
+  ctx.fillStyle='#ffffff';
+  ctx.fill();
+  ctx.lineWidth=10;
+  ctx.strokeStyle='#0284c7';
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.arc(0,0,262,0,Math.PI*2);
+  ctx.fillStyle='#0284c7';
+  ctx.fill();
+  ctx.lineWidth=5;
+  ctx.strokeStyle='#0369a1';
+  ctx.stroke();
+
+  ctx.strokeStyle='#06283d';
+  ctx.lineWidth=14;
+  ctx.lineCap='round';
+  ctx.beginPath();ctx.arc(0,-10,235,-2.35,0.65);ctx.stroke();
+  ctx.beginPath();ctx.arc(0,15,220,1.2,3.45);ctx.stroke();
+
+  ctx.fillStyle='#06283d';
+  ctx.strokeStyle='#06283d';
+  ctx.lineWidth=7;
+
+  ctx.beginPath();ctx.arc(-132,38,16,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(-132,56);ctx.lineTo(-132,102);ctx.lineTo(-96,102);ctx.lineTo(-84,138);
+  ctx.moveTo(-132,78);ctx.lineTo(-102,78);
+  ctx.stroke();
+  ctx.beginPath();ctx.arc(-114,122,28,0,Math.PI*2);ctx.stroke();
+
+  ctx.beginPath();ctx.arc(-44,-46,18,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();
+  ctx.roundRect(-66,-22,44,82,12);ctx.fill();
+  ctx.fillRect(-62,56,16,78);
+  ctx.fillRect(-38,56,16,78);
+
+  ctx.beginPath();ctx.arc(10,36,13,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();
+  ctx.roundRect(-6,54,32,52,9);ctx.fill();
+  ctx.fillRect(-3,104,11,32);
+  ctx.fillRect(12,104,11,32);
+
+  ctx.beginPath();ctx.arc(68,-40,17,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(68,-18);ctx.lineTo(44,58);ctx.lineTo(92,58);ctx.closePath();ctx.fill();
+  ctx.fillRect(54,58,10,74);
+  ctx.fillRect(72,58,10,74);
+
+  ctx.beginPath();ctx.arc(138,18,15,0,Math.PI*2);ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(138,36);ctx.quadraticCurveTo(132,72,118,96);
+  ctx.moveTo(132,72);ctx.lineTo(106,128);
+  ctx.moveTo(136,74);ctx.lineTo(148,128);
+  ctx.moveTo(136,52);ctx.lineTo(166,128);
+  ctx.stroke();
+
+  ctx.fillStyle='#ffffff';
+  ctx.strokeStyle='#0284c7';
+  ctx.lineWidth=5;
+  ctx.beginPath();
+  ctx.roundRect(-118,128,236,52,26);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle='#0284c7';
+  ctx.font='900 38px sans-serif';
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.fillText('POESSA',0,155);
+
+  ctx.fillStyle='#06283d';
+  ctx.font='bold 21px "Noto Sans Ethiopic",sans-serif';
+  ctx.fillText('የግል ድርጅት ሠራተኞች ማኅበራዊ ዋስትና አስተዳደር',0,-288);
+
+  ctx.font='bold 18px sans-serif';
+  ctx.fillText('Private Organization Employees’ Social Security Administration',0,302);
+
+  ctx.restore();
+  return c.toDataURL('image/jpeg',0.88);
+}
+
+const DEFAULT_BG_DATA=buildPoessaFloralBackground();
+function applySystemBackground(url){
+  if(url){
+    document.body.style.backgroundImage=`url("${url}")`;
+  }else{
+    document.body.style.backgroundImage=`url("${DEFAULT_BG_DATA}")`;
+  }
+}
+function setCustomBg(ev){
+  const f=ev.target.files?.[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const u=e.target.result;
+    try{localStorage.setItem('poessa_custom_bg_v1',u);}catch(err){MEM['poessa_custom_bg_v1']=u;}
+    applySystemBackground(u);
+  };
+  r.readAsDataURL(f);
+  ev.target.value='';
+}
+function resetDefaultBg(){
+  try{localStorage.removeItem('poessa_custom_bg_v1');}catch(e){delete MEM['poessa_custom_bg_v1'];}
+  applySystemBackground(null);
+}
+(function(){
+  let savedBg=null;
+  try{savedBg=localStorage.getItem('poessa_custom_bg_v1');}catch(e){savedBg=MEM['poessa_custom_bg_v1']||null;}
+  applySystemBackground(savedBg);
+})();
 
 let deferredPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=document.getElementById('installPwaBtn');if(b)b.style.display='inline-block';});
@@ -532,7 +764,7 @@ async function installPWA(){
   const m={name:'POESSA የጡረታ አበል ውሳኔ ሲስተም',short_name:'POESSA 2.1',start_url:location.href,scope:'./',display:'standalone',background_color:'#f1f5f9',theme_color:'#0b4f6c',icons:[{src:png,sizes:'192x192',type:'image/png',purpose:'any maskable'}]};
   document.getElementById('manifestLink').href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(m));
   if('serviceWorker'&&location.protocol.startsWith('http')){
-    const swCode=`const CACHE='poessa-21-v1';self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});return r;}).catch(()=>caches.match(e.request)));});`;
+    const swCode=`const CACHE='poessa-21-v2';self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});return r;}).catch(()=>caches.match(e.request)));});`;
     const swUrl=URL.createObjectURL(new Blob([swCode],{type:'application/javascript'}));
     navigator.serviceWorker.register(swUrl).catch(()=>{});
   }
@@ -556,6 +788,15 @@ function pureSha256(str){
 }
 async function sha256(str){try{if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");}}catch(e){}return pureSha256(str);}
 
+const MIN_STAGES=[
+  {stage:1,ordinal:'1ኛ (ሁለተኛ ደረጃ መነሻ)',date:'ሐምሌ 2006 ዓ.ም',minVal:503},
+  {stage:2,ordinal:'2ኛ (ሶስተኛ ደረጃ መነሻ)',date:'ጥር 2009 ዓ.ም',minVal:744},
+  {stage:3,ordinal:'3ኛ (አራተኛ ደረጃ መነሻ)',date:'ሐምሌ 2011 ዓ.ም',minVal:1258},
+  {stage:4,ordinal:'4ኛ (አምስተኛ ደረጃ መነሻ)',date:'መስከረም 2015 ዓ.ም',minVal:2218},
+  {stage:5,ordinal:'5ኛ (ስድስተኛ ደረጃ መነሻ)',date:'ጥር 2016 ዓ.ም',minVal:3113},
+  {stage:6,ordinal:'6ኛ (የቅርብ ደረጃ መነሻ)',date:'ሐምሌ 2017 ዓ.ም',minVal:4669}
+];
+
 const S={
   cov:'መደበኛ የግል ድርጅት ሠራተኛ',dob:'-',startD:'-',normY:0,milY:0,totY:0,sy:0,sm:0,sd:0,
   srvTxt:'0 ዓመት፣ 0.00 ወር፣ 0.00 ቀን',srvRows:[],rowRoundPct:0,
@@ -564,7 +805,8 @@ const S={
   s37:0,hasS37Cap:false,y1:Array(12).fill(0),y2:Array(12).fill(0),y3:Array(12).fill(0),
   av:[0,0,0],cap:[0,0,0],tak:[0,0,0],sum:[0,0,0],avg36:0,lastSal:0,
   benTitle:'-',pct:0,calcAmt:0,adjAmt:0,monPen:0,grat:0,gratParts:[],contribRef:0,survBreakdown:[],
-  benNote:'-',arrTot:0,arrMon:0,netMon:0,limNote:'-'
+  benNote:'-',arrTot:0,arrMon:0,netMon:0,limNote:'-',
+  escRows:[],escFinalAmt:0,escTotDiff:0,escArrears:0,escSummaryTxt:'-'
 };
 const ecM=["","መስከረም","ጥቅምት","ኅዳር","ታኅሣሥ","ጥር","የካቲት","መጋቢት","ሚያዝያ","ግንቦት","ሰኔ","ሐምሌ","ነሐሴ","ጳጉሜን"],gcM=["","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 const r2=n=>Math.round((Number(n||0)+Number.EPSILON)*100)/100;
@@ -572,8 +814,8 @@ const d2=n=>r2(n);
 const f2=n=>d2(n).toFixed(2);
 const fm=n=>Number(n||0).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
 
-function go(id,b){document.querySelectorAll('.tc').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tb').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');b.classList.add('active');calcSrv();calcSal();calcBen();calcOver60Refund();buildFinal();renderExtSigPrint();if(id==='t7')renderExtSaved();}
-function autoBuild(){calcOver60Refund();buildFinal();}
+function go(id,b){document.querySelectorAll('.tc').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.tb').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');b.classList.add('active');calcSrv();calcSal();calcBen();calcOver60Refund();calcMinEscalation();buildFinal();renderExtSigPrint();if(id==='t7')renderExtSaved();}
+function autoBuild(){calcOver60Refund();calcMinEscalation();buildFinal();}
 function syncPrepToDec(){const p=document.getElementById('prepOfficer').value,d=document.getElementById('extDecName');if(d&&!d.dataset.manual)d.value=p;autoBuild();renderExtSigPrint();}
 
 function syncDobFromParts(){
@@ -685,14 +927,16 @@ function loadSampleForm21(){
   calcSal();
   calcSrv();
   calcBen();
+  calcMinEscalation();
   buildFinal();
   renderExtSigPrint();
 }
 
 function resetAllFields(){
-  ['benName','benId','reasonDate','orgName','citDate','reqDate','injPctForm','dY','dM','dD','dYO','rAge','rYr','srvDob','post60Sal','s37','salUnder3','decisionNote','prepOfficer'].forEach(id=>{
+  ['benName','benId','reasonDate','orgName','citDate','reqDate','injPctForm','dY','dM','dD','dYO','rAge','rYr','srvDob','post60Sal','s37','salUnder3','decisionNote','prepOfficer','escBaseAmt'].forEach(id=>{
     const el=document.getElementById(id);if(el)el.value='';
   });
+  document.getElementById('escMonths').value='0';
   S.post60CustomSals=[];
   document.getElementById('srvRows').innerHTML='';
   addSrv({label:'የመጀመሪያዎቹ 10 ዓመታት',t:'n'});
@@ -701,6 +945,7 @@ function resetAllFields(){
   document.getElementById('dobOut').innerHTML='';
   calcSrv();
   calcBen();
+  calcMinEscalation();
   buildFinal();
 }
 
@@ -986,7 +1231,77 @@ function calcBen(){
   }
   S.netMon=S.monPen;
   document.getElementById('benOut').innerHTML=out;
+  calcMinEscalation();
   buildFinal();
+}
+
+function calcMinEscalation(){
+  const mode=document.getElementById('escMode')?.value||'allStages';
+  const target=parseInt(document.getElementById('escTargetStage')?.value)||6;
+  const rawBase=document.getElementById('escBaseAmt')?.value.trim();
+  const customBase=rawBase!==''?parseFloat(rawBase):NaN;
+  const mon=parseInt(document.getElementById('escMonths')?.value)||0;
+  const box=document.getElementById('minEscOut');
+  if(!box)return;
+
+  const initAmt=!isNaN(customBase)?r2(customBase):r2(S.calcAmt||S.monPen||S.grat||0);
+  let cur=initAmt,totAdj=0,rows=[];
+
+  for(const st of MIN_STAGES){
+    let active=false;
+    if(mode==='allStages')active=true;
+    else if(mode==='upToStage')active=(st.stage<=target);
+    else if(mode==='singleStage')active=(st.stage===target);
+
+    if(!active)continue;
+    const prevVal=cur;
+    const nextVal=r2(Math.max(prevVal,st.minVal));
+    const diff=r2(nextVal-prevVal);
+    totAdj=r2(totAdj+diff);
+    cur=nextVal;
+    rows.push({
+      stage:st.stage,
+      ordinal:st.ordinal,
+      date:st.date,
+      minVal:r2(st.minVal),
+      beforeVal:prevVal,
+      afterVal:nextVal,
+      diff
+    });
+  }
+
+  S.escRows=rows;
+  S.escFinalAmt=cur;
+  S.escTotDiff=totAdj;
+  S.escArrears=r2(cur*mon);
+  S.escSummaryTxt=rows.length
+    ?`መነሻ ${fm(initAmt)} ብር → የተሻሻለ ${fm(cur)} ብር (ጠቅላላ ጭማሪ +${fm(totAdj)} ብር)`
+    :`መነሻ ${fm(initAmt)} ብር`;
+
+  const rowsHtml=rows.length?rows.map(r=>`
+    <tr>
+      <td>${r.ordinal}</td>
+      <td>${r.date}</td>
+      <td class="num">${fm(r.minVal)}</td>
+      <td class="num">${fm(r.beforeVal)}</td>
+      <td class="num"><strong>${fm(r.afterVal)}</strong></td>
+      <td class="num">${r.diff>0?`+${fm(r.diff)}`:fm(r.diff)}</td>
+    </tr>
+  `).join(''):`<tr><td colspan="6" class="muted">ምንም ደረጃ አልተመረጠም</td></tr>`;
+
+  box.innerHTML=`
+    <div class="al al-ok" style="margin-top:0">
+      <strong>የመነሻ አበል፦</strong> ${fm(initAmt)} ብር | <strong>ጠቅላላ ማሻሻያ ጭማሪ፦</strong> +${fm(totAdj)} ብር | <strong>የተሻሻለ ወርሃዊ አበል፦</strong> <strong>${fm(cur)} ብር</strong> (${numWordsAm(cur)})${mon>0?`<br><strong>የ${mon} ወራት ድምር በተሻሻለው አበል፦</strong> <strong>${fm(S.escArrears)} ብር</strong>`:''}
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>ደረጃ</th><th>ወቅት</th><th>ዝቅተኛ አበል (ብር)</th><th>ከማሻሻያ በፊት</th><th>ከማሻሻያ በኋላ</th><th>ጭማሪ / ልዩነት</th></tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+  `;
 }
 
 function autoArrMonths(){const s=document.getElementById('limS').value,e=document.getElementById('limE').value;if(!s||!e)return alert('ቀናት ይምረጡ');const d1=new Date(s),d2=new Date(e);let m=(d2.getFullYear()-d1.getFullYear())*12+(d2.getMonth()-d1.getMonth());if(d2.getDate()<d1.getDate())m--;document.getElementById('arrMon').value=Math.max(0,m);calcArr();}
@@ -1033,6 +1348,9 @@ function buildFinal(){
   const p60DetailBlock=S.post60MonthsDetail.length
     ?`<div class="detail-sec"><strong>ከዕድሜ ጣራ (60+) በኋላ የተሰራ የወራት ደመወዝ እና የ${S.post60Pct}% ተመላሽ፦</strong> ${S.post60MonthsDetail.map(x=>`${x.from}–${x.to}: ${fm(x.appliedSal||0)} × ${S.post60Pct}% = <strong>${fm(x.refundAmt||0)}</strong>`).join(' | ')} — <strong>ጠቅላላ 60+ ተመላሽ፦ ${fm(S.post60Refund)} ብር</strong></div>`:'';
 
+  const escDetailBlock=S.escRows?.length
+    ?`<div class="detail-sec"><strong>የዝቅተኛ የጡረታ አበል ማሻሻያ ትንተና፦</strong> ${S.escRows.map(r=>`${r.date} (ዝቅተኛ ${fm(r.minVal)}): ${fm(r.beforeVal)} → <strong>${fm(r.afterVal)}</strong>`).join(' | ')} — <strong>የተሻሻለ ውጤት፦ ${fm(S.escFinalAmt)} ብር</strong></div>`:'';
+
   document.getElementById('form21').innerHTML=`
     <div style="display:flex;justify-content:space-between;font-size:.82rem;font-weight:700"><span>የግል ድርጅት ሠራተኞች ማህበራዊ ዋስትና አስተዳደር</span><span>ቅፅ ግ.ድ.ጡ/2.1</span></div>
     <div style="text-align:center;font-weight:700;font-size:1.02rem;margin:4px 0 8px">የዋና ባለመብት አበል መወሰኛ ቅፅ</div>
@@ -1048,6 +1366,7 @@ function buildFinal(){
     <h3>6. የመጨረሻ 36 ወራት ደመወዝ፣ የ25% ገደብ እና አማካይ ስሌት${S.hasS37Cap?` (የ37ኛ ወር ደመወዝ S₃₇ = ${fm(S.s37)})`:''}</h3>
     <table><thead><tr><th>ዓመት</th><th>ወር</th><th>የዓመት አማካይ</th><th>25% ገደብ</th><th>የተወሰደ አማካይ</th><th>ዓመታዊ ድምር (ብር)</th></tr></thead><tbody>${salRows}<tr style="font-weight:700;background:#f8fafc"><td colspan="5">ድምር (36 ወር)</td><td class="num"><strong>${fm(totSalSum)}</strong></td></tr><tr style="font-weight:700;background:#f1f5f9"><td colspan="4">አማካይ ወርሃዊ ደመወዝ</td><td class="num" colspan="2"><strong>${fm(S.avg36)}</strong></td></tr><tr style="font-weight:700;background:#ecfdf5"><td colspan="4">የተወሰነ አበል መጠን (${fm(S.avg36)} × ${Number(totP||0).toFixed(2)}%)</td><td class="num" colspan="2"><strong>${fm(S.calcAmt)}</strong></td></tr></tbody></table>
     ${p60DetailBlock}
+    ${escDetailBlock}
     ${survTbl}
     <h3>7. የጡረታ አበል</h3>
     <table><thead><tr><th rowspan="2">የተወሰነው አበል</th><th colspan="2">የዘለቄታ ጡረታ አበል</th><th colspan="2">ዳረጎት</th><th colspan="2">የመዋጮ ተመላሽ</th><th colspan="2">60+ ${S.post60Pct}%</th></tr><tr><th>ብር</th><th>ሳንቲም</th><th>ብር</th><th>ሳንቲም</th><th>ብር</th><th>ሳንቲም</th><th>ብር</th><th>ሳንቲም</th></tr></thead><tbody>
@@ -1055,11 +1374,11 @@ function buildFinal(){
       <tr><td>ለ. በማሻሻያ</td><td class="num">${!isG&&S.adjAmt>0?spAdj.b:''}</td><td class="num">${!isG&&S.adjAmt>0?spAdj.c:''}</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
       <tr style="font-weight:700;background:#d1fae5"><td>ድምር</td><td class="num">${!isG?spTot.b:''}</td><td class="num">${!isG?spTot.c:''}</td><td class="num">${isG?spTot.b:''}</td><td class="num">${isG?spTot.c:''}</td><td class="num">${S.contribRef>0?spRef.b:''}</td><td class="num">${S.contribRef>0?spRef.c:''}</td><td class="num">${S.post60Refund>0?sp60.b:''}</td><td class="num">${S.post60Refund>0?sp60.c:''}</td></tr>
     </tbody></table>
-    <div class="al al-ok" style="margin-top:8px"><strong>8.</strong> ከ <strong>${S.startD}</strong> ጀምሮ <strong>${payFreq}</strong> ብር <strong>${fm(finalAmt)}</strong> በፊደል (<strong>${words}</strong>) በ <strong>${station}</strong> ክፍያ ጣቢያ እንዲከፈል ተወስኗል።${S.post60Refund>0?`<br><strong>ከዕድሜ ጣራ በላይ (60+) ${S.post60Pct}% ተመላሽ (${f2(S.post60Months)} ወር)፦</strong> ${fm(S.post60Refund)} ብር`:''}${S.arrTot>0?`<br>ውዝፍ (${S.arrMon} ወር): ${fm(S.arrTot)} ብር`:''}${S.limNote!=='-'?` | ይርጋ: ${S.limNote}`:''}</div>
+    <div class="al al-ok" style="margin-top:8px"><strong>8.</strong> ከ <strong>${S.startD}</strong> ጀምሮ <strong>${payFreq}</strong> ብር <strong>${fm(finalAmt)}</strong> በፊደል (<strong>${words}</strong>) በ <strong>${station}</strong> ክፍያ ጣቢያ እንዲከፈል ተወስኗል።${S.escRows?.length?`<br><strong>የዝቅተኛ አበል ማሻሻያ ውጤት፦</strong> <strong>${fm(S.escFinalAmt)} ብር</strong> (${S.escSummaryTxt})`:''}${S.post60Refund>0?`<br><strong>ከዕድሜ ጣራ በላይ (60+) ${S.post60Pct}% ተመላሽ (${f2(S.post60Months)} ወር)፦</strong> ${fm(S.post60Refund)} ብር`:''}${S.arrTot>0?`<br>ውዝፍ (${S.arrMon} ወር): ${fm(S.arrTot)} ብር`:''}${S.limNote!=='-'?` | ይርጋ: ${S.limNote}`:''}</div>
     <div style="border:1px solid var(--b);padding:6px 8px;border-radius:5px;margin-top:6px;font-size:.8rem;"><strong>ማብራሪያ፦</strong> ${noteTxt||(S.post60Refund>0?`ከ60+ የተሰራ ${S.post60Txt} የ${S.post60Pct}% ተመላሽ (${fm(S.post60Refund)} ብር) ተካቷል።`:`አገልግሎት፡ ${S.srvTxt} (${Number(totP||0).toFixed(2)}%) | 36 ወር አማካይ፡ ${fm(S.avg36)} ብር | በአዋጅ 1268/2014 እና መመሪያ 01/2016 መሠረት ተወስኗል።`)}</div>
     <table><tr><th>10. ውሳኔውን ያዘጋጀው</th><th>ያረጋገጠው/ያፀደቀው (≤${fm(appLim)})</th><th>ያፀደቀው (&gt;${fm(appLim)})</th></tr><tr><td>ስም፡ ${prep}<br>ፊርማ፡ ………</td><td>ስም፡ ………<br>ፊርማ፡ ………</td><td>ስም፡ ………<br>ፊርማ፡ ………</td></tr></table>`;
 
-  document.getElementById('benNotice').innerHTML=`<div style="text-align:center;font-weight:700;color:var(--p);margin-bottom:6px">POESSA — ለባለመብቱ የሚሰጥ የውሳኔ ማሳወቂያ (መመሪያ 47)</div><table><tr><th>ባለመብት</th><td>${tit} ${nm} (${id})</td><th>ድርጅት</th><td>${org}</td></tr><tr><th>አበል ዓይነት</th><td><strong>${S.benTitle}</strong></td><th>መነሻ ቀን</th><td><strong>${S.startD}</strong></td></tr><tr><th>ክፍያ</th><td colspan="3"><strong>${fm(finalAmt)} ብር</strong> (${payFreq}) | ${words}</td></tr></table><p class="muted" style="margin:5px 0 0">ቅሬታ ካለ በ1 ዓመት ውስጥ ያቅርቡ (59)። በየዓመቱ ሚያዝያ 1 – ግንቦት 30 በህይወት መኖርዎን ያረጋግጡ (55)።</p>`;
+  document.getElementById('benNotice').innerHTML=`<div style="text-align:center;font-weight:700;color:var(--p);margin-bottom:6px">POESSA — ለባለመብቱ የሚሰጥ የውሳኔ ማሳወቂያ (መመሪያ 47)</div><table><tr><th>ባለመብት</th><td>${tit} ${nm} (${id})</td><th>ድርጅት</th><td>${org}</td></tr><tr><th>አበል ዓይነት</th><td><strong>${S.benTitle}</strong></td><th>መነሻ ቀን</th><td><strong>${S.startD}</strong></td></tr><tr><th>ክፍያ</th><td colspan="3"><strong>${fm(finalAmt)} ብር</strong> (${payFreq}) | ${words}${S.escRows?.length?` | የተሻሻለ፡ <strong>${fm(S.escFinalAmt)} ብር</strong>`:''}</td></tr></table><p class="muted" style="margin:5px 0 0">ቅሬታ ካለ በ1 ዓመት ውስጥ ያቅርቡ (59)። በየዓመቱ ሚያዝያ 1 – ግንቦት 30 በህይወት መኖርዎን ያረጋግጡ (55)።</p>`;
 }
 
 function triggerDownload(content, filename, mime){
@@ -1121,7 +1440,7 @@ function importPost60CSV(ev){
 }
 
 function exportExcel(){
-  buildFinal();calcOver60Refund();
+  buildFinal();calcOver60Refund();calcMinEscalation();
   let sr='';for(let i=0;i<12;i++)sr+=`<tr><td>${i+1}</td><td>${S.y1[i]||0}</td><td>${S.y2[i]||0}</td><td>${S.y3[i]||0}</td></tr>`;
   let p60Rows='';
   if(S.post60MonthsDetail.length){
@@ -1129,11 +1448,17 @@ function exportExcel(){
     S.post60MonthsDetail.map(x=>`<tr><td>${x.idx}</td><td>${x.from} - ${x.to}</td><td>${f2(x.factor)}</td><td>${Number(x.appliedSal||0).toFixed(2)}</td><td>${S.post60Pct}%</td><td>${Number(x.refundAmt||0).toFixed(2)}</td></tr>`).join('')+
     `<tr><td colspan="5"><b>ጠቅላላ 60+ ተመላሽ</b></td><td><b>${Number(S.post60Refund||0).toFixed(2)}</b></td></tr></table>`;
   }
-  const h=`<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body>${document.getElementById('form21').innerHTML}<br><h4>የ36 ወራት ወርሃዊ ደመወዝ</h4><table border="1"><tr><th>ወር</th><th>1ኛ ዓመት</th><th>2ኛ ዓመት</th><th>3ኛ ዓመት</th></tr>${sr}<tr><td><b>ድምር</b></td><td><b>${S.sum[0]}</b></td><td><b>${S.sum[1]}</b></td><td><b>${S.sum[2]}</b></td></tr><tr><td><b>Ave</b></td><td><b>${S.av[0]}</b></td><td><b>${S.av[1]}</b></td><td><b>${S.av[2]}</b></td></tr></table>${p60Rows}<p><b>Developed by Shambel Lamesgen Zewdie</b></p></body></html>`;
+  let escRowsHtml='';
+  if(S.escRows?.length){
+    escRowsHtml=`<br><h4>የዝቅተኛ የጡረታ አበል ማሻሻያ ዝርዝር (ሐምሌ 2006 – ሐምሌ 2017)</h4><table border="1"><tr><th>ደረጃ</th><th>ወቅት</th><th>ዝቅተኛ አበል</th><th>ከማሻሻያ በፊት</th><th>ከማሻሻያ በኋላ</th><th>ጭማሪ</th></tr>`+
+    S.escRows.map(r=>`<tr><td>${r.ordinal}</td><td>${r.date}</td><td>${Number(r.minVal).toFixed(2)}</td><td>${Number(r.beforeVal).toFixed(2)}</td><td>${Number(r.afterVal).toFixed(2)}</td><td>${Number(r.diff).toFixed(2)}</td></tr>`).join('')+
+    `<tr><td colspan="4"><b>የተሻሻለ ውጤት</b></td><td><b>${Number(S.escFinalAmt).toFixed(2)}</b></td><td><b>${Number(S.escTotDiff).toFixed(2)}</b></td></tr></table>`;
+  }
+  const h=`<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body>${document.getElementById('form21').innerHTML}<br><h4>የ36 ወራት ወርሃዊ ደመወዝ</h4><table border="1"><tr><th>ወር</th><th>1ኛ ዓመት</th><th>2ኛ ዓመት</th><th>3ኛ ዓመት</th></tr>${sr}<tr><td><b>ድምር</b></td><td><b>${S.sum[0]}</b></td><td><b>${S.sum[1]}</b></td><td><b>${S.sum[2]}</b></td></tr><tr><td><b>Ave</b></td><td><b>${S.av[0]}</b></td><td><b>${S.av[1]}</b></td><td><b>${S.av[2]}</b></td></tr></table>${p60Rows}${escRowsHtml}<p><b>Developed by Shambel Lamesgen Zewdie</b></p></body></html>`;
   triggerDownload(h, `POESSA_Form21_${document.getElementById('benId').value||'Report'}.xls`, 'application/vnd.ms-excel;charset=utf-8');
 }
 function exportCSV(){
-  buildFinal();calcOver60Refund();
+  buildFinal();calcOver60Refund();calcMinEscalation();
   let c=`POESSA ቅፅ 2.1 (Developed by Shambel Lamesgen Zewdie)\nስም,${document.getElementById('benName').value||'-'},መለያ,${document.getElementById('benId').value||'-'}\nአገልግሎት,"${S.srvTxt}",መቶኛ,${S.pct}%,መነሻ,"${S.startD}"\n60+ ተመላሽ (${S.post60Pct}%),${S.post60Refund},36ወር አማካይ,${S.avg36}\n\nወር,1ኛ,2ኛ,3ኛ\n`;
   for(let i=0;i<12;i++)c+=`${i+1},${S.y1[i]||0},${S.y2[i]||0},${S.y3[i]||0}\n`;
   if(S.post60MonthsDetail.length){
@@ -1141,7 +1466,11 @@ function exportCSV(){
     S.post60MonthsDetail.forEach(x=>{c+=`${x.idx},"${x.from} - ${x.to}",${f2(x.factor)},${Number(x.appliedSal||0).toFixed(2)},${Number(x.refundAmt||0).toFixed(2)}\n`;});
     c+=`,,,ጠቅላላ 60+ ተመላሽ,${Number(S.post60Refund||0).toFixed(2)}\n`;
   }
-  c+=`\nውሳኔ,${S.benTitle}\nወርሃዊ,${S.monPen}\nየተጣራ,${S.netMon}\nዳረጎት,${S.grat}\n`;
+  if(S.escRows?.length){
+    c+=`\nየዝቅተኛ አበል ማሻሻያ\nደረጃ,ወቅት,ዝቅተኛ አበል,በፊት,በኋላ,ጭማሪ\n`;
+    S.escRows.forEach(r=>{c+=`"${r.ordinal}","${r.date}",${Number(r.minVal).toFixed(2)},${Number(r.beforeVal).toFixed(2)},${Number(r.afterVal).toFixed(2)},${Number(r.diff).toFixed(2)}\n`;});
+  }
+  c+=`\nውሳኔ,${S.benTitle}\nወርሃዊ,${S.monPen}\nየተጣራ,${S.netMon}\nዳረጎት,${S.grat}\nየተሻሻለ አበል,${S.escFinalAmt}\n`;
   triggerDownload(c, `POESSA_${document.getElementById('benId').value||'Decision'}.csv`, 'text/csv;charset=utf-8');
 }
 
@@ -1200,47 +1529,4 @@ function renderExtSigPrint(){
 
 const EXT_STORE='poessa_master_registry_v1';
 async function saveExtCase(){
-  buildFinal();renderExtSigPrint();const g=id=>document.getElementById(id)?.value||'',sObj=JSON.parse(JSON.stringify(S)),payTxt=sObj.grat>0?`${Number(sObj.grat).toFixed(2)} (ዳረጎት)`:`${Number(sObj.netMon||sObj.monPen||0).toFixed(2)}/ወር`,r60=sObj.post60Refund>0?` | 60+ ${sObj.post60Pct}%: ${Number(sObj.post60Refund).toFixed(2)}`:'';
-  const fMeta=[];for(const a of extAttachments){if(a.blob)await idbPut({id:a.id,name:a.name,type:a.type,size:a.size,blob:a.blob});fMeta.push({id:a.id,name:a.name,type:a.type,size:a.size,kind:a.kind,thumb:a.thumb||""});}
-  const fSnap={};['bType','minPen','srvPctMode','dayIncMode','post60Mode','post60Sal','post60Pct','cap25Mode','srvDob','sepReason','citDate','reqDate','injPctForm','payStation','payFreq','prepOfficer','appLimit','decisionNote','limS','limE','limEx','arrMon','contribRef','debtAmt','courtDed','dobMode','calType','retAge','dY','dM','dD','dYO','rAge','rYr'].forEach(k=>fSnap[k]=g(k));
-  const rec={id:Date.now(),decDay:g('extDecDay')||'-',decMonth:g('extDecMonth')||'-',decYear:g('extDecYear')||'-',benName:g('benName')||'-',titlePref:g('benTitleM')||'',sex:g('benSex')||'-',benId:g('benId')||'-',orgName:g('orgName')||'-',reasonDate:g('reasonDate')||'-',srvTxt:sObj.srvTxt||'-',avg36:sObj.avg36||0,benTitle:sObj.benTitle||'-',payTxt:payTxt+r60,monNum:sObj.grat>0?0:Number(sObj.netMon||sObj.monPen||0),gratNum:Number(sObj.grat||0),post60Refund:sObj.post60Refund||0,post60Txt:sObj.post60Txt||'-',evidence:getExtEv(),evNote:g('extEvNote'),files:fMeta,formSnap:fSnap,decBy:{name:g('extDecName')||'-',date:g('extDecDate')||'-',sig:getExtSig('sigDec')},verBy:{name:g('extVerName')||'-',date:g('extVerDate')||'-',sig:getExtSig('sigVer')},appBy:{name:g('extAppName')||'-',date:g('extAppDate')||'-',sig:getExtSig('sigApp')},S:sObj};
-  const list=JSON.parse(sGet(EXT_STORE,'[]'));list.unshift(rec);sSet(EXT_STORE,JSON.stringify(list));renderExtSaved();alert('ውሳኔው በቋሚ ማህደር ተቀምጧል!');
-}
-
-function getExtFiltered(){
-  const list=JSON.parse(sGet(EXT_STORE,'[]')),q=(document.getElementById('extRegSearch').value||'').toLowerCase(),yr=(document.getElementById('extRegYr').value||'').trim(),mo=document.getElementById('extRegMo').value;
-  return list.filter(c=>(!q||`${c.benName} ${c.benId} ${c.orgName} ${c.decBy?.name} ${c.verBy?.name} ${c.appBy?.name}`.toLowerCase().includes(q))&&(!yr||String(c.decYear).includes(yr))&&(!mo||c.decMonth===mo));
-}
-function renderExtSaved(){
-  const list=getExtFiltered(),tm=list.reduce((a,c)=>a+Number(c.monNum||0),0),tg=list.reduce((a,c)=>a+Number(c.gratNum||0),0),t6=list.reduce((a,c)=>a+Number(c.post60Refund||0),0);
-  document.getElementById('regStats').innerHTML=`<div class="stat-card"><span class="muted">መዝገቦች</span><strong>${list.length}</strong></div><div class="stat-card"><span class="muted">ወርሃዊ ድምር</span><strong>${fm(tm)}</strong></div><div class="stat-card"><span class="muted">ዳረጎት ድምር</span><strong>${fm(tg)}</strong></div><div class="stat-card"><span class="muted">60+ 7%</span><strong>${fm(t6)}</strong></div>`;
-  if(!list.length){document.getElementById('extSavedList').innerHTML='<p class="muted">ምንም የተቀመጠ ውሳኔ የለም።</p>';return;}
-  document.getElementById('extSavedList').innerHTML=`<table><thead><tr><th>#</th><th>ቀን</th><th>ባለመብት</th><th>ድርጅት</th><th>አገልግሎት / 36ወር</th><th>ውሳኔ</th><th>ማስረጃዎች</th><th>የወሰነው</th><th>ያረጋገጠው</th><th>ያፀደቀው</th><th class="no-print">ድርጊት</th></tr></thead><tbody>${list.map((c,i)=>`<tr><td>${i+1}</td><td>${c.decDay} ${c.decMonth} ${c.decYear}</td><td>${c.titlePref} ${c.benName} (${c.sex})<br><span class="muted">${c.benId}</span></td><td>${c.orgName}</td><td>${c.srvTxt}<br><span class="muted">${Number(c.avg36||0).toFixed(2)}</span></td><td>${c.benTitle}<br><strong>${c.payTxt}</strong></td><td style="max-width:170px">${c.evidence}${(c.files||[]).map(f=>`<div><button type="button" class="btn btn-s btn-sm" style="margin:2px 0 0;padding:2px 5px;font-size:.7rem" onclick="${f.kind==='xls'?`dlAtt('${f.id}')`:`viewAtt('${f.id}')`}">${f.kind==='img'?'🖼️':(f.kind==='pdf'?'📕':'📗')} ${f.name}</button></div>`).join('')}</td><td>${c.decBy?.sig?`<img src="${c.decBy.sig}" style="height:22px;display:block">`:''}${c.decBy?.name||'-'}</td><td>${c.verBy?.sig?`<img src="${c.verBy.sig}" style="height:22px;display:block">`:''}${c.verBy?.name||'-'}</td><td>${c.appBy?.sig?`<img src="${c.appBy.sig}" style="height:22px;display:block">`:''}${c.appBy?.name||'-'}</td><td class="no-print"><button type="button" class="btn btn-s btn-sm" onclick="loadExtCase(${c.id})">ጫን</button> <button type="button" class="btn btn-d" onclick="delExtCase(${c.id})">አጥፋ</button></td></tr>`).join('')}</tbody></table>`;
-}
-function drawExtSig(id,data){clearExtSig(id);if(!data)return;const c=document.getElementById(id),ctx=c.getContext("2d"),img=new Image();img.onload=()=>{ctx.drawImage(img,0,0,c.width,c.height);extSigDirty[id]=true;renderExtSigPrint();};img.src=data;}
-async function loadExtCase(id){
-  const c=JSON.parse(sGet(EXT_STORE,'[]')).find(x=>x.id===id);if(!c)return;
-  const s=(k,v)=>{if(document.getElementById(k)&&v!==undefined)document.getElementById(k).value=v;};
-  s('benName',c.benName);s('benTitleM',c.titlePref||'አቶ');s('benSex',c.sex);s('benId',c.benId);s('orgName',c.orgName);s('reasonDate',c.reasonDate);
-  if(c.formSnap){Object.entries(c.formSnap).forEach(([k,v])=>s(k,v));togDob();togBen();}
-  if(c.S){Object.assign(S,c.S);s('s37',S.s37||'');const c1=document.querySelectorAll('.m1'),c2=document.querySelectorAll('.m2'),c3=document.querySelectorAll('.m3');for(let k=0;k<12;k++){c1[k].value=S.y1?.[k]||'';c2[k].value=S.y2?.[k]||'';c3[k].value=S.y3?.[k]||'';}if(S.srvRows?.length){document.getElementById('srvRows').innerHTML='';S.srvRows.forEach(r=>addSrv(r));}calcSal();calcSrv();}
-  s('extDecDay',c.decDay==='-'?'':c.decDay);if(c.decMonth!=='-')s('extDecMonth',c.decMonth);s('extDecYear',c.decYear==='-'?'':c.decYear);s('extEvNote',c.evNote||'');
-  s('extDecName',c.decBy?.name==='-'?'':c.decBy?.name||'');s('extDecDate',c.decBy?.date==='-'?'':c.decBy?.date||'');s('extVerName',c.verBy?.name==='-'?'':c.verBy?.name||'');s('extVerDate',c.verBy?.date==='-'?'':c.verBy?.date||'');s('extAppName',c.appBy?.name==='-'?'':c.appBy?.name||'');s('extAppDate',c.appBy?.date==='-'?'':c.appBy?.date||'');
-  drawExtSig('sigDec',c.decBy?.sig);drawExtSig('sigVer',c.verBy?.sig);drawExtSig('sigApp',c.appBy?.sig);
-  extAttachments=[];for(const fm of (c.files||[])){const r=await idbGet(fm.id);extAttachments.push({id:fm.id,name:fm.name,type:fm.type,size:fm.size,kind:fm.kind||fileKind(fm.name,fm.type),thumb:fm.thumb||"",blob:r?r.blob:null});}
-  renderExtAttachments();buildFinal();renderExtSigPrint();alert('መዝገቡ ተጭኗል!');
-}
-async function delExtCase(id){if(!confirm('መዝገቡን ማጥፋት ይፈልጋሉ?'))return;const l=JSON.parse(sGet(EXT_STORE,'[]')),t=l.find(x=>x.id===id);if(t?.files){for(const f of t.files)await idbDel(f.id);}sSet(EXT_STORE,JSON.stringify(l.filter(x=>x.id!==id)));renderExtSaved();}
-async function exportExtBackup(){const l=JSON.parse(sGet(EXT_STORE,'[]')),fd={};for(const c of l){for(const f of (c.files||[])){const r=await idbGet(f.id);if(r?.blob)fd[f.id]={name:r.name,type:r.type,size:r.size,dataUrl:await readAsDataURL(r.blob)};}}triggerDownload(JSON.stringify({registry:l,files:fd}), 'POESSA_Full_Backup.json', 'application/json');}
-function importExtBackup(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=async e=>{try{const p=JSON.parse(e.target.result);if(Array.isArray(p))sSet(EXT_STORE,JSON.stringify(p));else if(p&&Array.isArray(p.registry)){sSet(EXT_STORE,JSON.stringify(p.registry));for(const[fid,fd] of Object.entries(p.files||{})){const res=await fetch(fd.dataUrl);await idbPut({id:fid,name:fd.name,type:fd.type,size:fd.size,blob:await res.blob()});}}renderExtSaved();alert('Backup ተጭኗል!');}catch(err){alert('የBackup ፋይሉ ትክክል አይደለም!');}};r.readAsText(f);}
-
-function printSingleWithSig(){buildFinal();renderExtSigPrint();document.body.classList.add('ext-print-single');window.print();document.body.classList.remove('ext-print-single');}
-function printExtRegistry(){renderExtSaved();document.body.classList.add('ext-print-reg');window.print();document.body.classList.remove('ext-print-reg');}
-function exportExtExcel(){const l=getExtFiltered();if(!l.length)return alert('መዝገብ የለም!');const rows=l.map((c,i)=>`<tr><td>${i+1}</td><td>${c.decDay} ${c.decMonth} ${c.decYear}</td><td>${c.titlePref} ${c.benName}</td><td>${c.sex}</td><td>${c.benId}</td><td>${c.orgName}</td><td>${c.srvTxt}</td><td>${c.post60Txt||'-'}</td><td>${fm(c.post60Refund||0)}</td><td>${c.avg36}</td><td>${c.benTitle}</td><td>${c.payTxt}</td><td>${c.evidence}</td><td>${c.decBy?.name}</td><td>${c.verBy?.name}</td><td>${c.appBy?.name}</td></tr>`).join('');const h=`<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><h3>POESSA ማህደር (Developed by Shambel Lamesgen Zewdie)</h3><table border="1"><tr><th>#</th><th>ቀን</th><th>ስም</th><th>ፆታ</th><th>መለያ</th><th>ድርጅት</th><th>አገልግሎት</th><th>60+</th><th>7% ተመላሽ</th><th>36ወር</th><th>ውሳኔ</th><th>መጠን</th><th>ማስረጃ</th><th>የወሰነው</th><th>ያረጋገጠው</th><th>ያፀደቀው</th></tr>${rows}</table></body></html>`;triggerDownload(h, 'POESSA_Master_Registry.xls', 'application/vnd.ms-excel;charset=utf-8');}
-function exportExtCSV(){const l=getExtFiltered();if(!l.length)return alert('መዝገብ የለም!');let c='ተ.ቁ,ቀን,ስም,ፆታ,መለያ,ድርጅት,አገልግሎት,60+,7% ተመላሽ,36ወር,ውሳኔ,መጠን,የወሰነው,ያረጋገጠው,ያፀደቀው\n';l.forEach((x,i)=>{c+=`${i+1},"${x.decDay} ${x.decMonth} ${x.decYear}","${x.titlePref} ${x.benName}",${x.sex},${x.benId},"${x.orgName}","${x.srvTxt}","${x.post60Txt||'-'}",${x.post60Refund||0},${x.avg36},"${x.benTitle}","${x.payTxt}","${x.decBy?.name}","${x.verBy?.name}","${x.appBy?.name}"\n`;});triggerDownload(c, 'POESSA_Master_Registry.csv', 'text/csv;charset=utf-8');}
-
-document.body.classList.add('locked','manual-open');
-calcSrv();calcSal();calcBen();buildFinal();renderExtAttachments();renderExtSigPrint();renderExtSaved();
-</script>
-</body>
-</html>
+  buildFinal();renderExtSigPrint();const g=id=>document.getElementById(id)?.value||'',sObj=JSON.parse(JSON.stringify(S)),payTxt=sObj.grat>0?`${Number(sObj.grat).toFixed(2)} (ዳረጎት)`:`${Number(sObj.netMon||sObj.monPen||0).toFixed(2)}/ወር`,r60=
