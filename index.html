@@ -194,7 +194,7 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
   <div id="t2" class="tc">
     <div class="card">
       <h2>2. የአገልግሎት ዘመን ማስያ እና ከዕድሜ ጣራ (60+) በኋላ የተሰራ የ7% ተመላሽ</h2>
-      <p class="muted">የመጀመሪያዎቹ 10 ዓመታት = 30.00%። ከ10 ዓመት በላይ ያሉት እያንዳንዱ ዓመት (1.25% ወይም 1.65%)፣ ወር እና ቀን በገባው መረጃ መሠረት በራሳቸው ይሰላሉ። የቀን እና የወር ስሌት በነጥብ ሲመጣ ከነጥብ በኋላ 2 ዲጂት ብቻ ተይዞ ይሰላል።</p>
+      <p class="muted">የመጀመሪያዎቹ 10 ዓመታት = 30.00%። ከ10 ዓመት በላይ ያሉት እያንዳንዱ ክፍል ዓመት፣ ወር እና ቀን በገባው መረጃ መሠረት ይሰላሉ፤ የቀን እና የወር ስሌት በነጥብ ሲመጣ ከነጥብ በኋላ <strong>2 ዲጂት ብቻ</strong> ተይዞ ይሰላል።</p>
       <div class="box grid">
         <div><label>የልደት ቀን (DD/MM/YYYY)</label><input id="srvDob" placeholder="ቀን/ወር/ዓ.ም" oninput="calcSrv()"></div>
         <div>
@@ -256,9 +256,16 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
   <!-- TAB 3 -->
   <div id="t3" class="tc">
     <div class="card">
-      <h2>3. የ36 ወራት ደመወዝ፣ የ37ኛ ወር 25% ገደብ እና አማካይ ደመወዝ</h2>
+      <h2>3. የ36 ወራት ደመወዝ፣ የ37ኛ ወር የ25% ገደብ እና አማካይ ደመወዝ</h2>
       <div class="grid">
-        <div><label>የ37ኛ ወር መደበኛ ደመወዝ (S₀ - 25% ጣሪያ)</label><input type="number" step="0.01" id="s37" placeholder="ባዶ ከሆነ ገደብ የለም" oninput="calcSal()"></div>
+        <div><label>የ37ኛ ወር ደመወዝ (S₃₇ - 25% ገደብ መነሻ)</label><input type="number" step="0.01" id="s37" placeholder="ባዶ ከሆነ ገደብ የለም" oninput="calcSal()"></div>
+        <div>
+          <label>የ25% ገደብ መነሻ ዘዴ</label>
+          <select id="cap25Mode" onchange="calcSal()">
+            <option value="excel25">በExcel ቀመር (25% × S₃₇ / የዓመት መሠረት)</option>
+            <option value="s37x125">1.25 × S₃₇ ለ1ኛ ዓመት (ቀጣይ 25% ጭማሪ)</option>
+          </select>
+        </div>
         <div>
           <label>ፈጣን እርምጃዎች</label>
           <button type="button" class="btn btn-s btn-sm" onclick="clearSal()">ሁሉንም ደመወዝ አጽዳ</button>
@@ -283,8 +290,8 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
           </tfoot>
         </table>
       </div>
-      <h3>የ25% ገደብ እና የተወሰደ አማካይ (አዋጅ 20(2))</h3>
-      <div class="tbl-wrap"><table><thead><tr><th>ዓመት</th><th>Ave</th><th>25% ገደብ</th><th>የተወሰደ አማካይ</th></tr></thead><tbody id="capBody"></tbody></table></div>
+      <h3>የ37ኛ ወር የ25% ገደብ ሰንጠረዥ እና የተወሰደ አማካይ (አዋጅ 20(2))</h3>
+      <div class="tbl-wrap"><table><thead><tr><th>ዓመት</th><th>የዓመት አማካይ (Ave)</th><th>25% ገደብ (Cap)</th><th>የተወሰደ አማካይ</th><th>ዓመታዊ ድምር (×12)</th></tr></thead><tbody id="capBody"></tbody></table></div>
       <div id="salOut"></div>
     </div>
   </div>
@@ -496,7 +503,7 @@ canvas.sig-pad{width:100%;height:90px;border:1.5px dashed #64748b;border-radius:
     <h2 style="margin:0 0 8px;color:#0b4f6c;border-bottom:2px solid #e2e8f0;padding-bottom:6px;">📖 የሲስተሙ አጠቃቀም ማንዋል (POESSA ቅፅ ግ.ድ.ጡ/2.1)</h2>
     <p style="font-size:.86rem;color:#334155;">በ<strong>አዋጅ 1268/2014</strong> እና <strong>መመሪያ 01/2016</strong> መሠረት በሚሰጡት የልደት ዘመን፣ የአገልግሎት ዘመን እና የደመወዝ ቁጥሮች መሠረት በራሱ እያሰላ የሚሠራ ሲስተም።</p>
     <div class="man-step"><strong>1–2. ልደት፣ አገልግሎት እና 60+ 7% ተመላሽ፦</strong> የቀን እና የወር ስሌት በነጥብ ሲመጣ ከነጥብ በኋላ ሁለት ዲጂት ብቻ ተይዞ ይሰላል፤ ከ60 ዓመት በኋላ የተሰራ ወር ካለ የ7% ተመላሽ ያሰላል።</div>
-    <div class="man-step"><strong>3–5. 36 ወር ደመወዝ፣ አበልና ውዝፍ፦</strong> የወር ደመወዞች ሲገቡ ድምር፣ አማካይ (÷36) እና የተወሰነው አበል ወዲያው በራሱ ይዘምናሉ።</div>
+    <div class="man-step"><strong>3–5. 36 ወር ደመወዝ፣ 25% ገደብና አበል፦</strong> የወር ደመወዞች እና የ37ኛ ወር ደመወዝ ሲገቡ የ25% ገደብ ሰንጠረዥ፣ ድምር፣ አማካይ እና የተወሰነው አበል በራሱ ይዘምናሉ።</div>
     <div class="man-step"><strong>6–7. ቅፅ 2.1፣ ዝርዝር ፎርማት እና Excel፦</strong> የተሰላው ውጤት በገባው መረጃ መሠረት በቅፅ ግ.ድ.ጡ/2.1 እና በዝርዝር ፎርማት ይወጣል፤ Excel (.xls / .csv) እና Print/PDF ማውረድ ይቻላል።</div>
     <button type="button" onclick="startApp()" style="width:100%;padding:12px;background:#059669;color:#fff;border:none;border-radius:8px;font-weight:700;font-size:.98rem;cursor:pointer;margin-top:8px;">▶️ ማንዋሉን አንብቤያለሁ — ሲስተሙን ጀምር</button>
   </div>
@@ -660,12 +667,13 @@ function loadSampleForm21(){
     {label:'ሁለተኛው የአገልግሎት ክፍል',t:'n',ss:'25/12/1991',se:'10/04/1995'},
     {label:'ሦስተኛው የአገልግሎት ክፍል',t:'n',ss:'01/11/2003',se:'22/12/2018'}
   ].forEach(r=>addSrv(r));
-  document.getElementById('s37').value='';
+  document.getElementById('s37').value='79552';
+  document.getElementById('cap25Mode').value='excel25';
   const c1=document.querySelectorAll('.m1'),c2=document.querySelectorAll('.m2'),c3=document.querySelectorAll('.m3');
   for(let i=0;i<12;i++){
-    c1[i].value=80645.83;
-    c2[i].value=87299.00;
-    c3[i].value=93219.00;
+    c1[i].value=i<10?79552:86115;
+    c2[i].value=i<10?86115:93219;
+    c3[i].value=93219;
   }
   document.getElementById('prepOfficer').value='እስከዳር ሙላቱ';
   document.getElementById('extDecName').value='እስከዳር ሙላቱ';
@@ -882,15 +890,30 @@ function calcSal(){
     calcOver60Refund();calcBen();return;
   }
   const s37R=document.getElementById('s37').value.trim(),s37=parseFloat(s37R)||0;
+  const capMode=document.getElementById('cap25Mode')?.value||'excel25';
   S.hasS37Cap=(s37R!==''&&s37>0);S.s37=s37;
   const ga=c=>Array.from(document.querySelectorAll('.'+c)).map(e=>parseFloat(e.value)||0);
   S.y1=ga('m1');S.y2=ga('m2');S.y3=ga('m3');
   const sm=a=>a.reduce((x,y)=>x+y,0);
   S.sum=[r2(sm(S.y1)),r2(sm(S.y2)),r2(sm(S.y3))];
   S.av=[r2(S.sum[0]/12),r2(S.sum[1]/12),r2(S.sum[2]/12)];
+
   let c1,t1,c2,t2,c3,t3;
-  if(S.hasS37Cap){c1=r2(s37*1.25);t1=Math.min(S.av[0],c1);c2=r2(t1*1.25);t2=Math.min(S.av[1],c2);c3=r2(t2*1.25);t3=Math.min(S.av[2],c3);}
-  else{c1=t1=S.av[0];c2=t2=S.av[1];c3=t3=S.av[2];}
+  if(S.hasS37Cap){
+    if(capMode==='s37x125'){
+      c1=r2(s37*1.25);t1=Math.min(S.av[0],c1);
+      c2=r2(t1*1.25);t2=Math.min(S.av[1],c2);
+      c3=r2(t2*1.25);t3=Math.min(S.av[2],c3);
+    }else{
+      c1=r2(s37*1.25);t1=Math.min(S.av[0],c1);
+      const b2=S.av[0]>0?S.av[0]:s37;
+      c2=r2(b2*1.25);t2=Math.min(S.av[1],c2);
+      const b3=S.av[1]>0?S.av[1]:b2;
+      c3=r2(b3*1.25);t3=Math.min(S.av[2],c3);
+    }
+  }else{
+    c1=t1=S.av[0];c2=t2=S.av[1];c3=t3=S.av[2];
+  }
   S.cap=[c1,c2,c3];S.tak=[t1,t2,t3];
   const tot36=r2(S.sum[0]+S.sum[1]+S.sum[2]);
   S.avg36=S.hasS37Cap?r2((t1+t2+t3)/3):r2(tot36/36);
@@ -898,10 +921,14 @@ function calcSal(){
   S.lastSal=S.hasS37Cap?Math.min(lm,c3):lm;
 
   [1,2,3].forEach(k=>{document.getElementById('sum'+k).innerText=fm(S.sum[k-1]);document.getElementById('av'+k).innerText=fm(S.av[k-1]);});
-  document.getElementById('capBody').innerHTML=`<tr><td>1ኛ ዓመት</td><td class="num">${fm(S.av[0])}</td><td class="num">${S.hasS37Cap?fm(c1):'ገደብ የለም'}</td><td class="num"><strong>${fm(t1)}</strong></td></tr><tr><td>2ኛ ዓመት</td><td class="num">${fm(S.av[1])}</td><td class="num">${S.hasS37Cap?fm(c2):'ገደብ የለም'}</td><td class="num"><strong>${fm(t2)}</strong></td></tr><tr><td>3ኛ ዓመት</td><td class="num">${fm(S.av[2])}</td><td class="num">${S.hasS37Cap?fm(c3):'ገደብ የለም'}</td><td class="num"><strong>${fm(t3)}</strong></td></tr><tr style="background:#d1fae5;font-weight:700"><td colspan="3">የ36 ወር አማካይ ደመወዝ</td><td class="num">${fm(S.avg36)} ብር</td></tr>`;
+  document.getElementById('capBody').innerHTML=`
+    <tr><td>1ኛ ዓመት</td><td class="num">${fm(S.av[0])}</td><td class="num">${S.hasS37Cap?fm(c1):'ገደብ የለም'}</td><td class="num"><strong>${fm(t1)}</strong></td><td class="num">${fm(r2(t1*12))}</td></tr>
+    <tr><td>2ኛ ዓመት</td><td class="num">${fm(S.av[1])}</td><td class="num">${S.hasS37Cap?fm(c2):'ገደብ የለም'}</td><td class="num"><strong>${fm(t2)}</strong></td><td class="num">${fm(r2(t2*12))}</td></tr>
+    <tr><td>3ኛ ዓመት</td><td class="num">${fm(S.av[2])}</td><td class="num">${S.hasS37Cap?fm(c3):'ገደብ የለም'}</td><td class="num"><strong>${fm(t3)}</strong></td><td class="num">${fm(r2(t3*12))}</td></tr>
+    <tr style="background:#d1fae5;font-weight:700"><td colspan="3">የ36 ወር አማካይ ደመወዝ</td><td class="num">${fm(S.avg36)} ብር</td><td class="num">${fm(r2(t1*12+t2*12+t3*12))} ብር</td></tr>`;
   document.getElementById('bAvg').value=S.avg36;document.getElementById('bLast').value=S.lastSal;
   const zc=[...S.y1,...S.y2,...S.y3].filter(v=>v<=0).length;
-  document.getElementById('salOut').innerHTML=`<div class="al al-ok"><strong>የ36 ወራት ድምር፦</strong> ${fm(tot36)} ብር | <strong>36 ወር አማካይ፦</strong> ${fm(S.avg36)} ብር | <strong>ዳረጎት መነሻ፦</strong> ${fm(S.lastSal)} ብር${(zc>0&&zc<36)?`<br><span style="color:#92400e">ማሳሰቢያ፡ ${zc} ወራት 0 ናቸው።</span>`:''}</div>`;
+  document.getElementById('salOut').innerHTML=`<div class="al al-ok"><strong>የ36 ወራት ድምር፦</strong> ${fm(tot36)} ብር | <strong>36 ወር አማካይ፦</strong> ${fm(S.avg36)} ብር | <strong>ዳረጎት መነሻ፦</strong> ${fm(S.lastSal)} ብር${S.hasS37Cap?`<br><span style="color:#075985">የ37ኛ ወር (${fm(s37)}) የ25% ገደብ ተተግብሯል።</span>`:''}${(zc>0&&zc<36)?`<br><span style="color:#92400e">ማሳሰቢያ፡ ${zc} ወራት 0 ናቸው።</span>`:''}</div>`;
   calcOver60Refund();
   calcBen();
 }
@@ -999,7 +1026,7 @@ function buildFinal(){
   }else srvRowsHtml=`<tr><td>የአገልግሎት ዘመን</td><td>-</td><td>-</td><td class="num">${S.sy}</td><td class="num">${f2(S.sm)}</td><td class="num">${f2(S.sd)}</td><td class="num">${Number(S.pct||0).toFixed(2)}</td></tr>`;
 
   const p60Row=S.post60Days>0?`<tr style="background:#fffbeb"><td><strong>ከ60+ የተሰራ (የ${S.post60Pct}% ተመላሽ)</strong></td><td>${S.post60MonthsDetail[0]?.from||'-'}</td><td>${S.post60MonthsDetail[S.post60MonthsDetail.length-1]?.to||'-'}</td><td class="num">${S.post60Y}</td><td class="num">${f2(S.post60M)}</td><td class="num">${f2(S.post60D)}</td><td class="num"><strong>${fm(S.post60Refund)} ብር</strong></td></tr>`:'';
-  const salRows=[1,2,3].map(y=>{const tv=S.tak[y-1]||0,rv=S.av[y-1]||0;return `<tr><td>${y}ኛ ዓመት${(S.hasS37Cap&&tv<rv)?' (25% ገደብ)':''}</td><td class="num">12</td><td class="num">${fm(tv)}</td><td class="num">${fm(r2(12*tv))}</td></tr>`;}).join('');
+  const salRows=[1,2,3].map(y=>{const tv=S.tak[y-1]||0,rv=S.av[y-1]||0,cv=S.cap[y-1]||0;return `<tr><td>${y}ኛ ዓመት${(S.hasS37Cap&&tv<rv)?' (25% ገደብ)':''}</td><td class="num">12</td><td class="num">${fm(rv)}</td><td class="num">${S.hasS37Cap?fm(cv):'-'}</td><td class="num">${fm(tv)}</td><td class="num">${fm(r2(12*tv))}</td></tr>`;}).join('');
   const totSalSum=r2((S.tak[0]||0)*12+(S.tak[1]||0)*12+(S.tak[2]||0)*12);
   const survTbl=S.survBreakdown?.length?`<h3>የተተኪዎች ድርሻ (አዋጅ 40–44)</h3><table><thead><tr><th>ተተኪ</th><th>ብዛት</th><th>%</th><th>ክፍያ (ብር)</th></tr></thead><tbody>${S.survBreakdown.map(x=>`<tr><td>${x.role}</td><td class="num">${x.cnt}</td><td class="num">${x.pct.toFixed(2)}%</td><td class="num"><strong>${fm(x.amt)}</strong></td></tr>`).join('')}</tbody></table>`:'';
 
@@ -1018,8 +1045,8 @@ function buildFinal(){
     <h3>5. የአገልግሎት ዘመን እና የመቶኛ ስሌት ዝርዝር</h3>
     <table><thead><tr><th rowspan="2">የአገልግሎት ዓይነት</th><th rowspan="2">መነሻ</th><th rowspan="2">መድረሻ</th><th colspan="3">የአገልግሎት ዘመን ትንተና</th><th rowspan="2">መቶኛ (%)</th></tr><tr><th>ዓመት</th><th>ወር</th><th>ቀን</th></tr></thead><tbody>${srvRowsHtml}${p60Row}<tr style="font-weight:700;background:#f1f5f9"><td colspan="3">አጠቃላይ ድምር</td><td class="num">${S.sy}</td><td class="num">${f2(S.sm)}</td><td class="num">${f2(S.sd)}</td><td class="num"><strong>${Number(totP||0).toFixed(2)}</strong></td></tr></tbody></table>
     ${detailSrvLines.length?`<ul style="margin:6px 0;padding-left:18px;font-size:.81rem;">${detailSrvLines.join('')}</ul>`:''}
-    <h3>6. የመጨረሻ 36 ወራት አማካይ ደመወዝ ስሌት</h3>
-    <table><thead><tr><th>ዓመት</th><th>የወር ብዛት</th><th>ወርሃዊ ደመወዝ (ብር)</th><th>ዓመታዊ ድምር (ብር)</th></tr></thead><tbody>${salRows}<tr style="font-weight:700;background:#f8fafc"><td>ድምር</td><td class="num">36</td><td class="num">—</td><td class="num"><strong>${fm(totSalSum)}</strong></td></tr><tr style="font-weight:700;background:#f1f5f9"><td colspan="3">አማካይ ወርሃዊ ደመወዝ (ድምር ÷ 36)</td><td class="num"><strong>${fm(S.avg36)}</strong></td></tr><tr style="font-weight:700;background:#ecfdf5"><td colspan="3">የተወሰነ አበል መጠን (${fm(S.avg36)} × ${Number(totP||0).toFixed(2)}%)</td><td class="num"><strong>${fm(S.calcAmt)}</strong></td></tr></tbody></table>
+    <h3>6. የመጨረሻ 36 ወራት ደመወዝ፣ የ25% ገደብ እና አማካይ ስሌት${S.hasS37Cap?` (የ37ኛ ወር ደመወዝ S₃₇ = ${fm(S.s37)})`:''}</h3>
+    <table><thead><tr><th>ዓመት</th><th>ወር</th><th>የዓመት አማካይ</th><th>25% ገደብ</th><th>የተወሰደ አማካይ</th><th>ዓመታዊ ድምር (ብር)</th></tr></thead><tbody>${salRows}<tr style="font-weight:700;background:#f8fafc"><td colspan="5">ድምር (36 ወር)</td><td class="num"><strong>${fm(totSalSum)}</strong></td></tr><tr style="font-weight:700;background:#f1f5f9"><td colspan="4">አማካይ ወርሃዊ ደመወዝ</td><td class="num" colspan="2"><strong>${fm(S.avg36)}</strong></td></tr><tr style="font-weight:700;background:#ecfdf5"><td colspan="4">የተወሰነ አበል መጠን (${fm(S.avg36)} × ${Number(totP||0).toFixed(2)}%)</td><td class="num" colspan="2"><strong>${fm(S.calcAmt)}</strong></td></tr></tbody></table>
     ${p60DetailBlock}
     ${survTbl}
     <h3>7. የጡረታ አበል</h3>
@@ -1175,7 +1202,7 @@ const EXT_STORE='poessa_master_registry_v1';
 async function saveExtCase(){
   buildFinal();renderExtSigPrint();const g=id=>document.getElementById(id)?.value||'',sObj=JSON.parse(JSON.stringify(S)),payTxt=sObj.grat>0?`${Number(sObj.grat).toFixed(2)} (ዳረጎት)`:`${Number(sObj.netMon||sObj.monPen||0).toFixed(2)}/ወር`,r60=sObj.post60Refund>0?` | 60+ ${sObj.post60Pct}%: ${Number(sObj.post60Refund).toFixed(2)}`:'';
   const fMeta=[];for(const a of extAttachments){if(a.blob)await idbPut({id:a.id,name:a.name,type:a.type,size:a.size,blob:a.blob});fMeta.push({id:a.id,name:a.name,type:a.type,size:a.size,kind:a.kind,thumb:a.thumb||""});}
-  const fSnap={};['bType','minPen','srvPctMode','dayIncMode','post60Mode','post60Sal','post60Pct','srvDob','sepReason','citDate','reqDate','injPctForm','payStation','payFreq','prepOfficer','appLimit','decisionNote','limS','limE','limEx','arrMon','contribRef','debtAmt','courtDed','dobMode','calType','retAge','dY','dM','dD','dYO','rAge','rYr'].forEach(k=>fSnap[k]=g(k));
+  const fSnap={};['bType','minPen','srvPctMode','dayIncMode','post60Mode','post60Sal','post60Pct','cap25Mode','srvDob','sepReason','citDate','reqDate','injPctForm','payStation','payFreq','prepOfficer','appLimit','decisionNote','limS','limE','limEx','arrMon','contribRef','debtAmt','courtDed','dobMode','calType','retAge','dY','dM','dD','dYO','rAge','rYr'].forEach(k=>fSnap[k]=g(k));
   const rec={id:Date.now(),decDay:g('extDecDay')||'-',decMonth:g('extDecMonth')||'-',decYear:g('extDecYear')||'-',benName:g('benName')||'-',titlePref:g('benTitleM')||'',sex:g('benSex')||'-',benId:g('benId')||'-',orgName:g('orgName')||'-',reasonDate:g('reasonDate')||'-',srvTxt:sObj.srvTxt||'-',avg36:sObj.avg36||0,benTitle:sObj.benTitle||'-',payTxt:payTxt+r60,monNum:sObj.grat>0?0:Number(sObj.netMon||sObj.monPen||0),gratNum:Number(sObj.grat||0),post60Refund:sObj.post60Refund||0,post60Txt:sObj.post60Txt||'-',evidence:getExtEv(),evNote:g('extEvNote'),files:fMeta,formSnap:fSnap,decBy:{name:g('extDecName')||'-',date:g('extDecDate')||'-',sig:getExtSig('sigDec')},verBy:{name:g('extVerName')||'-',date:g('extVerDate')||'-',sig:getExtSig('sigVer')},appBy:{name:g('extAppName')||'-',date:g('extAppDate')||'-',sig:getExtSig('sigApp')},S:sObj};
   const list=JSON.parse(sGet(EXT_STORE,'[]'));list.unshift(rec);sSet(EXT_STORE,JSON.stringify(list));renderExtSaved();alert('ውሳኔው በቋሚ ማህደር ተቀምጧል!');
 }
