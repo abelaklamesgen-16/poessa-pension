@@ -32,7 +32,7 @@ body{
 }
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background:radial-gradient(circle at center,rgba(255,250,235,0.22) 0%,rgba(217,119,6,0.12) 100%);
+  background:radial-gradient(circle at center,rgba(255,250,235,0.20) 0%,rgba(217,119,6,0.12) 100%);
 }
 header,.wrap,#adminBar{position:relative;z-index:2;}
 header{background:linear-gradient(135deg,rgba(6,49,68,0.95),rgba(11,79,108,0.95));color:#fff;padding:12px 14px;position:sticky;top:0;z-index:50;box-shadow:0 2px 8px rgba(0,0,0,.22);backdrop-filter:blur(6px)}
@@ -86,7 +86,7 @@ footer{text-align:center;padding:14px 10px;color:#0f172a;font-size:.78rem;border
 .modal-inner{background:#fff;border-radius:10px;max-width:95vw;max-height:92vh;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto}
 body.locked>*:not(#lockOverlay):not(script):not(style){display:none!important}
 body.manual-open>*:not(#lockOverlay):not(#adminBar):not(#manualGate):not(#hashModal):not(script):not(style){display:none!important}
-#lockOverlay{position:fixed;inset:0;z-index:999999;background:rgba(6,49,68,0.72);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+#lockOverlay{position:fixed;inset:0;z-index:999999;background:rgba(6,49,68,0.65);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
 .lock-card{background:rgba(255,255,255,0.96);color:#0f172a;width:100%;max-width:430px;border-radius:14px;padding:22px 18px;box-shadow:0 12px 32px rgba(0,0,0,.35);text-align:center}
 .lock-card h2{margin:0 0 6px;color:#0b4f6c;font-size:1.05rem}.lock-card p{margin:6px 0 12px;font-size:.84rem;color:#475569}
 .lock-row{display:flex;gap:6px;margin-bottom:10px}.lock-row input{flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font-size:.95rem}
@@ -764,29 +764,76 @@ async function installPWA(){
   const m={name:'POESSA የጡረታ አበል ውሳኔ ሲስተም',short_name:'POESSA 2.1',start_url:location.href,scope:'./',display:'standalone',background_color:'#f1f5f9',theme_color:'#0b4f6c',icons:[{src:png,sizes:'192x192',type:'image/png',purpose:'any maskable'}]};
   document.getElementById('manifestLink').href='data:application/manifest+json;charset=utf-8,'+encodeURIComponent(JSON.stringify(m));
   if('serviceWorker'&&location.protocol.startsWith('http')){
-    const swCode=`const CACHE='poessa-21-v2';self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});return r;}).catch(()=>caches.match(e.request)));});`;
+    const swCode=`const CACHE='poessa-21-v3';self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp)).catch(()=>{});return r;}).catch(()=>caches.match(e.request)));});`;
     const swUrl=URL.createObjectURL(new Blob([swCode],{type:'application/javascript'}));
     navigator.serviceWorker.register(swUrl).catch(()=>{});
   }
 }catch(e){}})();
 
 function pureSha256(str){
-  const b=new TextEncoder().encode(str),l=b.length*8,w=[];
-  for(let i=0;i<b.length;i++)w[i>>2]|=b[i]<<(24-(i&3)*8);
-  w[b.length>>2]|=0x80<<(24-(b.length&3)*8);w[(((b.length+8)>>6)<<4)+15]=l;
-  const H=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
-  const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
-  const R=(x,n)=>(x>>>n)|(x<<(32-n));
-  for(let p=0;p<w.length;p+=16){
-    const W=Array.from({length:64},(_,j)=>j<16?(w[p+j]||0):0);
-    for(let i=16;i<64;i++)W[i]=(R(W[i-2],17)^R(W[i-2],19)^(W[i-2]>>>10))+W[i-7]+(R(W[i-15],7)^R(W[i-15],18)^(W[i-15]>>>3))+W[i-16]|0;
-    let [a,b1,c,d,e,f,g,h]=H;
-    for(let i=0;i<64;i++){const t1=h+(R(e,6)^R(e,11)^R(e,25))+((e&f)^((~e)&g))+K[i]+W[i]|0,t2=(R(a,2)^R(a,13)^R(a,22))+((a&b1)^(a&c)^(b1&c))|0;h=g;g=f;f=e;e=d+t1|0;d=c;c=b1;b1=a;a=t1+t2|0;}
-    H[0]=H[0]+a|0;H[1]=H[1]+b1|0;H[2]=H[2]+c|0;H[3]=H[3]+d|0;H[4]=H[4]+e|0;H[5]=H[5]+f|0;H[6]=H[6]+g|0;H[7]=H[7]+h|0;
+  const msg=new TextEncoder().encode(str);
+  const bitLen=msg.length*8;
+  const withOne=msg.length+1;
+  const padLen=(withOne%64<=56)?(56-(withOne%64)):(120-(withOne%64));
+  const buf=new Uint8Array(withOne+padLen+8);
+  buf.set(msg);
+  buf[msg.length]=0x80;
+  const view=new DataView(buf.buffer);
+  const hi=Math.floor(bitLen/0x100000000);
+  const lo=bitLen>>>0;
+  view.setUint32(buf.length-8,hi,false);
+  view.setUint32(buf.length-4,lo,false);
+
+  const H=new Uint32Array([
+    0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,
+    0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19
+  ]);
+  const K=new Uint32Array([
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+  ]);
+  const rotr=(x,n)=>(x>>>n)|(x<<(32-n));
+  const W=new Uint32Array(64);
+
+  for(let off=0;off<buf.length;off+=64){
+    for(let i=0;i<16;i++)W[i]=view.getUint32(off+i*4,false);
+    for(let i=16;i<64;i++){
+      const s0=rotr(W[i-15],7)^rotr(W[i-15],18)^(W[i-15]>>>3);
+      const s1=rotr(W[i-2],17)^rotr(W[i-2],19)^(W[i-2]>>>10);
+      W[i]=(W[i-16]+s0+W[i-7]+s1)>>>0;
+    }
+    let a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],g=H[6],h=H[7];
+    for(let i=0;i<64;i++){
+      const S1=rotr(e,6)^rotr(e,11)^rotr(e,25);
+      const ch=(e&f)^((~e)&g);
+      const temp1=(h+S1+ch+K[i]+W[i])>>>0;
+      const S0=rotr(a,2)^rotr(a,13)^rotr(a,22);
+      const maj=(a&b)^(a&c)^(b&c);
+      const temp2=(S0+maj)>>>0;
+      h=g;g=f;f=e;e=(d+temp1)>>>0;
+      d=c;c=b;b=a;a=(temp1+temp2)>>>0;
+    }
+    H[0]=(H[0]+a)>>>0;H[1]=(H[1]+b)>>>0;H[2]=(H[2]+c)>>>0;H[3]=(H[3]+d)>>>0;
+    H[4]=(H[4]+e)>>>0;H[5]=(H[5]+f)>>>0;H[6]=(H[6]+g)>>>0;H[7]=(H[7]+h)>>>0;
   }
-  return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('');
+  return Array.from(H).map(x=>x.toString(16).padStart(8,'0')).join('');
 }
-async function sha256(str){try{if(window.crypto&&crypto.subtle){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");}}catch(e){}return pureSha256(str);}
+async function sha256(str){
+  const p=pureSha256(str);
+  try{
+    if(window.crypto&&crypto.subtle){
+      const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,"0")).join("");
+    }
+  }catch(e){}
+  return p;
+}
 
 const MIN_STAGES=[
   {stage:1,ordinal:'1ኛ (ሁለተኛ ደረጃ መነሻ)',date:'ሐምሌ 2006 ዓ.ም',minVal:503},
@@ -1529,4 +1576,47 @@ function renderExtSigPrint(){
 
 const EXT_STORE='poessa_master_registry_v1';
 async function saveExtCase(){
-  buildFinal();renderExtSigPrint();const g=id=>document.getElementById(id)?.value||'',sObj=JSON.parse(JSON.stringify(S)),payTxt=sObj.grat>0?`${Number(sObj.grat).toFixed(2)} (ዳረጎት)`:`${Number(sObj.netMon||sObj.monPen||0).toFixed(2)}/ወር`,r60=
+  buildFinal();renderExtSigPrint();const g=id=>document.getElementById(id)?.value||'',sObj=JSON.parse(JSON.stringify(S)),payTxt=sObj.grat>0?`${Number(sObj.grat).toFixed(2)} (ዳረጎት)`:`${Number(sObj.netMon||sObj.monPen||0).toFixed(2)}/ወር`,r60=sObj.post60Refund>0?` | 60+ ${sObj.post60Pct}%: ${Number(sObj.post60Refund).toFixed(2)}`:'',resc=sObj.escRows?.length?` | ማሻሻያ: ${Number(sObj.escFinalAmt).toFixed(2)}`:'';
+  const fMeta=[];for(const a of extAttachments){if(a.blob)await idbPut({id:a.id,name:a.name,type:a.type,size:a.size,blob:a.blob});fMeta.push({id:a.id,name:a.name,type:a.type,size:a.size,kind:a.kind,thumb:a.thumb||""});}
+  const fSnap={};['bType','minPen','srvPctMode','dayIncMode','post60Mode','post60Sal','post60Pct','cap25Mode','srvDob','sepReason','citDate','reqDate','injPctForm','payStation','payFreq','prepOfficer','appLimit','decisionNote','limS','limE','limEx','arrMon','contribRef','debtAmt','courtDed','dobMode','calType','retAge','dY','dM','dD','dYO','rAge','rYr','escMode','escTargetStage','escBaseAmt','escMonths'].forEach(k=>fSnap[k]=g(k));
+  const rec={id:Date.now(),decDay:g('extDecDay')||'-',decMonth:g('extDecMonth')||'-',decYear:g('extDecYear')||'-',benName:g('benName')||'-',titlePref:g('benTitleM')||'',sex:g('benSex')||'-',benId:g('benId')||'-',orgName:g('orgName')||'-',reasonDate:g('reasonDate')||'-',srvTxt:sObj.srvTxt||'-',avg36:sObj.avg36||0,benTitle:sObj.benTitle||'-',payTxt:payTxt+r60+resc,monNum:sObj.grat>0?0:Number(sObj.netMon||sObj.monPen||0),gratNum:Number(sObj.grat||0),post60Refund:sObj.post60Refund||0,post60Txt:sObj.post60Txt||'-',escFinalAmt:sObj.escFinalAmt||0,evidence:getExtEv(),evNote:g('extEvNote'),files:fMeta,formSnap:fSnap,decBy:{name:g('extDecName')||'-',date:g('extDecDate')||'-',sig:getExtSig('sigDec')},verBy:{name:g('extVerName')||'-',date:g('extVerDate')||'-',sig:getExtSig('sigVer')},appBy:{name:g('extAppName')||'-',date:g('extAppDate')||'-',sig:getExtSig('sigApp')},S:sObj};
+  const list=JSON.parse(sGet(EXT_STORE,'[]'));list.unshift(rec);sSet(EXT_STORE,JSON.stringify(list));renderExtSaved();alert('ውሳኔው በቋሚ ማህደር ተቀምጧል!');
+}
+
+function getExtFiltered(){
+  const list=JSON.parse(sGet(EXT_STORE,'[]')),q=(document.getElementById('extRegSearch').value||'').toLowerCase(),yr=(document.getElementById('extRegYr').value||'').trim(),mo=document.getElementById('extRegMo').value;
+  return list.filter(c=>(!q||`${c.benName} ${c.benId} ${c.orgName} ${c.decBy?.name} ${c.verBy?.name} ${c.appBy?.name}`.toLowerCase().includes(q))&&(!yr||String(c.decYear).includes(yr))&&(!mo||c.decMonth===mo));
+}
+function renderExtSaved(){
+  const list=getExtFiltered(),tm=list.reduce((a,c)=>a+Number(c.monNum||0),0),tg=list.reduce((a,c)=>a+Number(c.gratNum||0),0),t6=list.reduce((a,c)=>a+Number(c.post60Refund||0),0);
+  document.getElementById('regStats').innerHTML=`<div class="stat-card"><span class="muted">መዝገቦች</span><strong>${list.length}</strong></div><div class="stat-card"><span class="muted">ወርሃዊ ድምር</span><strong>${fm(tm)}</strong></div><div class="stat-card"><span class="muted">ዳረጎት ድምር</span><strong>${fm(tg)}</strong></div><div class="stat-card"><span class="muted">60+ 7%</span><strong>${fm(t6)}</strong></div>`;
+  if(!list.length){document.getElementById('extSavedList').innerHTML='<p class="muted">ምንም የተቀመጠ ውሳኔ የለም።</p>';return;}
+  document.getElementById('extSavedList').innerHTML=`<table><thead><tr><th>#</th><th>ቀን</th><th>ባለመብት</th><th>ድርጅት</th><th>አገልግሎት / 36ወር</th><th>ውሳኔ</th><th>ማስረጃዎች</th><th>የወሰነው</th><th>ያረጋገጠው</th><th>ያፀደቀው</th><th class="no-print">ድርጊት</th></tr></thead><tbody>${list.map((c,i)=>`<tr><td>${i+1}</td><td>${c.decDay} ${c.decMonth} ${c.decYear}</td><td>${c.titlePref} ${c.benName} (${c.sex})<br><span class="muted">${c.benId}</span></td><td>${c.orgName}</td><td>${c.srvTxt}<br><span class="muted">${Number(c.avg36||0).toFixed(2)}</span></td><td>${c.benTitle}<br><strong>${c.payTxt}</strong></td><td style="max-width:170px">${c.evidence}${(c.files||[]).map(f=>`<div><button type="button" class="btn btn-s btn-sm" style="margin:2px 0 0;padding:2px 5px;font-size:.7rem" onclick="${f.kind==='xls'?`dlAtt('${f.id}')`:`viewAtt('${f.id}')`}">${f.kind==='img'?'🖼️':(f.kind==='pdf'?'📕':'📗')} ${f.name}</button></div>`).join('')}</td><td>${c.decBy?.sig?`<img src="${c.decBy.sig}" style="height:22px;display:block">`:''}${c.decBy?.name||'-'}</td><td>${c.verBy?.sig?`<img src="${c.verBy.sig}" style="height:22px;display:block">`:''}${c.verBy?.name||'-'}</td><td>${c.appBy?.sig?`<img src="${c.appBy.sig}" style="height:22px;display:block">`:''}${c.appBy?.name||'-'}</td><td class="no-print"><button type="button" class="btn btn-s btn-sm" onclick="loadExtCase(${c.id})">ጫን</button> <button type="button" class="btn btn-d" onclick="delExtCase(${c.id})">አጥፋ</button></td></tr>`).join('')}</tbody></table>`;
+}
+function drawExtSig(id,data){clearExtSig(id);if(!data)return;const c=document.getElementById(id),ctx=c.getContext("2d"),img=new Image();img.onload=()=>{ctx.drawImage(img,0,0,c.width,c.height);extSigDirty[id]=true;renderExtSigPrint();};img.src=data;}
+async function loadExtCase(id){
+  const c=JSON.parse(sGet(EXT_STORE,'[]')).find(x=>x.id===id);if(!c)return;
+  const s=(k,v)=>{if(document.getElementById(k)&&v!==undefined)document.getElementById(k).value=v;};
+  s('benName',c.benName);s('benTitleM',c.titlePref||'አቶ');s('benSex',c.sex);s('benId',c.benId);s('orgName',c.orgName);s('reasonDate',c.reasonDate);
+  if(c.formSnap){Object.entries(c.formSnap).forEach(([k,v])=>s(k,v));togDob();togBen();}
+  if(c.S){Object.assign(S,c.S);s('s37',S.s37||'');const c1=document.querySelectorAll('.m1'),c2=document.querySelectorAll('.m2'),c3=document.querySelectorAll('.m3');for(let k=0;k<12;k++){c1[k].value=S.y1?.[k]||'';c2[k].value=S.y2?.[k]||'';c3[k].value=S.y3?.[k]||'';}if(S.srvRows?.length){document.getElementById('srvRows').innerHTML='';S.srvRows.forEach(r=>addSrv(r));}calcSal();calcSrv();}
+  s('extDecDay',c.decDay==='-'?'':c.decDay);if(c.decMonth!=='-')s('extDecMonth',c.decMonth);s('extDecYear',c.decYear==='-'?'':c.decYear);s('extEvNote',c.evNote||'');
+  s('extDecName',c.decBy?.name==='-'?'':c.decBy?.name||'');s('extDecDate',c.decBy?.date==='-'?'':c.decBy?.date||'');s('extVerName',c.verBy?.name==='-'?'':c.verBy?.name||'');s('extVerDate',c.verBy?.date==='-'?'':c.verBy?.date||'');s('extAppName',c.appBy?.name==='-'?'':c.appBy?.name||'');s('extAppDate',c.appBy?.date==='-'?'':c.appBy?.date||'');
+  drawExtSig('sigDec',c.decBy?.sig);drawExtSig('sigVer',c.verBy?.sig);drawExtSig('sigApp',c.appBy?.sig);
+  extAttachments=[];for(const fm of (c.files||[])){const r=await idbGet(fm.id);extAttachments.push({id:fm.id,name:fm.name,type:fm.type,size:fm.size,kind:fm.kind||fileKind(fm.name,fm.type),thumb:fm.thumb||"",blob:r?r.blob:null});}
+  renderExtAttachments();calcMinEscalation();buildFinal();renderExtSigPrint();alert('መዝገቡ ተጭኗል!');
+}
+async function delExtCase(id){if(!confirm('መዝገቡን ማጥፋት ይፈልጋሉ?'))return;const l=JSON.parse(sGet(EXT_STORE,'[]')),t=l.find(x=>x.id===id);if(t?.files){for(const f of t.files)await idbDel(f.id);}sSet(EXT_STORE,JSON.stringify(l.filter(x=>x.id!==id)));renderExtSaved();}
+async function exportExtBackup(){const l=JSON.parse(sGet(EXT_STORE,'[]')),fd={};for(const c of l){for(const f of (c.files||[])){const r=await idbGet(f.id);if(r?.blob)fd[f.id]={name:r.name,type:r.type,size:r.size,dataUrl:await readAsDataURL(r.blob)};}}triggerDownload(JSON.stringify({registry:l,files:fd}), 'POESSA_Full_Backup.json', 'application/json');}
+function importExtBackup(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=async e=>{try{const p=JSON.parse(e.target.result);if(Array.isArray(p))sSet(EXT_STORE,JSON.stringify(p));else if(p&&Array.isArray(p.registry)){sSet(EXT_STORE,JSON.stringify(p.registry));for(const[fid,fd] of Object.entries(p.files||{})){const res=await fetch(fd.dataUrl);await idbPut({id:fid,name:fd.name,type:fd.type,size:fd.size,blob:await res.blob()});}}renderExtSaved();alert('Backup ተጭኗል!');}catch(err){alert('የBackup ፋይሉ ትክክል አይደለም!');}};r.readAsText(f);}
+
+function printSingleWithSig(){buildFinal();renderExtSigPrint();document.body.classList.add('ext-print-single');window.print();document.body.classList.remove('ext-print-single');}
+function printExtRegistry(){renderExtSaved();document.body.classList.add('ext-print-reg');window.print();document.body.classList.remove('ext-print-reg');}
+function exportExtExcel(){const l=getExtFiltered();if(!l.length)return alert('መዝገብ የለም!');const rows=l.map((c,i)=>`<tr><td>${i+1}</td><td>${c.decDay} ${c.decMonth} ${c.decYear}</td><td>${c.titlePref} ${c.benName}</td><td>${c.sex}</td><td>${c.benId}</td><td>${c.orgName}</td><td>${c.srvTxt}</td><td>${c.post60Txt||'-'}</td><td>${fm(c.post60Refund||0)}</td><td>${fm(c.escFinalAmt||0)}</td><td>${c.avg36}</td><td>${c.benTitle}</td><td>${c.payTxt}</td><td>${c.evidence}</td><td>${c.decBy?.name}</td><td>${c.verBy?.name}</td><td>${c.appBy?.name}</td></tr>`).join('');const h=`<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><h3>POESSA ማህደር (Developed by Shambel Lamesgen Zewdie)</h3><table border="1"><tr><th>#</th><th>ቀን</th><th>ስም</th><th>ፆታ</th><th>መለያ</th><th>ድርጅት</th><th>አገልግሎት</th><th>60+</th><th>7% ተመላሽ</th><th>የተሻሻለ አበል</th><th>36ወር</th><th>ውሳኔ</th><th>መጠን</th><th>ማስረጃ</th><th>የወሰነው</th><th>ያረጋገጠው</th><th>ያፀደቀው</th></tr>${rows}</table></body></html>`;triggerDownload(h, 'POESSA_Master_Registry.xls', 'application/vnd.ms-excel;charset=utf-8');}
+function exportExtCSV(){const l=getExtFiltered();if(!l.length)return alert('መዝገብ የለም!');let c='ተ.ቁ,ቀን,ስም,ፆታ,መለያ,ድርጅት,አገልግሎት,60+,7% ተመላሽ,የተሻሻለ አበል,36ወር,ውሳኔ,መጠን,የወሰነው,ያረጋገጠው,ያፀደቀው\n';l.forEach((x,i)=>{c+=`${i+1},"${x.decDay} ${x.decMonth} ${x.decYear}","${x.titlePref} ${x.benName}",${x.sex},${x.benId},"${x.orgName}","${x.srvTxt}","${x.post60Txt||'-'}",${x.post60Refund||0},${x.escFinalAmt||0},${x.avg36},"${x.benTitle}","${x.payTxt}","${x.decBy?.name}","${x.verBy?.name}","${x.appBy?.name}"\n`;});triggerDownload(c, 'POESSA_Master_Registry.csv', 'text/csv;charset=utf-8');}
+
+document.body.classList.add('locked','manual-open');
+calcSrv();calcSal();calcBen();calcMinEscalation();buildFinal();renderExtAttachments();renderExtSigPrint();renderExtSaved();
+</script>
+</body>
+</html>
